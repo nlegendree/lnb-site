@@ -58,6 +58,8 @@ function lnb_core_infos_transmises( $infos, $compte ) {
 	unset( $infos['picture'] ); // Adresse Gravatar, inutile à l'outil.
 	$infos['lnb_id'] = (string) $compte->ID;
 	$infos['email']  = $compte->user_email;
+	// Montre « Modifier le site » dans le menu Compte de l'outil.
+	$infos['lnb_site'] = user_can( $compte, 'edit_pages' );
 	return $infos;
 }
 add_filter( 'oidc_user_claims', 'lnb_core_infos_transmises', 10, 2 );

@@ -11,11 +11,13 @@ enregistré.
 **Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
 
 <!-- apercu-visiteur -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
 **Pour le webmestre** : le même site, avec l'administration de WordPress.
 
 <!-- apercu -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/blueprint.json
 <!-- /apercu -->
 
 Le **design system** (couleurs, boutons, cartes, listes) se voit à l'adresse `/design-system/` de l'aperçu.

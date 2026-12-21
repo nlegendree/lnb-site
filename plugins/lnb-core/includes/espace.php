@@ -37,6 +37,18 @@ function lnb_core_espace_demande( WP $wp ): void {
 		return;
 	}
 	nocache_headers();
+	// « Se déconnecter » dans l'outil ferme aussi le site. Venu d'ailleurs, WordPress demande confirmation.
+	if ( isset( $_GET['sortie'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- origine vérifiée ci-dessous.
+		$outil = wp_parse_url( lnb_core_info( 'adresse_commission' ), PHP_URL_HOST );
+		$venu  = wp_parse_url( (string) wp_get_raw_referer(), PHP_URL_HOST );
+		if ( is_user_logged_in() && ( ! $outil || $outil !== $venu ) ) {
+			wp_safe_redirect( site_url( 'wp-login.php?action=logout' ) );
+			exit;
+		}
+		wp_logout();
+		wp_safe_redirect( home_url( '/' ) );
+		exit;
+	}
 	if ( ! is_user_logged_in() ) {
 		wp_safe_redirect( wp_login_url( home_url( '/espace-ligue/' ) ) );
 		exit;
