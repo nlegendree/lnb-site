@@ -13,9 +13,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * @param string $texte  Texte.
  * @param int    $niveau Niveau, de 2 à 4.
+ * @param string $ancre  Ancre du titre, ou rien.
  */
-function lnb_titre( string $texte, int $niveau = 2 ): string {
-	return sprintf( "<!-- wp:heading%s -->\n<h%d class=\"wp-block-heading\">%s</h%d>\n<!-- /wp:heading -->\n", 2 === $niveau ? '' : ' {"level":' . $niveau . '}', $niveau, esc_html( $texte ), $niveau );
+function lnb_titre( string $texte, int $niveau = 2, string $ancre = '' ): string {
+	return sprintf( "<!-- wp:heading%s -->\n<h%d class=\"wp-block-heading\"%s>%s</h%d>\n<!-- /wp:heading -->\n", 2 === $niveau ? '' : ' {"level":' . $niveau . '}', $niveau, '' === $ancre ? '' : ' id="' . esc_attr( $ancre ) . '"', esc_html( $texte ), $niveau );
 }
 
 /**
@@ -57,19 +58,21 @@ function lnb_liens( array $liens ): string {
  * Boutons : le premier est plein, les suivants sont bordés.
  *
  * @param array<string, string> $boutons Adresse => libellé.
+ * @param string[]              $icones  Icône de chaque bouton, dans l'ordre (« lieu », « calendrier »… : styles.css).
  */
-function lnb_boutons( array $boutons ): string {
-	$html    = '';
-	$premier = true;
+function lnb_boutons( array $boutons, array $icones = array() ): string {
+	$html = '';
+	$rang = 0;
 	foreach ( $boutons as $url => $libelle ) {
+		$classes = trim( ( $rang ? 'is-style-outline' : '' ) . ( empty( $icones[ $rang ] ) ? '' : ' lnb-ico lnb-ico-' . $icones[ $rang ] ) );
 		$html   .= sprintf(
 			"<!-- wp:button%s -->\n<div class=\"wp-block-button%s\"><a class=\"wp-block-button__link wp-element-button\" href=\"%s\">%s</a></div>\n<!-- /wp:button -->\n",
-			$premier ? '' : ' {"className":"is-style-outline"}',
-			$premier ? '' : ' is-style-outline',
+			'' === $classes ? '' : ' {"className":"' . $classes . '"}',
+			'' === $classes ? '' : ' ' . $classes,
 			esc_url( $url ),
 			esc_html( $libelle )
 		);
-		$premier = false;
+		++$rang;
 	}
 	return "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\">" . trim( $html ) . "</div>\n<!-- /wp:buttons -->\n";
 }
@@ -83,22 +86,6 @@ function lnb_boutons( array $boutons ): string {
 function lnb_bouton_info( string $cle, string $libelle ): string {
 	return "<!-- wp:buttons -->\n<div class=\"wp-block-buttons\"><!-- wp:button {\"metadata\":{\"bindings\":{\"url\":{\"source\":\"lnb/infos\",\"args\":{\"cle\":\"$cle\"}}}}} -->\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\""
 		. esc_url( lnb_info( $cle ) ) . '">' . esc_html( $libelle ) . "</a></div>\n<!-- /wp:button --></div>\n<!-- /wp:buttons -->\n";
-}
-
-/**
- * Rangée de cartes : titre et une phrase, toute la carte est cliquable.
- *
- * @param array<int, array{0: string, 1: string, 2: string}> $cartes Titre, phrase, adresse.
- */
-function lnb_cartes( array $cartes ): string {
-	$html = '';
-	foreach ( $cartes as [ $titre, $phrase, $url ] ) {
-		$html .= "<!-- wp:group {\"className\":\"is-style-lnb-carte\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group is-style-lnb-carte\">"
-			. "<!-- wp:heading {\"level\":3} -->\n<h3 class=\"wp-block-heading\"><a href=\"" . esc_url( $url ) . '">' . esc_html( $titre ) . "</a></h3>\n<!-- /wp:heading -->\n"
-			. lnb_texte( esc_html( $phrase ) )
-			. "</div>\n<!-- /wp:group -->\n";
-	}
-	return "<!-- wp:group {\"className\":\"lnb-cartes\",\"layout\":{\"type\":\"grid\",\"minimumColumnWidth\":\"17rem\"}} -->\n<div class=\"wp-block-group lnb-cartes\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
 }
 
 /**
@@ -131,16 +118,107 @@ function lnb_a_confirmer( string $quoi ): string {
 }
 
 /**
- * Tableau « fonction, nom », dans un bloc Tableau natif : une ligne se change ou s'ajoute dans l'éditeur.
+ * Bande de l'accueil : fond sur toute la largeur, contenu dans la colonne. Ses textes se modifient.
  *
- * @param array<string, string> $lignes Fonction => nom.
+ * @param string $fond     « page », « blanc » ou « teinte ».
+ * @param string ...$blocs Blocs.
  */
-function lnb_fonctions( array $lignes ): string {
+function lnb_bande( string $fond, string ...$blocs ): string {
+	$classe = 'lnb-bande lnb-bande-' . $fond;
+	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"$classe\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group $classe\"><!-- wp:group {\"className\":\"lnb-colonne\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-colonne\">"
+		. trim( implode( '', $blocs ) ) . "</div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Image : du thème, ou de la médiathèque du site.
+ *
+ * @param string $url    Adresse.
+ * @param string $alt    Texte de remplacement (vide si l'image est décorative).
+ * @param string $classe Classe.
+ */
+function lnb_image( string $url, string $alt = '', string $classe = '' ): string {
+	return '<!-- wp:image {"lightbox":{"enabled":false},"sizeSlug":"full","linkDestination":"none"' . ( '' === $classe ? '' : ',"className":"' . $classe . '"' ) . "} -->\n<figure class=\"wp-block-image size-full" . ( '' === $classe ? '' : ' ' . $classe ) . '"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . "\"/></figure>\n<!-- /wp:image -->\n";
+}
+
+/**
+ * Cartes du comité : photo carrée (une silhouette sinon), fonction, nom, autres fonctions. Dans l'éditeur, une carte
+ * se copie, s'ajoute ou se retire.
+ *
+ * @param array<int, array{0: string, 1: string, 2?: string, 3?: string}> $membres Fonction, nom, « Aussi », photo (adresse après /uploads/).
+ */
+function lnb_membres( array $membres ): string {
 	$html = '';
-	foreach ( $lignes as $fonction => $nom ) {
-		$html .= '<tr><td>' . esc_html( $fonction ) . '</td><td>' . esc_html( $nom ) . '</td></tr>';
+	foreach ( $membres as $membre ) {
+		$aussi = $membre[2] ?? '';
+		$photo = $membre[3] ?? '';
+		$html .= "<!-- wp:group {\"className\":\"lnb-membre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membre\">"
+			. ( '' === $photo ? '' : lnb_image( 'https://billardnormandie.fr/wp-content/uploads/' . $photo, '', 'lnb-membre-photo' ) )
+			. lnb_titre( $membre[0], 3 )
+			. "<!-- wp:paragraph {\"className\":\"lnb-membre-nom\"} -->\n<p class=\"lnb-membre-nom\">" . esc_html( $membre[1] ) . "</p>\n<!-- /wp:paragraph -->\n"
+			/* translators: %s: autres fonctions. */
+			. ( '' === $aussi ? '' : "<!-- wp:paragraph {\"className\":\"lnb-membre-aussi\"} -->\n<p class=\"lnb-membre-aussi\">" . esc_html( sprintf( __( 'Aussi : %s', 'lnb' ), $aussi ) ) . "</p>\n<!-- /wp:paragraph -->\n" )
+			. "</div>\n<!-- /wp:group -->\n";
 	}
-	return "<!-- wp:table {\"className\":\"lnb-fonctions\"} -->\n<figure class=\"wp-block-table lnb-fonctions\"><table class=\"has-fixed-layout\"><thead><tr><th>" . esc_html__( 'Fonction', 'lnb' ) . '</th><th>' . esc_html__( 'Nom', 'lnb' ) . "</th></tr></thead><tbody>$html</tbody></table></figure>\n<!-- /wp:table -->\n";
+	return "<!-- wp:group {\"templateLock\":false,\"className\":\"lnb-membres\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membres\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Cadre avec une phrase et un bouton.
+ *
+ * @param string $titre   Titre.
+ * @param string $phrase  Phrase.
+ * @param string $url     Adresse du bouton.
+ * @param string $libelle Libellé du bouton.
+ * @param string $icone   Icône du bouton.
+ */
+function lnb_appel( string $titre, string $phrase, string $url, string $libelle, string $icone = '' ): string {
+	return "<!-- wp:group {\"className\":\"lnb-cadre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-cadre\"><!-- wp:group {\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group\">"
+		. trim( lnb_titre( $titre, 3 ) . lnb_texte( esc_html( $phrase ) ) ) . "</div>\n<!-- /wp:group -->\n" . trim( lnb_boutons( array( $url => $libelle ), array( $icone ) ) ) . "</div>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * La ligue et ses fédérations : une carte par fédération, avec son logo et le lien vers son site.
+ */
+function lnb_federations(): string {
+	$federations = array(
+		array( 'ffb', __( 'Fédération Française de Billard', 'lnb' ), __( 'La ligue lui est affiliée. Elle délivre les licences et organise les championnats de France.', 'lnb' ), 'https://www.ffbillard.com/', __( 'Site de la FFB', 'lnb' ) ),
+		array( 'ceb', __( 'Confédération Européenne de Billard', 'lnb' ), __( 'Elle organise les championnats d’Europe de carambole.', 'lnb' ), 'https://www.eurobillard.org/', __( 'Site de la CEB', 'lnb' ) ),
+		array( 'umb', __( 'Union Mondiale de Billard', 'lnb' ), __( 'Elle organise les championnats du monde de carambole.', 'lnb' ), 'https://www.umb-carom.org/', __( 'Site de l’UMB', 'lnb' ) ),
+	);
+	$html        = '';
+	foreach ( $federations as [ $cle, $nom, $phrase, $url, $lien ] ) {
+		$html .= "<!-- wp:group {\"className\":\"lnb-federation\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-federation\">"
+			. lnb_image( get_theme_file_uri( 'assets/images/logo-' . $cle . '.png' ), '', 'lnb-logo' )
+			. lnb_titre( $nom, 3 ) . lnb_texte( esc_html( $phrase ) )
+			. "<!-- wp:paragraph {\"className\":\"lnb-lien-fort\"} -->\n<p class=\"lnb-lien-fort\"><a href=\"" . esc_url( $url ) . '">' . esc_html( $lien ) . "</a></p>\n<!-- /wp:paragraph -->"
+			. "</div>\n<!-- /wp:group -->\n";
+	}
+	return lnb_titre( __( 'La ligue et ses fédérations', 'lnb' ) )
+		. "<!-- wp:group {\"className\":\"lnb-federations\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-federations\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n"
+		. "<!-- wp:paragraph {\"className\":\"lnb-lien-fort\"} -->\n<p class=\"lnb-lien-fort\"><a href=\"" . esc_url( lnb_url( 'calendrier' ) ) . '">' . esc_html__( 'Leurs compétitions sont aussi dans le calendrier', 'lnb' ) . "</a></p>\n<!-- /wp:paragraph -->\n";
+}
+
+/**
+ * Contenu d'un autre site (agenda Google) : rien n'est demandé à ce site avant l'accord de l'internaute
+ * (assets/js/service.js). Le lien reste toujours là, et suffit sans JavaScript.
+ *
+ * @param string $service Nom court du service, gardé avec le choix.
+ * @param string $url     Adresse du contenu.
+ * @param string $titre   Titre du cadre, pour les lecteurs d'écran.
+ * @param string $phrase  Ce que l'accord change.
+ * @param string $afficher Libellé du bouton d'accord.
+ * @param string $ouvrir  Libellé du lien.
+ */
+function lnb_service( string $service, string $url, string $titre, string $phrase, string $afficher, string $ouvrir ): string {
+	return "<!-- wp:html -->\n" . sprintf(
+		'<div class="lnb-service" data-lnb-service="%1$s" data-lnb-src="%2$s" data-lnb-titre="%3$s"><div class="lnb-service-cadre" hidden><p>%4$s</p><button type="button" class="wp-element-button">%5$s</button></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button lnb-ico lnb-ico-calendrier" href="%2$s">%6$s</a></div></div>',
+		esc_attr( $service ),
+		esc_url( $url ),
+		esc_attr( $titre ),
+		esc_html( $phrase ),
+		esc_html( $afficher ),
+		esc_html( $ouvrir )
+	) . "\n<!-- /wp:html -->\n";
 }
 
 /**
@@ -153,5 +231,5 @@ function lnb_etapes( array $etapes ): string {
 	foreach ( $etapes as $titre => $phrase ) {
 		$html .= "<!-- wp:group {\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group\">" . lnb_titre( $titre, 3 ) . lnb_texte( esc_html( $phrase ) ) . "</div>\n<!-- /wp:group -->\n";
 	}
-	return "<!-- wp:group {\"className\":\"lnb-etapes\",\"layout\":{\"type\":\"grid\",\"minimumColumnWidth\":\"17rem\"}} -->\n<div class=\"wp-block-group lnb-etapes\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
+	return "<!-- wp:group {\"className\":\"lnb-etapes lnb-carrousel\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-etapes lnb-carrousel\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
 }

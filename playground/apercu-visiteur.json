@@ -116,7 +116,7 @@
 			"progress": {
 				"caption": "Adresse du calendrier et de l'espace ligue (démonstration)"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => '', 'adresse_calendrier' => 'https://lnb-calendar-demo.onrender.com/', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
+			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => 'https://www.facebook.com/normandiebillard/', 'adresse_calendrier' => 'https://lnb-calendar-demo.onrender.com/', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
 		},
 		{
 			"step": "importWxr",

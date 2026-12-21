@@ -11,11 +11,13 @@ enregistré.
 **Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
 
 <!-- apercu-visiteur -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
 **Pour le webmestre** : le même site, avec l'administration de WordPress.
 
 <!-- apercu -->
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/blueprint.json
 <!-- /apercu -->
 
 Le **design system** (couleurs, boutons, cartes, listes) se voit à l'adresse `/design-system/` de l'aperçu.
@@ -30,6 +32,7 @@ modification, l'ancienne version peut rester cinq minutes.
 | [Règles du projet](CLAUDE.md) | Contraintes techniques, choix, données à ne jamais publier |
 | [Adresses des pages](docs/adresses-des-pages.md) | Les nouvelles adresses, les pages retirées, les redirections |
 | [Mise en production](docs/mise-en-production.md) | Ce qu'il faudra faire une fois les accès obtenus |
+| [Connexion unique](docs/connexion-unique.md) | Un seul compte pour WordPress et l'espace ligue : essai et réglages |
 
 ## Le dépôt
 

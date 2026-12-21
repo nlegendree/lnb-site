@@ -10,17 +10,14 @@ La liste fait foi dans `tools/export/adresses.json` ; les redirections sont serv
 |---|---|
 | 7 | `/` |
 | 23 | `/calendrier/` |
-| 44 | `/carambole/` |
 | 52 | `/snooker/` |
 | 2298 | `/snooker/tous-les-classements-sur-cuescore/` |
-| 46 | `/billards-a-poches/` |
 | 13 | `/clubs/` |
 | 546 | `/formation/` |
 | 38 | `/ligue/` |
 | 9 | `/ligue/presentation-et-role/` |
 | 11 | `/ligue/comite-directeur/` |
 | 69 | `/ligue/documents/` |
-| 777 | `/ligue/aide-aux-clubs/` |
 | 71 | `/actualites/` |
 | 90001 | `/design-system/` |
 | 90002 | `/mentions-legales/` |
@@ -35,17 +32,21 @@ hébergement, il pourra prendre cette adresse.
 
 ## Pages retirées
 
-Vides ou en double sur le site actuel, elles renvoient (301) vers la page qui les remplace.
+Vides, en double, ou remplacées par un écran validé (carambole : le calendrier ; billards à poches : les clubs ;
+aide aux clubs : un groupe de la page Documents), elles renvoient (301) vers la page qui les remplace.
 
 | Ancienne page | Renvoie vers |
 |---|---|
-| 17, Carambole : Résultats (vide) | `/carambole/` |
-| 384, Inscriptions aux championnats | `/carambole/` |
+| 44, Carambole | `/calendrier/` |
+| 46, Billard à poches | `/clubs/` |
+| 777, Aide aux clubs | `/ligue/documents/` |
+| 17, Carambole : Résultats (vide) | `/calendrier/` |
+| 384, Inscriptions aux championnats | `/calendrier/` |
 | 15, Billard à poches : Calendrier | `/calendrier/` |
 | 19, Carambole : Calendrier | `/calendrier/` |
-| 21, Américain : Résultats (vide) | `/billards-a-poches/` |
-| 25, Blackball : Résultats (vide) | `/billards-a-poches/` |
-| 50, Américain (vide) | `/billards-a-poches/` |
+| 21, Américain : Résultats (vide) | `/clubs/` |
+| 25, Blackball : Résultats (vide) | `/clubs/` |
+| 50, Américain (vide) | `/clubs/` |
 | 75, Comptes rendus | `/ligue/documents/` |
 | 77, Feuilles de match | `/ligue/documents/` |
 | 79, Divers | `/ligue/documents/` |
@@ -58,24 +59,27 @@ Vides ou en double sur le site actuel, elles renvoient (301) vers la page qui le
 
 | Ancienne adresse | Nouvelle adresse |
 |---|---|
+| `/carambole/` | `/calendrier/` |
+| `/billards-a-poches/` | `/clubs/` |
+| `/ligue/aide-aux-clubs/` | `/ligue/documents/` |
 | `/ligue/liste-des-clubs/` | `/clubs/` |
 | `/calendrier-3/` | `/calendrier/` |
 | `/carambole/calendrier-2/` | `/calendrier/` |
 | `/blackball/calendrier/` | `/calendrier/` |
-| `/carambole/resultats/` | `/carambole/` |
-| `/carambole/inscriptions-aux-championnats/` | `/carambole/` |
+| `/carambole/resultats/` | `/calendrier/` |
+| `/carambole/inscriptions-aux-championnats/` | `/calendrier/` |
 | `/carambole/stages/` | `/formation/` |
-| `/blackball/` | `/billards-a-poches/` |
-| `/blackball/resultats-3/` | `/billards-a-poches/` |
-| `/americain/` | `/billards-a-poches/` |
-| `/americain/resultats-2/` | `/billards-a-poches/` |
+| `/blackball/` | `/clubs/` |
+| `/blackball/resultats-3/` | `/clubs/` |
+| `/americain/` | `/clubs/` |
+| `/americain/resultats-2/` | `/clubs/` |
 | `/snooker/calendrier-des-competitions/` | `/snooker/` |
 | `/snooker/galerie-photos/` | `/snooker/` |
 | `/documents/` | `/ligue/documents/` |
 | `/documents/comptes-rendus/` | `/ligue/documents/` |
 | `/documents/feuilles-de-match/` | `/ligue/documents/` |
 | `/documents/divers/` | `/ligue/documents/` |
-| `/documents/aide-aux-clubs/` | `/ligue/aide-aux-clubs/` |
+| `/documents/aide-aux-clubs/` | `/ligue/documents/` |
 | `/galeries/` | `/actualites/` |
 | `/galeries/photos/` | `/actualites/` |
 | `/galeries/videos/` | `/actualites/` |

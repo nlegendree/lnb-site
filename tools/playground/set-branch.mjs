@@ -69,8 +69,8 @@ const texte = await readFile(readme, 'utf8');
 await writeFile(
 	readme,
 	texte
-		.replace(/(<!-- apercu-visiteur -->\n).*?(\n<!-- \/apercu-visiteur -->)/s, `$1${visiteur}$2`)
-		.replace(/(<!-- apercu -->\n).*?(\n<!-- \/apercu -->)/s, `$1${webmestre}$2`)
+		.replace(/(<!-- apercu-visiteur -->\n).*?(<!-- \/apercu-visiteur -->)/s, `$1${visiteur}\n$2`)
+		.replace(/(<!-- apercu -->\n).*?(<!-- \/apercu -->)/s, `$1${webmestre}\n$2`)
 );
 
 console.log(`${changements} références mises à jour vers la branche « ${branche} ».`);
