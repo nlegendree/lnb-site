@@ -87,7 +87,7 @@ echo lnb_section(
 		)
 	)
 );
-echo lnb_section( lnb_federations() );
+echo lnb_section( lnb_instances() );
 echo lnb_section(
 	lnb_titre( __( 'Cadre avec une action', 'lnb' ) ),
 	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url( 'contact' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )

@@ -35,7 +35,8 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   (voir `docs/adresses-des-pages.md`), à garder identique à `plugins/lnb-core/includes/redirections.php`.
   Un lien du thème part toujours de `lnb_url( 'clubs' )`, jamais d'une adresse écrite en dur.
 - Les maquettes S01 à S09 (page « Site » du canvas Claude Design) sont validées par Nathan (21 décembre 2026) et font
-  foi. Téléphone d'abord ; carambole d'abord, snooker ensuite. Toujours montrer les logos (Facebook, FFB, CEB, UMB).
+  foi. Téléphone d'abord ; carambole d'abord, snooker ensuite. Toujours montrer les logos (Facebook, FFB, comités). « La ligue et ses
+  instances » : la FFB et les comités départementaux qui ont un site (ni CEB ni UMB, choix de Nathan).
 - Snooker (52) : copie à l'identique de la page actuelle (demande de Nathan), faite par `tools/export/snooker.mjs` dans
   `playground/snooker.html`, styles limités à `.lnb-copie`. En production, la page existante reste en place.
 - `clubs` (13) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles `page-13.html` et

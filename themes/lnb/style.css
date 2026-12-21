@@ -317,9 +317,46 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	border-inline-start-color: var(--wp--preset--color--accent-1);
 }
 
-.lnb-menu .is-menu-open .wp-block-navigation__submenu-icon {
-	display: none;
+/* « La ligue » : un chevron à droite, qui se retourne quand la liste est dépliée (assets/js/menu.js). */
+.lnb-menu .is-menu-open .has-child {
+	position: relative;
 }
+
+.lnb-menu .is-menu-open.is-menu-open.is-menu-open .wp-block-navigation__submenu-icon {
+	position: absolute;
+	top: 0;
+	right: 12px;
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 56px;
+	margin: 0;
+	pointer-events: none;
+}
+
+.lnb-menu .is-menu-open .wp-block-navigation__submenu-icon svg {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	stroke: currentColor;
+	stroke-width: 1.5;
+	transform: none;
+}
+
+.lnb-menu .is-menu-open .lnb-deplie > .wp-block-navigation__submenu-icon svg {
+	transform: rotate(180deg);
+}
+
+.lnb-menu.lnb-repliable .is-menu-open.is-menu-open .has-child > .wp-block-navigation__submenu-container {
+	interpolate-size: allow-keywords;
+	overflow: hidden;
+}
+
+.lnb-menu.lnb-repliable .is-menu-open.is-menu-open .has-child:not(.lnb-deplie) > .wp-block-navigation__submenu-container {
+	visibility: hidden;
+	height: 0;
+}
+
 
 /* En bas du menu ouvert : le bouton « Trouver un club » et l'entrée de l'espace ligue. */
 .lnb-menu .is-menu-open.is-menu-open .lnb-menu-bouton {
@@ -366,6 +403,14 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 
 	.lnb-menu .is-menu-open .wp-block-navigation__responsive-container-close::after {
 		animation: lnb-croix-2 0.2s ease-in-out both;
+	}
+
+	.lnb-menu .is-menu-open .wp-block-navigation__submenu-icon svg {
+		transition: transform 0.2s ease-in-out;
+	}
+
+	.lnb-menu.lnb-repliable .is-menu-open .has-child > .wp-block-navigation__submenu-container {
+		transition: height 0.2s ease-in-out, visibility 0.2s;
 	}
 
 	.lnb-menu .wp-block-navigation__responsive-container.lnb-se-ferme {
@@ -1255,14 +1300,14 @@ a.lnb-ico::before,
 	font-weight: 700;
 }
 
-/* Fédérations : logo, une phrase, le site. */
-.lnb-federations {
+/* Instances : logo, une phrase, le site. */
+.lnb-instances {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr));
 	gap: 12px;
 }
 
-.lnb-federation {
+.lnb-instance {
 	display: grid;
 	grid-template-columns: 84px 1fr;
 	align-content: start;
@@ -1274,17 +1319,17 @@ a.lnb-ico::before,
 	background: var(--wp--preset--color--base);
 }
 
-.lnb-federations > *,
+.lnb-instances > *,
 .lnb-membres > * {
 	margin-block: 0 !important;
 }
 
-.lnb-federation > * {
+.lnb-instance > * {
 	grid-column: 2;
 	margin: 0;
 }
 
-.lnb-federation > .lnb-logo {
+.lnb-instance > .lnb-logo {
 	grid-column: 1;
 	grid-row: 1 / span 4;
 	box-sizing: border-box;
@@ -1304,9 +1349,18 @@ a.lnb-ico::before,
 	object-fit: contain;
 }
 
-.lnb-federation p:not(.lnb-lien-fort) {
+.lnb-instance p:not(.lnb-lien-fort) {
 	margin-block-start: 4px;
 	color: var(--wp--preset--color--accent-4);
+}
+
+/* Un sigle, tant que le logo n'est pas fourni. */
+.lnb-instance > p.lnb-logo {
+	margin: 0;
+	color: var(--wp--preset--color--accent-1);
+	font-size: 1.25rem;
+	line-height: 1.1;
+	text-align: center;
 }
 
 .lnb-lien-fort,
@@ -1320,16 +1374,16 @@ a.lnb-ico::before,
 }
 
 @media (min-width: 768px) {
-	.lnb-federations {
+	.lnb-instances {
 		gap: 20px;
 	}
 
-	.lnb-federation {
+	.lnb-instance {
 		grid-template-columns: 104px 1fr;
 		padding: 20px;
 	}
 
-	.lnb-federation > .lnb-logo {
+	.lnb-instance > .lnb-logo {
 		width: 104px;
 		height: 104px;
 	}
@@ -2767,6 +2821,67 @@ ul.lnb-dossiers > li + li,
 
 .lnb-pied .lnb-pied-espace:hover {
 	background: rgb(255 255 255 / 0.12);
+}
+
+/* Téléphone : les deux listes côte à côte, les logos en face d'« Actualités », puis l'espace ligue et les mentions. */
+@media (max-width: 767.98px) {
+	.lnb-pied-haut {
+		grid-template-columns: 1fr 1fr;
+		gap: 24px 16px;
+	}
+
+	.lnb-pied-nom,
+	.lnb-pied-suivre {
+		grid-column: 1 / -1;
+	}
+
+	.lnb-pied-suivre {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0 16px;
+		padding-top: 20px;
+		border-top: 1px solid rgb(255 255 255 / 0.25);
+	}
+
+	.lnb-pied-suivre .lnb-etroit {
+		display: none;
+	}
+
+	.lnb-pied .lnb-pied-logos {
+		margin: 0;
+	}
+
+	.lnb-pied-bas {
+		flex-direction: column-reverse;
+		align-items: stretch;
+		gap: 0;
+		margin-top: 20px;
+	}
+
+	.lnb-pied-bas ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0 16px;
+	}
+
+	.lnb-pied-bas li:has(.lnb-pied-espace) {
+		grid-column: 1 / -1;
+		order: -1;
+		margin-block-end: 16px;
+	}
+
+	.lnb-pied .lnb-pied-espace {
+		box-sizing: border-box;
+		justify-content: center;
+		width: 100%;
+		min-height: 48px;
+	}
+
+	.lnb-pied-bas > p {
+		margin-top: 16px;
+	}
 }
 
 @media (min-width: 768px) {

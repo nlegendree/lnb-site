@@ -37,7 +37,7 @@ réponses simulées seulement.
 - Retirer du Drive public le fichier « liste des contacts » (Compétitions, Documents divers). Le site ne le montre pas,
   mais il reste lisible par toute personne qui a le lien du dossier. Le dossier « Documents divers » n'est pas proposé
   par le site tant que le Drive n'est pas relié.
-- Demander à la CEB un logo plus grand (celui du thème fait 90 px).
+- Demander son logo au comité de l'Eure (le thème écrit « CDBE 27 » à la place) et l'accord des deux comités.
 
 ## À décider avant
 

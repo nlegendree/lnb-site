@@ -3,7 +3,7 @@
  * Title: Accueil : contenu
  * Slug: lnb/accueil-contenu
  * Categories: lnb
- * Description: Bandeau, actualités Facebook, dates, documents, débuter et fédérations (planche S02).
+ * Description: Bandeau, actualités Facebook, dates, documents, débuter et instances (planche S02).
  * Post Types: page
  * Block Types: core/post-content
  * Inserter: yes
@@ -54,4 +54,4 @@ echo lnb_bande(
 	),
 	lnb_boutons( array( lnb_url( 'clubs' ) => __( 'Trouver un club', 'lnb' ) ), array( 'lieu' ) )
 );
-echo lnb_bande( 'page', lnb_federations() );
+echo lnb_bande( 'page', lnb_instances() );

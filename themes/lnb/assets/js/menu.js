@@ -3,6 +3,9 @@
  *
  * WordPress retire le menu d'un coup : on retient l'ordre de fermer (croix ou touche Échap) le temps du fondu, puis on
  * le lui rend. Sans JavaScript, ou en mouvement réduit, rien ne change.
+ *
+ * « La ligue » y déplie ses pages, avec un chevron qui se retourne. Repliée au départ, sauf sur une de ses pages. Le
+ * dépliage de WordPress n'est pas repris : il replie la liste dès qu'on touche ailleurs, et la ligne visée se déplace.
  */
 const reduit = window.matchMedia( '(prefers-reduced-motion: reduce)' );
 
@@ -12,6 +15,22 @@ document.querySelectorAll( '.lnb-menu' ).forEach( ( menu ) => {
 	if ( ! panneau || ! croix ) {
 		return;
 	}
+	menu.classList.add( 'lnb-repliable' );
+	menu.querySelectorAll( '.has-child' ).forEach( ( rubrique ) => {
+		const bouton = rubrique.querySelector( '.wp-block-navigation-submenu__toggle' );
+		const ouverte = () => panneau.classList.contains( 'is-menu-open' );
+		const dire = () => bouton.setAttribute( 'aria-expanded', String( rubrique.classList.contains( 'lnb-deplie' ) ) );
+		rubrique.classList.toggle( 'lnb-deplie', !! rubrique.querySelector( '.current-menu-item' ) );
+		bouton.addEventListener( 'click', ( e ) => {
+			if ( ouverte() ) {
+				e.stopImmediatePropagation();
+				rubrique.classList.toggle( 'lnb-deplie' );
+				dire();
+			}
+		}, true );
+		// À l'ouverture du menu, l'état dit aux lecteurs d'écran est le bon ; à la fermeture, WordPress reprend la main.
+		new MutationObserver( () => ( ouverte() ? dire() : bouton.setAttribute( 'aria-expanded', 'false' ) ) ).observe( panneau, { attributeFilter: [ 'class' ] } );
+	} );
 	let rendu = false;
 
 	function fermer( e ) {

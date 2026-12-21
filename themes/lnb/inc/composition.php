@@ -177,24 +177,27 @@ function lnb_appel( string $titre, string $phrase, string $url, string $libelle,
 }
 
 /**
- * La ligue et ses fédérations : une carte par fédération, avec son logo et le lien vers son site.
+ * La ligue et ses instances : la fédération et les comités départementaux qui ont un site, avec leur logo (ou leur
+ * sigle, tant que le logo n'est pas fourni) et le lien.
  */
-function lnb_federations(): string {
-	$federations = array(
-		array( 'ffb', __( 'Fédération Française de Billard', 'lnb' ), __( 'La ligue lui est affiliée. Elle délivre les licences et organise les championnats de France.', 'lnb' ), 'https://www.ffbillard.com/', __( 'Site de la FFB', 'lnb' ) ),
-		array( 'ceb', __( 'Confédération Européenne de Billard', 'lnb' ), __( 'Elle organise les championnats d’Europe de carambole.', 'lnb' ), 'https://www.eurobillard.org/', __( 'Site de la CEB', 'lnb' ) ),
-		array( 'umb', __( 'Union Mondiale de Billard', 'lnb' ), __( 'Elle organise les championnats du monde de carambole.', 'lnb' ), 'https://www.umb-carom.org/', __( 'Site de l’UMB', 'lnb' ) ),
+function lnb_instances(): string {
+	$instances = array(
+		array( 'logo-ffb.png', '', __( 'Fédération Française de Billard', 'lnb' ), __( 'La ligue lui est affiliée. Elle délivre les licences et organise les championnats de France.', 'lnb' ), 'https://www.ffbillard.com/', __( 'Site de la FFB', 'lnb' ) ),
+		array( 'logo-cdb76.svg', '', __( 'Comité de Seine-Maritime', 'lnb' ), __( 'Le comité départemental de billard de la Seine-Maritime.', 'lnb' ), 'https://cdb76.fr/', __( 'Site du CDB 76', 'lnb' ) ),
+		array( '', 'CDBE 27', __( 'Comité de l’Eure', 'lnb' ), __( 'Le comité départemental de billard de l’Eure.', 'lnb' ), 'http://www.billard-cdbe27.fr/', __( 'Site du CDBE 27', 'lnb' ) ),
 	);
-	$html        = '';
-	foreach ( $federations as [ $cle, $nom, $phrase, $url, $lien ] ) {
-		$html .= "<!-- wp:group {\"className\":\"lnb-federation\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-federation\">"
-			. lnb_image( get_theme_file_uri( 'assets/images/logo-' . $cle . '.png' ), '', 'lnb-logo' )
+	$html      = '';
+	foreach ( $instances as [ $logo, $sigle, $nom, $phrase, $url, $lien ] ) {
+		$html .= "<!-- wp:group {\"className\":\"lnb-instance\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-instance\">"
+			. ( '' === $logo
+				? "<!-- wp:paragraph {\"className\":\"lnb-logo lnb-etroit\"} -->\n<p class=\"lnb-logo lnb-etroit\">" . esc_html( $sigle ) . "</p>\n<!-- /wp:paragraph -->"
+				: lnb_image( get_theme_file_uri( 'assets/images/' . $logo ), '', 'lnb-logo' ) )
 			. lnb_titre( $nom, 3 ) . lnb_texte( esc_html( $phrase ) )
 			. "<!-- wp:paragraph {\"className\":\"lnb-lien-fort\"} -->\n<p class=\"lnb-lien-fort\"><a href=\"" . esc_url( $url ) . '">' . esc_html( $lien ) . "</a></p>\n<!-- /wp:paragraph -->"
 			. "</div>\n<!-- /wp:group -->\n";
 	}
-	return lnb_titre( __( 'La ligue et ses fédérations', 'lnb' ) )
-		. "<!-- wp:group {\"className\":\"lnb-federations\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-federations\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n"
+	return lnb_titre( __( 'La ligue et ses instances', 'lnb' ) )
+		. "<!-- wp:group {\"className\":\"lnb-instances\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-instances\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n"
 		. "<!-- wp:paragraph {\"className\":\"lnb-lien-fort\"} -->\n<p class=\"lnb-lien-fort\"><a href=\"" . esc_url( lnb_url( 'calendrier' ) ) . '">' . esc_html__( 'Leurs compétitions sont aussi dans le calendrier', 'lnb' ) . "</a></p>\n<!-- /wp:paragraph -->\n";
 }
 
