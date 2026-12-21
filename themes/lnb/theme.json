@@ -1,0 +1,524 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "accent-5",
+					"name": "Fond de page",
+					"color": "#f5f7fa"
+				},
+				{
+					"slug": "base",
+					"name": "Surface",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "bandeau",
+					"name": "Bandeau (en-tête)",
+					"color": "#e6eefb"
+				},
+				{
+					"slug": "accent-soft",
+					"name": "Surface teintée",
+					"color": "#eef3fc"
+				},
+				{
+					"slug": "contrast",
+					"name": "Texte principal",
+					"color": "#0b1a33"
+				},
+				{
+					"slug": "accent-4",
+					"name": "Texte secondaire",
+					"color": "#3b4659"
+				},
+				{
+					"slug": "accent-3",
+					"name": "Texte sur bandeau",
+					"color": "#0b2350"
+				},
+				{
+					"slug": "accent-1",
+					"name": "Accent (boutons, barres de jour)",
+					"color": "#0b2350"
+				},
+				{
+					"slug": "accent-hover",
+					"name": "Accent au survol",
+					"color": "#16305f"
+				},
+				{
+					"slug": "accent-2",
+					"name": "Lien, chevron",
+					"color": "#124a86"
+				},
+				{
+					"slug": "accent-6",
+					"name": "Trait",
+					"color": "#c9d2df"
+				},
+				{
+					"slug": "bord-champ",
+					"name": "Bord de champ",
+					"color": "#3d5278"
+				},
+				{
+					"slug": "focus",
+					"name": "Focus",
+					"color": "#0b2350"
+				},
+				{
+					"slug": "danger",
+					"name": "Danger, conflit ou retard : texte",
+					"color": "#8c0f17"
+				},
+				{
+					"slug": "danger-marque",
+					"name": "Danger, conflit ou retard : marque",
+					"color": "#c8141e"
+				},
+				{
+					"slug": "danger-soft",
+					"name": "Danger, conflit ou retard : fond doux",
+					"color": "#fdecec"
+				},
+				{
+					"slug": "danger-bord",
+					"name": "Danger, conflit ou retard : bord",
+					"color": "#efb3b6"
+				},
+				{
+					"slug": "attention",
+					"name": "Attention, à vérifier : texte",
+					"color": "#6b4700"
+				},
+				{
+					"slug": "attention-marque",
+					"name": "Attention, à vérifier : marque",
+					"color": "#b77a00"
+				},
+				{
+					"slug": "attention-soft",
+					"name": "Attention, à vérifier : fond doux",
+					"color": "#fbf2dc"
+				},
+				{
+					"slug": "attention-bord",
+					"name": "Attention, à vérifier : bord",
+					"color": "#e6cc86"
+				},
+				{
+					"slug": "success",
+					"name": "Succès, à jour : texte",
+					"color": "#0f5a3a"
+				},
+				{
+					"slug": "success-marque",
+					"name": "Succès, à jour : marque",
+					"color": "#1e8f5e"
+				},
+				{
+					"slug": "success-soft",
+					"name": "Succès, à jour : fond doux",
+					"color": "#e5f3ec"
+				},
+				{
+					"slug": "success-bord",
+					"name": "Succès, à jour : bord",
+					"color": "#a9d6c0"
+				},
+				{
+					"slug": "info",
+					"name": "Information : texte",
+					"color": "#2b3b57"
+				},
+				{
+					"slug": "info-marque",
+					"name": "Information : marque",
+					"color": "#4a5f85"
+				},
+				{
+					"slug": "info-soft",
+					"name": "Information : fond doux",
+					"color": "#eaeff7"
+				},
+				{
+					"slug": "info-bord",
+					"name": "Information : bord",
+					"color": "#c3cee0"
+				}
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "texte",
+					"name": "Source Sans 3",
+					"fontFamily": "'Source Sans 3', 'Segoe UI', Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Source Sans 3",
+							"fontStyle": "normal",
+							"fontWeight": "200 900",
+							"src": [
+								"file:./assets/fonts/source-sans-3-latin-wght-normal.woff2"
+							],
+							"fontDisplay": "swap",
+							"sizeAdjust": "107%"
+						}
+					]
+				},
+				{
+					"slug": "titres",
+					"name": "Archivo",
+					"fontFamily": "'Archivo', 'Arial Narrow', Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontStretch": "62% 125%",
+							"src": [
+								"file:./assets/fonts/archivo-latin-wdth-normal.woff2"
+							],
+							"fontDisplay": "swap"
+						},
+						{
+							"fontFamily": "Archivo",
+							"fontStyle": "italic",
+							"fontWeight": "100 900",
+							"fontStretch": "62% 125%",
+							"src": [
+								"file:./assets/fonts/archivo-latin-wdth-italic.woff2"
+							],
+							"fontDisplay": "swap"
+						}
+					]
+				}
+			],
+			"defaultFontSizes": false,
+			"fluid": false,
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Mention (16 px)",
+					"size": "1rem"
+				},
+				{
+					"slug": "medium",
+					"name": "Texte courant (17 à 18 px)",
+					"size": "1.0625rem"
+				},
+				{
+					"slug": "large",
+					"name": "Titre de carte (20 à 24 px)",
+					"size": "clamp(1.25rem, 1.16rem + 0.38vw, 1.5rem)"
+				},
+				{
+					"slug": "x-large",
+					"name": "Titre de section (30 à 36 px)",
+					"size": "clamp(1.875rem, 1.74rem + 0.57vw, 2.25rem)"
+				},
+				{
+					"slug": "xx-large",
+					"name": "Titre long (40 à 68 px)",
+					"size": "clamp(2.5rem, 1.85rem + 2.67vw, 4.25rem)"
+				},
+				{
+					"slug": "xxx-large",
+					"name": "Titre de page (52 à 84 px)",
+					"size": "clamp(3.25rem, 2.5rem + 3.05vw, 5.25rem)"
+				}
+			]
+		},
+		"custom": {
+			"mode": {
+				"libre": "#24539c",
+				"cadre": "#5b4bb0",
+				"bande": "#a85a10",
+				"jeux-de-serie": "#17707d",
+				"3-bandes": "#1a7a50",
+				"5-quilles": "#b0344f",
+				"4-billes": "#8a6a00",
+				"casin": "#8e3a7a",
+				"hors-ligue": "#5b6470"
+			},
+			"rayon": {
+				"base": "4px",
+				"case": "3px",
+				"feuille": "12px"
+			},
+			"duree": "0.2s"
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [
+				"px",
+				"rem",
+				"%"
+			],
+			"spacingSizes": [
+				{
+					"slug": "10",
+					"name": "4 px",
+					"size": "4px"
+				},
+				{
+					"slug": "20",
+					"name": "8 px",
+					"size": "8px"
+				},
+				{
+					"slug": "30",
+					"name": "12 px",
+					"size": "12px"
+				},
+				{
+					"slug": "40",
+					"name": "16 px",
+					"size": "16px"
+				},
+				{
+					"slug": "50",
+					"name": "24 px",
+					"size": "24px"
+				},
+				{
+					"slug": "60",
+					"name": "32 px",
+					"size": "32px"
+				},
+				{
+					"slug": "70",
+					"name": "48 px",
+					"size": "48px"
+				},
+				{
+					"slug": "80",
+					"name": "64 px",
+					"size": "64px"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "46rem",
+			"wideSize": "1312px"
+		},
+		"border": {
+			"radius": true
+		},
+		"shadow": {
+			"defaultPresets": false,
+			"presets": [
+				{
+					"slug": "flottant",
+					"name": "Élément flottant",
+					"shadow": "0 10px 28px rgb(11 35 80 / 0.18)"
+				}
+			]
+		},
+		"blocks": {
+			"core/image": {
+				"lightbox": {
+					"enabled": true,
+					"allowEditing": true
+				}
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var:preset|color|accent-5",
+			"text": "var:preset|color|contrast"
+		},
+		"spacing": {
+			"blockGap": "16px"
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|texte",
+			"fontSize": "var:preset|font-size|medium",
+			"fontWeight": "400",
+			"lineHeight": "1.4"
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var:preset|color|accent-3"
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|titres",
+					"fontStyle": "italic",
+					"fontWeight": "800",
+					"lineHeight": "1.05",
+					"letterSpacing": "0.005em",
+					"textTransform": "uppercase"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xxx-large",
+					"lineHeight": "1"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large",
+					"fontStyle": "normal",
+					"fontWeight": "700",
+					"textTransform": "none",
+					"lineHeight": "1.15"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var:preset|font-size|medium",
+					"fontStyle": "normal",
+					"fontWeight": "700",
+					"textTransform": "none"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var:preset|color|accent-2"
+				},
+				"typography": {
+					"textDecoration": "underline"
+				},
+				":hover": {
+					"typography": {
+						"textDecoration": "none"
+					}
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|base"
+				},
+				"border": {
+					"radius": "var:custom|rayon|base",
+					"width": "1.5px",
+					"style": "solid",
+					"color": "var:preset|color|accent-1"
+				},
+				"spacing": {
+					"padding": {
+						"top": "11px",
+						"bottom": "11px",
+						"left": "20px",
+						"right": "20px"
+					}
+				},
+				"typography": {
+					"fontFamily": "var:preset|font-family|texte",
+					"fontSize": "var:preset|font-size|medium",
+					"fontWeight": "700",
+					"lineHeight": "1.4",
+					"textDecoration": "none"
+				},
+				":hover": {
+					"color": {
+						"background": "var:preset|color|accent-hover",
+						"text": "var:preset|color|base"
+					}
+				},
+				":focus": {
+					"color": {
+						"background": "var:preset|color|accent-hover",
+						"text": "var:preset|color|base"
+					}
+				}
+			},
+			"caption": {
+				"color": {
+					"text": "var:preset|color|accent-4"
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|small"
+				}
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"variations": {
+					"outline": {
+						"color": {
+							"background": "var:preset|color|base",
+							"text": "var:preset|color|accent-3"
+						},
+						"border": {
+							"color": "var:preset|color|bord-champ",
+							"width": "1.5px",
+							"style": "solid"
+						},
+						"spacing": {
+							"padding": {
+								"top": "11px",
+								"bottom": "11px",
+								"left": "20px",
+								"right": "20px"
+							}
+						},
+						"css": "&:hover, &:focus { background-color: var(--wp--preset--color--accent-soft); color: var(--wp--preset--color--accent-3); }"
+					}
+				}
+			},
+			"core/buttons": {
+				"spacing": {
+					"blockGap": "12px"
+				}
+			},
+			"core/image": {
+				"border": {
+					"radius": "var:custom|rayon|base"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var:preset|color|accent-6"
+				},
+				"border": {
+					"width": "1px"
+				}
+			},
+			"core/table": {
+				"typography": {
+					"fontSize": "var:preset|font-size|medium"
+				}
+			},
+			"core/quote": {
+				"border": {
+					"left": {
+						"color": "var:preset|color|accent-1",
+						"width": "4px",
+						"style": "solid"
+					}
+				},
+				"spacing": {
+					"padding": {
+						"left": "16px"
+					}
+				}
+			}
+		}
+	},
+	"templateParts": [
+		{
+			"area": "header",
+			"name": "header",
+			"title": "En-tête"
+		},
+		{
+			"area": "footer",
+			"name": "footer",
+			"title": "Pied de page"
+		}
+	]
+}

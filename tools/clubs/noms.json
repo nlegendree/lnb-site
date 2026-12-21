@@ -1,0 +1,86 @@
+{
+	"14001": {
+		"adresse": "Gymnase Jacques Sébire, chemin de la Couture"
+	},
+	"14002": {
+		"adresse": "Halle des sports, rue de la Pagnolée",
+		"ville": "Cormelles-le-Royal"
+	},
+	"14006": {
+		"nom": "Billard Club Ébroïcien",
+		"adresse": "",
+		"ville": "Évreux"
+	},
+	"14010": {
+		"nom": "Billard Club Lexovien",
+		"adresse": "Mosaïc (ancienne maison des jeunes), 13 boulevard Louis Pasteur"
+	},
+	"14011": {
+		"nom": "Billard Amical Club Lovérien",
+		"adresse": "3 rue Saint-Jean"
+	},
+	"14012": {
+		"nom": "Billard Club Pacéen",
+		"adresse": "12 rue Montferrand",
+		"ville": "Pacy-sur-Eure"
+	},
+	"14016": {
+		"adresse": "Espace Saint-Exupéry, 3 rue Jules Ferry",
+		"ville": "Saint-Marcel"
+	},
+	"14017": {
+		"nom": "Billard Club de Saint-Nicolas",
+		"adresse": "199 rue de Milan",
+		"ville": "Saint-Nicolas-d’Aliermont"
+	},
+	"14018": {
+		"adresse": "123 rue Pierre-Jean de Béranger",
+		"ville": "Sotteville-lès-Rouen",
+		"site": "https://www.billard-club-sottevillais.com/"
+	},
+	"14023": {
+		"adresse": "8 rue du Manoir"
+	},
+	"14024": {
+		"nom": "Billard Club de Fécamp",
+		"adresse": "5 rue Henri Dunant",
+		"ville": "Fécamp"
+	},
+	"14025": {
+		"adresse": "Centre sportif de la Petite Bouverie, 20 allée Pierre de Coubertin"
+	},
+	"14026": {
+		"adresse": "Centre des arts contemporains, allée de l’Hermitage"
+	},
+	"14027": {
+		"nom": "Billard Club de La Saussaye",
+		"adresse": "Le Mille Club, rue Lesage Maille"
+	},
+	"14029": {
+		"nom": "Club École Havrais de Billard",
+		"adresse": "76 rue des Briquetiers"
+	},
+	"14033": {
+		"adresse": "Le Clos Moisson, 325 allée des Avoineries, Urville-Nacqueville"
+	},
+	"14040": {
+		"adresse": "Place de la République"
+	},
+	"14043": {
+		"nom": "Billard Club Cany-Barville",
+		"adresse": "Complexe sportif Sporticaux, route de Veulettes",
+		"ville": "Cany-Barville"
+	},
+	"14047": {
+		"nom": "Patronage Laïque Argentan",
+		"adresse": "École Pierre Curie, route d’Urou, maison des associations"
+	},
+	"14073": {
+		"adresse": "52 rue Gilles Nicolle"
+	},
+	"14075": {
+		"nom": "Billard Club de Forges-les-Eaux",
+		"adresse": "École Eugène Anne, rue Marette",
+		"ville": "Forges-les-Eaux"
+	}
+}

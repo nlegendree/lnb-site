@@ -1,0 +1,424 @@
+{
+	"source": "https://www.ffbillard.com",
+	"releve_le": "2026-12-21",
+	"clubs": [
+		{
+			"numero": "14001",
+			"nom": "Billard Club de Bernay",
+			"departement": "Eure",
+			"adresse": "Gymnase Jacques Sébire, chemin de la Couture",
+			"code_postal": "27300",
+			"ville": "Bernay",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-bernay-14001.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 5,
+				"carambole_autre": 0,
+				"blackball": 1,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14002",
+			"nom": "Billard Club Cormellois",
+			"departement": "Calvados",
+			"adresse": "Halle des sports, rue de la Pagnolée",
+			"code_postal": "14123",
+			"ville": "Cormelles-le-Royal",
+			"site": "https://billardclubcormellois.fr/",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-cormellois-14002.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 2,
+				"carambole_280": 7,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14006",
+			"nom": "Billard Club Ébroïcien",
+			"departement": "Eure",
+			"adresse": "",
+			"code_postal": "27000",
+			"ville": "Évreux",
+			"site": "http://www.billardclub-evreux.fr",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-ebroicien-14006.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 5,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14010",
+			"nom": "Billard Club Lexovien",
+			"departement": "Calvados",
+			"adresse": "Mosaïc (ancienne maison des jeunes), 13 boulevard Louis Pasteur",
+			"code_postal": "14100",
+			"ville": "Lisieux",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-lexovien-14010.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14011",
+			"nom": "Billard Amical Club Lovérien",
+			"departement": "Eure",
+			"adresse": "3 rue Saint-Jean",
+			"code_postal": "27400",
+			"ville": "Louviers",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-amical-club-loverien-14011.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14012",
+			"nom": "Billard Club Pacéen",
+			"departement": "Eure",
+			"adresse": "12 rue Montferrand",
+			"code_postal": "27120",
+			"ville": "Pacy-sur-Eure",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-paceen-14012.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 4,
+				"carambole_autre": 0,
+				"blackball": 1,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14016",
+			"nom": "Billard Club de Saint-Marcel",
+			"departement": "Eure",
+			"adresse": "Espace Saint-Exupéry, 3 rue Jules Ferry",
+			"code_postal": "27950",
+			"ville": "Saint-Marcel",
+			"site": "http://www.bcsm27.asso.fr",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-saint-marcel-14016.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 5,
+				"carambole_autre": 0,
+				"blackball": 1,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14017",
+			"nom": "Billard Club de Saint-Nicolas",
+			"departement": "Seine-Maritime",
+			"adresse": "199 rue de Milan",
+			"code_postal": "76510",
+			"ville": "Saint-Nicolas-d’Aliermont",
+			"site": "https://www.facebook.com/profile.php?id=100057451270970",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-saint-nicolas-14017.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 6,
+				"carambole_autre": 0,
+				"blackball": 1,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14018",
+			"nom": "Billard Club Sottevillais",
+			"departement": "Seine-Maritime",
+			"adresse": "123 rue Pierre-Jean de Béranger",
+			"code_postal": "76300",
+			"ville": "Sotteville-lès-Rouen",
+			"site": "https://www.billard-club-sottevillais.com/",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-sottevillais-14018.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 2,
+				"carambole_280": 5,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14023",
+			"nom": "Billard Club Osselien",
+			"departement": "Seine-Maritime",
+			"adresse": "8 rue du Manoir",
+			"code_postal": "76350",
+			"ville": "Oissel",
+			"site": "http://www.billardoissel.com/",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-osselien-14023.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 3,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14024",
+			"nom": "Billard Club de Fécamp",
+			"departement": "Seine-Maritime",
+			"adresse": "5 rue Henri Dunant",
+			"code_postal": "76400",
+			"ville": "Fécamp",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-fecamp-14024.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14025",
+			"nom": "Rouen Billard Club",
+			"departement": "Seine-Maritime",
+			"adresse": "Centre sportif de la Petite Bouverie, 20 allée Pierre de Coubertin",
+			"code_postal": "76000",
+			"ville": "Rouen",
+			"site": "http://www.rouenbillardclub.fr",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/rouen-billard-club-14025.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 4,
+				"carambole_280": 4,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 2
+			}
+		},
+		{
+			"numero": "14026",
+			"nom": "Billard Club Gaillonnais",
+			"departement": "Eure",
+			"adresse": "Centre des arts contemporains, allée de l’Hermitage",
+			"code_postal": "27600",
+			"ville": "Gaillon",
+			"site": "http://www.billard-gaillon.fr/",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-gaillonnais-14026.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14027",
+			"nom": "Billard Club de La Saussaye",
+			"departement": "Eure",
+			"adresse": "Le Mille Club, rue Lesage Maille",
+			"code_postal": "27370",
+			"ville": "La Saussaye",
+			"site": "http://billard-lasaussaye.pagesperso-orange.fr",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-la-saussaye-14027.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 4,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14029",
+			"nom": "Club École Havrais de Billard",
+			"departement": "Seine-Maritime",
+			"adresse": "76 rue des Briquetiers",
+			"code_postal": "76600",
+			"ville": "Le Havre",
+			"site": "http://cehb-le-havre.clubeo.com/",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/club-ecole-havrais-de-billard-14029.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 3,
+				"carambole_280": 6,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14033",
+			"nom": "Assun Billard",
+			"departement": "Manche",
+			"adresse": "Le Clos Moisson, 325 allée des Avoineries, Urville-Nacqueville",
+			"code_postal": "50460",
+			"ville": "La Hague",
+			"site": "http://assunbillard.asso-web.com",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/assun-billard-14033.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 7,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14040",
+			"nom": "Argences Billard Club",
+			"departement": "Calvados",
+			"adresse": "Place de la République",
+			"code_postal": "14370",
+			"ville": "Argences",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/argences-billard-club-14040.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14043",
+			"nom": "Billard Club Cany-Barville",
+			"departement": "Seine-Maritime",
+			"adresse": "Complexe sportif Sporticaux, route de Veulettes",
+			"code_postal": "76450",
+			"ville": "Cany-Barville",
+			"site": "http://billardclubcany.fr",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-cany-barville-14043.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 5,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14047",
+			"nom": "Patronage Laïque Argentan",
+			"departement": "Orne",
+			"adresse": "École Pierre Curie, route d’Urou, maison des associations",
+			"code_postal": "61200",
+			"ville": "Argentan",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/patronage-laique-argentan-14047.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 2,
+				"carambole_280": 4,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14071",
+			"nom": "Billard Club de Maromme",
+			"departement": "Seine-Maritime",
+			"adresse": "4 rue Jacquard",
+			"code_postal": "76150",
+			"ville": "Maromme",
+			"site": "https://www.facebook.com/BillardClubMarommeOfficiel",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-maromme-14071.html",
+			"acces_handicape": true,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 1,
+				"carambole_autre": 0,
+				"blackball": 4,
+				"snooker": 3,
+				"americain": 0
+			}
+		},
+		{
+			"numero": "14073",
+			"nom": "Les Andelys Billard Sport",
+			"departement": "Eure",
+			"adresse": "52 rue Gilles Nicolle",
+			"code_postal": "27700",
+			"ville": "Les Andelys",
+			"site": "http://www.facebook.com/LesAndelysBillardsport",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/les-andelys-billard-sport-14073.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 1,
+				"carambole_280": 0,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 1,
+				"americain": 1
+			}
+		},
+		{
+			"numero": "14075",
+			"nom": "Billard Club de Forges-les-Eaux",
+			"departement": "Seine-Maritime",
+			"adresse": "École Eugène Anne, rue Marette",
+			"code_postal": "76440",
+			"ville": "Forges-les-Eaux",
+			"site": "",
+			"fiche_ffb": "https://www.ffbillard.com/clubs/billard-club-de-forges-les-eaux-14075.html",
+			"acces_handicape": false,
+			"billards": {
+				"carambole_310": 0,
+				"carambole_280": 3,
+				"carambole_autre": 0,
+				"blackball": 0,
+				"snooker": 0,
+				"americain": 0
+			}
+		}
+	]
+}

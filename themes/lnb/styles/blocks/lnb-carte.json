@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Carte",
+	"slug": "lnb-carte",
+	"blockTypes": ["core/group", "core/column"],
+	"styles": {
+		"color": { "background": "var:preset|color|base" },
+		"border": { "color": "var:preset|color|accent-6", "width": "1px", "style": "solid", "radius": "var:custom|rayon|base" },
+		"spacing": { "blockGap": "8px", "padding": { "top": "20px", "right": "20px", "bottom": "20px", "left": "20px" } }
+	}
+}

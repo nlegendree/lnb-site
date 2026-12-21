@@ -1,0 +1,11 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Liens en lignes",
+	"slug": "lnb-liens",
+	"blockTypes": ["core/list"],
+	"styles": {
+		"color": { "background": "var:preset|color|base" },
+		"border": { "color": "var:preset|color|accent-6", "width": "1px", "style": "solid", "radius": "var:custom|rayon|base" }
+	}
+}

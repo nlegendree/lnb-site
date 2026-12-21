@@ -1,0 +1,926 @@
+/*
+Theme Name: LNB
+Theme URI: https://billardnormandie.fr/
+Description: Thème de la Ligue de Normandie de Billard, enfant de Twenty Twenty-Five, aux couleurs du calendrier de la ligue.
+Author: Ligue de Normandie de Billard
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 7.1
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lnb
+*/
+
+/* Ce que theme.json ne sait pas exprimer. Couleurs, tailles et espacements viennent toujours de ses variables. */
+
+:root {
+	--lnb-marge: 16px;
+	--lnb-courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+	:root {
+		--lnb-marge: 64px;
+	}
+
+	body {
+		font-size: 1.125rem;
+	}
+}
+
+body {
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-site-blocks > * {
+	margin-block-start: 0;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.lnb-pied a:focus-visible {
+	outline-color: #fff;
+}
+
+/* Colonne de la page : 1 440 px au plus, marges de 64 px (16 px sur téléphone). */
+.lnb-colonne {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1440px;
+	margin-inline: auto !important;
+	padding-inline: var(--lnb-marge);
+}
+
+.lnb-contenu {
+	padding-block: 32px 64px;
+}
+
+.lnb-contenu > * + *,
+.lnb-contenu .lnb-groupe + .lnb-groupe {
+	margin-block-start: 48px;
+}
+
+.lnb-contenu.lnb-article > * + * {
+	margin-block-start: 16px;
+}
+
+/* Les textes suivis gardent une mesure confortable ; cartes, listes de liens et tableaux prennent la largeur. */
+.lnb-contenu :is(p, ul.wp-block-list, ol.wp-block-list):not(.is-style-lnb-liens) {
+	max-width: 46rem;
+}
+
+/* Titres ---------------------------------------------------------------------------------------------------- */
+
+h1, h2 {
+	font-stretch: 68%;
+	word-spacing: 0.06em;
+	text-wrap: balance;
+}
+
+h3, h4, .lnb-etroit, .lnb-ligne-titre, .lnb-ligne-date, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navigation-item__content {
+	font-family: var(--wp--preset--font-family--titres);
+	font-weight: 700;
+	font-stretch: 75%;
+}
+
+/* En-tête --------------------------------------------------------------------------------------------------- */
+
+.lnb-entete-site {
+	position: sticky;
+	z-index: 20;
+	top: var(--wp-admin--admin-bar--height, 0px);
+	view-transition-name: lnb-entete;
+}
+
+.lnb-entete {
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-entete > .lnb-colonne {
+	min-height: 88px;
+}
+
+.lnb-marque {
+	position: relative;
+	flex: none;
+}
+
+.lnb-marque .wp-block-site-title {
+	max-width: 9em;
+	margin: 0;
+	font-size: 1.15rem;
+	line-height: 1.1;
+	text-transform: uppercase;
+}
+
+.lnb-marque .wp-block-site-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.lnb-marque .wp-block-site-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.lnb-menu .wp-block-navigation-item__content {
+	display: flex;
+	align-items: center;
+	min-height: 52px;
+	font-size: 1.0625rem;
+	letter-spacing: 0.03em;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+/* « Trouver un club » : dans l'en-tête sur grand écran seulement, le menu ouvert a déjà « Clubs ». */
+.lnb-entete .lnb-entete-bouton {
+	display: none;
+	flex: none;
+}
+
+@media (min-width: 1360px) {
+	.lnb-entete .lnb-entete-bouton {
+		display: flex;
+	}
+}
+
+@media (min-width: 1200px) {
+	.lnb-menu {
+		margin-inline-start: auto;
+	}
+}
+
+/* Bouton du menu et croix : carrés de 50 px. */
+.lnb-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) {
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+	width: 50px;
+	height: 50px;
+	padding: 0;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+/* Menu ouvert : tout l'écran, grandes lignes, sous-menus dépliés. */
+.lnb-menu .wp-block-navigation__responsive-container.is-menu-open {
+	padding: 19px var(--lnb-marge) 32px;
+}
+
+.lnb-menu .is-menu-open .wp-block-navigation__responsive-container-close {
+	display: flex;
+	top: 0;
+	right: 0;
+}
+
+.lnb-menu .is-menu-open.is-menu-open :is(.wp-block-navigation__responsive-container-content, .wp-block-navigation__container, .wp-block-navigation__submenu-container, .wp-block-navigation-item) {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	justify-content: flex-start;
+	width: 100%;
+	padding: 0 !important;
+	gap: 0;
+	text-align: start;
+}
+
+.lnb-menu .is-menu-open.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding-top: 66px !important;
+}
+
+.lnb-menu .is-menu-open.is-menu-open .wp-block-navigation-item__content {
+	justify-content: flex-start;
+	padding: 0;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+	font-size: 1.4rem;
+}
+
+.lnb-menu .is-menu-open.is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+	min-height: 48px;
+	padding: 0 0 0 24px !important;
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: 1.125rem;
+	font-weight: 400;
+	font-stretch: normal;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.lnb-menu .is-menu-open.is-menu-open .current-menu-item > .wp-block-navigation-item__content {
+	border-bottom: 4px solid var(--wp--preset--color--accent-1);
+}
+
+@media (min-width: 1200px) {
+	.lnb-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__responsive-container-close) {
+		display: none;
+	}
+
+	.lnb-menu .wp-block-navigation__responsive-container.hidden-by-default:not(.is-menu-open) {
+		display: block;
+		position: relative;
+		z-index: auto;
+		width: auto;
+		background: none;
+	}
+
+	.lnb-menu > .wp-block-navigation__responsive-container .wp-block-navigation__container {
+		gap: clamp(16px, 1.8vw, 28px);
+	}
+
+	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content {
+		position: relative;
+		min-height: 88px;
+	}
+
+	/* Barre épaisse sous la rubrique : grise au survol, marine pour la page affichée ; elle glisse d'une page à l'autre. */
+	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
+		content: "";
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 4px;
+		background: var(--wp--preset--color--accent-6);
+		transform: scaleX(0);
+		transition: transform 0.3s var(--lnb-courbe);
+	}
+
+	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item:hover > .wp-block-navigation-item__content::after {
+		transform: scaleX(1);
+	}
+
+	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item:is(.current-menu-item, .current-menu-ancestor, :has(.current-menu-item)) > .wp-block-navigation-item__content::after {
+		background: var(--wp--preset--color--accent-1);
+		transform: scaleX(1);
+		view-transition-name: lnb-onglet;
+	}
+
+	.lnb-menu .has-child > .wp-block-navigation__submenu-container {
+		min-width: 230px !important;
+		padding: 8px 0;
+		border: 1px solid var(--wp--preset--color--accent-6) !important;
+		border-radius: var(--wp--custom--rayon--base);
+		background: var(--wp--preset--color--base) !important;
+		box-shadow: var(--wp--preset--shadow--flottant);
+	}
+
+	.lnb-menu .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
+		min-height: 46px;
+		padding: 0 16px !important;
+		font-family: var(--wp--preset--font-family--texte);
+		font-size: 1.0625rem;
+		font-weight: 400;
+		font-stretch: normal;
+		letter-spacing: normal;
+		text-transform: none;
+	}
+
+	.lnb-menu .wp-block-navigation__submenu-container .wp-block-navigation-item__content:hover {
+		background: var(--wp--preset--color--accent-soft);
+	}
+
+	.lnb-menu .wp-block-navigation__submenu-container .current-menu-item > .wp-block-navigation-item__content {
+		font-weight: 700;
+	}
+}
+
+/* Bandeau ---------------------------------------------------------------------------------------------------- */
+
+.lnb-bandeau > .lnb-colonne {
+	padding-block: 32px;
+}
+
+.lnb-bandeau :is(p, .wp-block-post-date) {
+	max-width: 60rem;
+	color: var(--wp--preset--color--contrast);
+}
+
+.lnb-bandeau .lnb-retour {
+	margin-block-end: 24px;
+}
+
+.lnb-retour .wp-block-button__link::before {
+	content: "";
+	display: inline-block;
+	width: 18px;
+	height: 18px;
+	margin-inline-end: 10px;
+	background: currentColor;
+	vertical-align: -3px;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 12H5m7 7-7-7 7-7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.lnb-bandeau-accueil > .lnb-colonne {
+	padding-block: 48px;
+}
+
+/* Boutons et champs ------------------------------------------------------------------------------------------- */
+
+.wp-element-button {
+	box-sizing: border-box;
+	min-height: 50px;
+	transition: background-color var(--wp--custom--duree);
+}
+
+:is(.wpcf7-form, .wp-block-search) :is(input:not([type="submit"], [type="hidden"]), textarea) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 52px;
+	padding: 12px 14px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	color: inherit;
+	font: inherit;
+}
+
+.wpcf7-form {
+	max-width: 46rem;
+}
+
+.wpcf7-form label {
+	display: block;
+	font-weight: 700;
+}
+
+.wpcf7-form :is(input, textarea, .lnb-liste-champ) {
+	font-weight: 400;
+}
+
+.wpcf7-submit {
+	padding: 11px 20px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	min-height: 50px;
+}
+
+.wpcf7-form .wpcf7-submit {
+	font-weight: 700;
+}
+
+.wpcf7-form textarea {
+	height: 12rem;
+}
+
+.wpcf7-not-valid-tip {
+	color: var(--wp--preset--color--danger) !important;
+	font-weight: 400;
+}
+
+/* Bouton secondaire dans un bloc de LNB Core, où la variation de theme.json n'est pas chargée. */
+.wp-block-lnb-club .is-style-outline .wp-block-button__link {
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-3);
+}
+
+.wp-block-lnb-club .is-style-outline .wp-block-button__link:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+/* Liste déroulante du site (assets/js/liste.js), jamais celle du navigateur. */
+.lnb-liste {
+	position: relative;
+}
+
+.lnb-liste-champ {
+	position: relative;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	min-height: 52px;
+	padding: 10px 48px 10px 14px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	cursor: pointer;
+	user-select: none;
+}
+
+.lnb-liste-champ::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 6px);
+	right: 18px;
+	width: 8px;
+	height: 8px;
+	border: solid var(--wp--preset--color--accent-2);
+	border-width: 0 2.5px 2.5px 0;
+	transform: rotate(45deg);
+}
+
+.lnb-liste-choix {
+	position: absolute;
+	z-index: 20;
+	inset: calc(100% + 6px) 0 auto;
+	max-height: min(60vh, 336px);
+	margin: 0;
+	padding: 4px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1.5px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--flottant);
+	list-style: none;
+}
+
+.lnb-liste-choix[hidden] {
+	display: none;
+}
+
+.lnb-liste-choix.is-haut {
+	inset: auto 0 calc(100% + 6px);
+}
+
+.lnb-liste-option {
+	display: flex;
+	align-items: center;
+	min-height: 46px;
+	padding: 8px 12px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.lnb-liste-option.is-actif {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-liste-option[aria-selected="true"] {
+	font-weight: 700;
+}
+
+/* Cartes -------------------------------------------------------------------------------------------------------- */
+
+.is-style-lnb-carte {
+	position: relative;
+	transition: background-color var(--wp--custom--duree), border-color var(--wp--custom--duree);
+}
+
+.is-style-lnb-carte:has(a:hover) {
+	border-color: var(--wp--preset--color--bord-champ);
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.is-style-lnb-carte :is(h2, h3) {
+	font-family: var(--wp--preset--font-family--titres);
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: 75%;
+	line-height: 1.15;
+	text-transform: none;
+}
+
+.is-style-lnb-carte :is(h2, h3) a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.is-style-lnb-carte :is(h2, h3) a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.is-style-lnb-carte :is(h2, h3) a:focus-visible {
+	outline: none;
+}
+
+.is-style-lnb-carte:has(a:focus-visible) {
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.lnb-carte-article .wp-block-post-featured-image {
+	margin: -20px -20px 12px;
+}
+
+.lnb-carte-article .wp-block-post-featured-image a {
+	pointer-events: none;
+}
+
+/* Rangées de cartes et d'étapes : elles remplissent toujours la largeur. */
+:is(.lnb-cartes, .lnb-etapes).is-layout-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+}
+
+/* Étapes numérotées */
+.lnb-etapes {
+	counter-reset: etape;
+}
+
+.lnb-etapes > .wp-block-group {
+	position: relative;
+	padding-inline-start: 64px;
+	counter-increment: etape;
+}
+
+.lnb-etapes > .wp-block-group::before {
+	content: counter(etape);
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: 46px;
+	height: 46px;
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: 1.5rem;
+	font-style: italic;
+	font-weight: 800;
+	font-stretch: 75%;
+}
+
+/* Lignes cliquables : liens, clubs, dates ------------------------------------------------------------------------- */
+
+.is-style-lnb-liens,
+.lnb-lignes {
+	margin-inline: 0;
+	padding: 0;
+	overflow: hidden;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	list-style: none;
+}
+
+.is-style-lnb-liens > li {
+	margin: 0;
+}
+
+.is-style-lnb-liens > li + li,
+.lnb-lignes > li + li {
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+:is(.is-style-lnb-liens, .lnb-lignes) > li > :is(a, span) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 54px;
+	box-sizing: border-box;
+	padding: 10px 48px 10px 16px;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+	transition: background-color var(--wp--custom--duree);
+}
+
+.is-style-lnb-liens > li > a {
+	font-weight: 700;
+}
+
+:is(.is-style-lnb-liens, .lnb-lignes) > li > a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+:is(.is-style-lnb-liens, .lnb-lignes) > li > a:focus-visible {
+	outline-offset: -3px;
+}
+
+:is(.is-style-lnb-liens, .lnb-lignes) > li > a::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 5px);
+	right: 20px;
+	width: 9px;
+	height: 9px;
+	border: solid var(--wp--preset--color--accent-2);
+	border-width: 2.5px 2.5px 0 0;
+	transform: rotate(45deg);
+}
+
+/* Un lien qui sort du site : la même petite flèche partout. */
+:is(.is-style-lnb-liens, .lnb-lignes) > li > a.lnb-sortie::after,
+.lnb-sortie:not(.wp-block-button__link)::after,
+.wp-block-button__link.lnb-sortie::after {
+	content: "";
+	display: inline-block;
+	width: 0.8em;
+	height: 0.8em;
+	margin-inline-start: 0.3em;
+	border: 0;
+	background: currentColor;
+	transform: none;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 17 17 7M8 7h9v9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:is(.is-style-lnb-liens, .lnb-lignes) > li > a.lnb-sortie::after {
+	top: calc(50% - 9px);
+	right: 16px;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	background: var(--wp--preset--color--accent-2);
+}
+
+.lnb-ligne > :is(a, span) {
+	display: grid !important;
+	gap: 0 24px;
+}
+
+.lnb-ligne-titre,
+.lnb-ligne-date {
+	font-size: 1.25rem;
+	line-height: 1.2;
+}
+
+.lnb-ligne-detail {
+	color: var(--wp--preset--color--accent-4);
+}
+
+@media (min-width: 768px) {
+	.lnb-ligne > :is(a, span) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr);
+	}
+
+	.lnb-dates .lnb-ligne > :is(a, span) {
+		grid-template-columns: 13rem minmax(0, 5fr) minmax(0, 3fr);
+	}
+}
+
+.lnb-groupe :is(h2, h3),
+.wp-block-lnb-prochaines-dates h2 {
+	margin-block: 0 16px;
+}
+
+/* Mode de jeu : un carré de couleur et son nom. */
+.lnb-mode {
+	--mode: var(--wp--custom--mode--hors-ligue);
+	color: var(--mode);
+	white-space: nowrap;
+}
+
+.lnb-mode::before {
+	content: "";
+	display: inline-block;
+	width: 0.65em;
+	height: 0.65em;
+	margin-inline-end: 0.4em;
+	border-radius: 2px;
+	background: var(--mode);
+}
+
+.lnb-mode-libre { --mode: var(--wp--custom--mode--libre); }
+.lnb-mode-cadre { --mode: var(--wp--custom--mode--cadre); }
+.lnb-mode-bande { --mode: var(--wp--custom--mode--bande); }
+.lnb-mode-jeux-de-serie { --mode: var(--wp--custom--mode--jeux-de-serie); }
+.lnb-mode-3-bandes { --mode: var(--wp--custom--mode--3-bandes); }
+.lnb-mode-5-quilles { --mode: var(--wp--custom--mode--5-quilles); }
+.lnb-mode-4-billes { --mode: var(--wp--custom--mode--4-billes); }
+.lnb-mode-casin { --mode: var(--wp--custom--mode--casin); }
+
+/* Fiche d'un club : lignes libellé et valeur. */
+.lnb-fiche {
+	max-width: 52rem;
+	margin: 0 0 24px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-fiche > div {
+	display: grid;
+	gap: 0 24px;
+	padding: 12px 16px;
+}
+
+.lnb-fiche > div + div {
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-fiche dt {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-fiche dd {
+	margin: 0;
+	font-weight: 700;
+}
+
+@media (min-width: 768px) {
+	.lnb-fiche > div {
+		grid-template-columns: 11rem 1fr;
+	}
+}
+
+/* Tableaux */
+.wp-block-table :is(td, th) {
+	padding: 10px 12px;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+	text-align: start;
+	vertical-align: top;
+}
+
+.wp-block-table thead {
+	border: 0;
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.wp-block-table table {
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-fonctions {
+	max-width: 52rem;
+	margin-inline: 0;
+}
+
+.lnb-fonctions td:last-child {
+	font-weight: 700;
+}
+
+/* Info encore inconnue, à donner par la ligue. */
+.lnb-a-confirmer {
+	padding: 4px 8px;
+	border: 1px solid var(--wp--preset--color--attention-bord);
+	border-radius: var(--wp--custom--rayon--case);
+	background: var(--wp--preset--color--attention-soft);
+	color: var(--wp--preset--color--attention);
+}
+
+/* Articles et pagination ------------------------------------------------------------------------------------------- */
+
+.lnb-article :is(.wp-block-image, .wp-block-gallery) {
+	max-width: 58rem;
+	margin-inline: 0 !important;
+	text-align: start;
+}
+
+.lnb-article .wp-block-image img {
+	width: auto !important;
+	max-width: 100%;
+	height: auto !important;
+	max-height: 70vh;
+	object-fit: contain;
+	object-position: left;
+}
+
+.lnb-suite {
+	padding-block: 0 64px;
+}
+
+.lnb-suite a,
+.lnb-pagination :is(a, .page-numbers) {
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 46px;
+	min-height: 46px;
+	padding: 0 14px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lnb-pagination .wp-block-query-pagination-numbers {
+	display: flex;
+	gap: 8px;
+}
+
+.lnb-pagination .page-numbers.current {
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+.lnb-pagination .page-numbers.dots {
+	min-width: 0;
+	padding: 0 4px;
+	border: 0;
+	background: none;
+}
+
+/* Pied de page -------------------------------------------------------------------------------------------------------- */
+
+.lnb-pied > .lnb-colonne {
+	padding-block: 32px 20px;
+}
+
+.lnb-pied :is(p, ul) {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lnb-pied-haut,
+.lnb-pied-bas {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 24px 48px;
+}
+
+.lnb-pied-nom {
+	max-width: 28rem;
+}
+
+.lnb-pied-nom .lnb-etroit {
+	font-size: 1.1rem;
+	text-transform: uppercase;
+}
+
+.lnb-pied-nom p:last-child,
+.lnb-pied nav .lnb-etroit,
+.lnb-pied-bas {
+	color: #b4c8e6;
+}
+
+.lnb-pied-colonnes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 56px;
+}
+
+.lnb-pied a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 32px;
+	color: inherit;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.lnb-pied nav a {
+	color: #fff;
+}
+
+.lnb-pied a:hover {
+	text-decoration: none;
+}
+
+.lnb-pied-bas {
+	align-items: center;
+	gap: 0 24px;
+	margin-top: 24px;
+	padding-top: 8px;
+	border-top: 1px solid rgb(255 255 255 / 0.25);
+	font-size: 1rem;
+}
+
+.lnb-pied-bas ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 24px;
+}
+
+/* Design system */
+.lnb-nuancier {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lnb-nuancier span {
+	display: block;
+	height: 48px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+}
+
+.lnb-nuancier strong {
+	display: block;
+}
+
+.lnb-modes {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	font-weight: 700;
+}
+
+/* D'une page à l'autre : l'en-tête reste, la barre glisse. */
+@media (prefers-reduced-motion: no-preference) {
+	@view-transition {
+		navigation: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

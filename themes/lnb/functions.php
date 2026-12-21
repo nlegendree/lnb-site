@@ -1,0 +1,287 @@
+<?php
+/**
+ * Fonctions du thème LNB, thème enfant de Twenty Twenty-Five.
+ *
+ * @package LNB
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/inc/composition.php';
+
+/* Feuilles de style et modules ------------------------------------------------------------------------------- */
+
+/**
+ * Feuille de style du site (un thème à blocs ne charge pas seul celle du thème enfant).
+ */
+function lnb_styles(): void {
+	wp_enqueue_style( 'lnb-style', get_stylesheet_uri(), array(), wp_get_theme()->get( 'Version' ) );
+}
+add_action( 'wp_enqueue_scripts', 'lnb_styles' );
+
+/**
+ * La même dans l'éditeur, la catégorie des compositions de la ligue et les modules du thème.
+ */
+function lnb_installer(): void {
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'style.css' );
+	register_block_pattern_category( 'lnb', array( 'label' => __( 'Ligue de Normandie', 'lnb' ) ) );
+	foreach ( array( 'liste' => array(), 'formulaire' => array( 'lnb-liste' ) ) as $module => $requis ) {
+		wp_register_script_module( 'lnb-' . $module, get_theme_file_uri( 'assets/js/' . $module . '.js' ), $requis, wp_get_theme()->get( 'Version' ) );
+	}
+}
+add_action( 'init', 'lnb_installer' );
+
+/**
+ * L'extrait des pages est la ligne affichée sous leur titre.
+ */
+function lnb_extrait_des_pages(): void {
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'lnb_extrait_des_pages' );
+
+/**
+ * Module du formulaire de contact : la liste déroulante du site remplace celle du navigateur.
+ *
+ * @param string $html Rendu du code court.
+ * @param string $tag  Nom du code court.
+ */
+function lnb_module_formulaire( $html, $tag ) {
+	if ( 'contact-form-7' === $tag ) {
+		wp_enqueue_script_module( 'lnb-formulaire' );
+	}
+	return $html;
+}
+add_filter( 'do_shortcode_tag', 'lnb_module_formulaire', 10, 2 );
+
+/**
+ * Sans l'extension Contact Form 7, la page Contact s'affiche sans code court visible.
+ *
+ * @param string $html Rendu du bloc Code court.
+ */
+function lnb_formulaire_absent( string $html ): string {
+	return str_contains( $html, '[contact-form-7' ) && ! shortcode_exists( 'contact-form-7' ) ? '' : $html;
+}
+add_filter( 'render_block_core/shortcode', 'lnb_formulaire_absent' );
+
+/* Pages et liens --------------------------------------------------------------------------------------------- */
+
+/**
+ * Pages du site : clé => ID, adresse de secours. Les IDs sont ceux du site d'origine et ne changent jamais ;
+ * les pages créées pour la refonte (90001 et suivantes) sont retrouvées par leur adresse en production.
+ *
+ * @return array<string, array{0: int, 1: string}>
+ */
+function lnb_pages(): array {
+	return array(
+		'accueil'      => array( 7, '/' ),
+		'calendrier'   => array( 23, '/calendrier/' ),
+		'carambole'    => array( 44, '/carambole/' ),
+		'snooker'      => array( 52, '/snooker/' ),
+		'classements'  => array( 2298, '/snooker/tous-les-classements-sur-cuescore/' ),
+		'poches'       => array( 46, '/billards-a-poches/' ),
+		'clubs'        => array( 13, '/clubs/' ),
+		'formation'    => array( 546, '/formation/' ),
+		'ligue'        => array( 38, '/ligue/' ),
+		'presentation' => array( 9, '/ligue/presentation-et-role/' ),
+		'comite'       => array( 11, '/ligue/comite-directeur/' ),
+		'documents'    => array( 69, '/ligue/documents/' ),
+		'aide'         => array( 777, '/ligue/aide-aux-clubs/' ),
+		'actualites'   => array( 71, '/actualites/' ),
+		'contact'      => array( 90004, '/contact/' ),
+		'plan'         => array( 90005, '/plan-du-site/' ),
+		'mentions'     => array( 90002, '/mentions-legales/' ),
+		'cookies'      => array( 90003, '/politique-de-cookies/' ),
+	);
+}
+
+/**
+ * ID d'une page publiée, ou 0.
+ *
+ * @param string $cle Clé de lnb_pages().
+ */
+function lnb_page_id( string $cle ): int {
+	[ $id, $chemin ] = lnb_pages()[ $cle ] ?? array( 0, '' );
+	if ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+		return $id;
+	}
+	$page = '/' === $chemin || '' === $chemin ? null : get_page_by_path( trim( $chemin, '/' ) );
+	return $page && 'publish' === $page->post_status ? $page->ID : 0;
+}
+
+/**
+ * Adresse d'une page du site.
+ *
+ * @param string $cle Clé de lnb_pages().
+ */
+function lnb_url( string $cle ): string {
+	$id = lnb_page_id( $cle );
+	return $id ? (string) get_permalink( $id ) : home_url( lnb_pages()[ $cle ][1] ?? '/' );
+}
+
+/**
+ * Info de la ligue tenue par l'extension LNB Core (vide sans elle).
+ *
+ * @param string $cle Clé de l'info.
+ */
+function lnb_info( string $cle ): string {
+	return function_exists( 'lnb_core_info' ) ? lnb_core_info( $cle ) : '';
+}
+
+/**
+ * Entrée du menu ; avec des enfants, elle ouvre un sous-menu.
+ *
+ * @param string   $cle     Clé de la page.
+ * @param string   $libelle Libellé.
+ * @param string[] $enfants Entrées du sous-menu : clé => libellé.
+ * @param bool     $marquer Souligner l'entrée quand sa page est affichée (non pour une page déjà sous une autre rubrique).
+ */
+function lnb_lien_menu( string $cle, string $libelle, array $enfants = array(), bool $marquer = true ): string {
+	$attributs = array(
+		'label' => $libelle,
+		'url'   => lnb_url( $cle ),
+	);
+	if ( $marquer ) {
+		$attributs += array(
+			'type' => 'page',
+			'id'   => lnb_page_id( $cle ),
+			'kind' => 'post-type',
+		);
+	}
+	$json      = wp_json_encode( $attributs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
+	if ( ! $enfants ) {
+		return "<!-- wp:navigation-link $json /-->\n";
+	}
+	$dedans = '';
+	foreach ( $enfants as $c => $l ) {
+		$dedans .= lnb_lien_menu( $c, $l, array(), $marquer && 'calendrier' !== $cle );
+	}
+	return "<!-- wp:navigation-submenu $json -->\n$dedans<!-- /wp:navigation-submenu -->\n";
+}
+
+/**
+ * Marque la rubrique de la page affichée : un article sous « Actualités », une fiche de club sous « Clubs ».
+ * Les pages et leurs sous-menus sont déjà marqués par WordPress.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc analysé.
+ */
+function lnb_rubrique_active( string $html, array $block ): string {
+	$id        = (int) ( $block['attrs']['id'] ?? 0 );
+	$rubriques = array(
+		lnb_page_id( 'actualites' ) => is_singular( 'post' ) || is_category() || is_home(),
+		lnb_page_id( 'clubs' )      => is_singular( 'lnb_club' ),
+	);
+	if ( ! $id || empty( $rubriques[ $id ] ) ) {
+		return $html;
+	}
+	$balises = new WP_HTML_Tag_Processor( $html );
+	if ( $balises->next_tag( 'li' ) ) {
+		$balises->add_class( 'current-menu-item' );
+	}
+	return $balises->get_updated_html();
+}
+add_filter( 'render_block_core/navigation-link', 'lnb_rubrique_active', 10, 2 );
+
+/**
+ * Un lien qui sort du site (CueScore, Drive, FFB) porte la même petite flèche partout : classe lnb-sortie.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function lnb_liens_sortants( string $html ): string {
+	$ici     = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	$balises = new WP_HTML_Tag_Processor( $html );
+	while ( $balises->next_tag( 'a' ) ) {
+		$hote = wp_parse_url( (string) $balises->get_attribute( 'href' ), PHP_URL_HOST );
+		if ( $hote && $hote !== $ici ) {
+			$balises->add_class( 'lnb-sortie' );
+		}
+	}
+	return $balises->get_updated_html();
+}
+foreach ( array( 'core/list', 'core/paragraph', 'core/button', 'core/heading', 'lnb/club' ) as $lnb_bloc ) {
+	add_filter( 'render_block_' . $lnb_bloc, 'lnb_liens_sortants' );
+}
+unset( $lnb_bloc );
+
+/* Bandeau des pages ------------------------------------------------------------------------------------------ */
+
+/**
+ * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit.
+ *
+ * @param array    $args Arguments de la liaison.
+ * @param WP_Block $bloc Bloc lié.
+ */
+function lnb_chapeau( array $args, WP_Block $bloc ): ?string {
+	$id = (int) ( $bloc->context['postId'] ?? 0 );
+	if ( is_home() && ! is_front_page() ) {
+		$id = (int) get_option( 'page_for_posts' );
+	}
+	$page = get_post( $id );
+	return $page && '' !== $page->post_excerpt ? esc_html( $page->post_excerpt ) : '';
+}
+
+/**
+ * Liaison de blocs « lnb/chapeau ».
+ */
+function lnb_liaisons(): void {
+	register_block_bindings_source(
+		'lnb/chapeau',
+		array(
+			'label'              => __( 'Ligne sous le titre (extrait de la page)', 'lnb' ),
+			'get_value_callback' => 'lnb_chapeau',
+			'uses_context'       => array( 'postId', 'postType' ),
+		)
+	);
+	register_block_bindings_source(
+		'lnb/infos',
+		array(
+			'label'              => __( 'Infos de la ligue', 'lnb' ),
+			'get_value_callback' => static fn( array $args ): string => esc_url( lnb_info( (string) ( $args['cle'] ?? '' ) ) ),
+		)
+	);
+}
+add_action( 'init', 'lnb_liaisons' );
+
+/**
+ * Une ligne vide ne laisse pas de paragraphe vide dans le bandeau.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc analysé.
+ */
+function lnb_chapeau_vide( string $html, array $block ): string {
+	return isset( $block['attrs']['metadata']['bindings'] ) && '' === trim( wp_strip_all_tags( $html ) ) ? '' : $html;
+}
+add_filter( 'render_block_core/paragraph', 'lnb_chapeau_vide', 10, 2 );
+
+/**
+ * Un bouton lié à une info qui n'est pas renseignée ne s'affiche pas.
+ *
+ * @param string $html  Rendu du bloc.
+ * @param array  $block Bloc analysé.
+ */
+function lnb_bouton_sans_adresse( string $html, array $block ): string {
+	$source = $block['attrs']['metadata']['bindings']['url'] ?? array();
+	return 'lnb/infos' === ( $source['source'] ?? '' ) && '' === lnb_info( (string) ( $source['args']['cle'] ?? '' ) ) ? '' : $html;
+}
+add_filter( 'render_block_core/button', 'lnb_bouton_sans_adresse', 10, 2 );
+
+/**
+ * Les liaisons du thème dans l'éditeur.
+ */
+function lnb_liaisons_editeur(): void {
+	wp_enqueue_script( 'lnb-liaisons-editeur', get_theme_file_uri( 'assets/js/liaisons-editeur.js' ), array( 'wp-blocks', 'wp-core-data' ), wp_get_theme()->get( 'Version' ), true );
+	wp_add_inline_script( 'lnb-liaisons-editeur', 'window.lnbInfos = ' . wp_json_encode( array( 'adresse_calendrier' => lnb_info( 'adresse_calendrier' ), 'adresse_commission' => lnb_info( 'adresse_commission' ) ) ) . ';', 'before' );
+}
+add_action( 'enqueue_block_editor_assets', 'lnb_liaisons_editeur' );
+
+/**
+ * Les pages d'aperçu restent hors des moteurs de recherche.
+ *
+ * @param array<string, bool|string> $robots Consignes.
+ * @return array<string, bool|string>
+ */
+function lnb_design_system_prive( array $robots ): array {
+	return is_page( 'design-system' ) ? wp_robots_no_robots( $robots ) : $robots;
+}
+add_filter( 'wp_robots', 'lnb_design_system_prive' );

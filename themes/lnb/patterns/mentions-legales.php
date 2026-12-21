@@ -1,0 +1,38 @@
+<?php
+/**
+ * Title: Mentions légales : contenu
+ * Slug: lnb/mentions-legales
+ * Categories: lnb
+ * Description: Éditeur, hébergeur, données personnelles.
+ * Post Types: page
+ * Block Types: core/post-content
+ * Inserter: yes
+ *
+ * @package LNB
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
+
+echo lnb_section(
+	lnb_titre( __( 'Éditeur du site', 'lnb' ) ),
+	lnb_texte( __( 'Ligue de Normandie de Billard, association régie par la loi du 1er juillet 1901, instance régionale de la Fédération Française de Billard.', 'lnb' ) ),
+	lnb_texte( lnb_a_confirmer( __( 'siège, numéro RNA et numéro SIRET', 'lnb' ) ) ),
+	lnb_titre( __( 'Directeur de la publication', 'lnb' ), 3 ),
+	lnb_texte( lnb_a_confirmer( __( 'nom et fonction', 'lnb' ) ) )
+);
+echo lnb_section(
+	lnb_titre( __( 'Hébergeur', 'lnb' ) ),
+	lnb_texte( __( 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.', 'lnb' ) )
+);
+echo lnb_section(
+	lnb_titre( __( 'Données personnelles', 'lnb' ) ),
+	lnb_texte( __( 'Le formulaire de contact demande un nom, une adresse e-mail et un message. Ils servent uniquement à répondre, et sont effacés au plus tard trois ans après.', 'lnb' ) ),
+	lnb_texte( __( 'Pour voir, corriger ou effacer vos données, écrivez à la ligue par ', 'lnb' ) . '<a href="' . esc_url( lnb_url( 'contact' ) ) . '">' . __( 'la page Contact', 'lnb' ) . '</a>' ),
+	lnb_texte( __( 'En cas de désaccord, vous pouvez saisir la CNIL (www.cnil.fr).', 'lnb' ) )
+);
+echo lnb_section(
+	lnb_titre( __( 'Textes et photos', 'lnb' ) ),
+	lnb_texte( __( 'Ils appartiennent à la ligue ou à leurs auteurs. Une personne photographiée peut demander le retrait de sa photo, par la même page.', 'lnb' ) )
+);

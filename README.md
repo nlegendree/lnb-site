@@ -1,0 +1,53 @@
+# Site de la Ligue de Normandie de Billard
+
+Le futur site de [billardnormandie.fr](https://billardnormandie.fr/) : un thème WordPress (**LNB**) et une petite
+extension (**LNB Core**), à installer sur le site actuel. Travail en cours, rien n'est encore en ligne.
+
+## Voir l'aperçu
+
+Les liens s'ouvrent dans le navigateur, sans rien installer, en une à deux minutes. Rien de ce qu'on y fait n'est
+enregistré.
+
+**Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
+
+<!-- apercu-visiteur -->
+<!-- /apercu-visiteur -->
+
+**Pour le webmestre** : le même site, avec l'administration de WordPress.
+
+<!-- apercu -->
+<!-- /apercu -->
+
+Le **design system** (couleurs, boutons, cartes, listes) se voit à l'adresse `/design-system/` de l'aperçu.
+
+Si l'aperçu ne s'ouvre pas : essayer dans une fenêtre de navigation privée, puis sans bloqueur de publicité. Après une
+modification, l'ancienne version peut rester cinq minutes.
+
+## Les documents
+
+| Document | Ce qu'on y trouve |
+|---|---|
+| [Règles du projet](CLAUDE.md) | Contraintes techniques, choix, données à ne jamais publier |
+| [Adresses des pages](docs/adresses-des-pages.md) | Les nouvelles adresses, les pages retirées, les redirections |
+| [Mise en production](docs/mise-en-production.md) | Ce qu'il faudra faire une fois les accès obtenus |
+
+## Le dépôt
+
+```
+themes/lnb/          Thème enfant de Twenty Twenty-Five (thème à blocs, sans étape de build)
+plugins/lnb-core/    Extension : clubs, prochaines dates du calendrier, infos de la ligue, redirections
+playground/          Aperçu : blueprints, contenu trié (content.xml, généré), clubs, images à la une
+tools/               Export et tri du site actuel, relevé des clubs, aperçu local, fichiers ZIP
+docs/                Documentation
+```
+
+Travailler en local (Node 22 ou plus) :
+
+```
+node tools/playground/local.mjs          # le site sur http://localhost:9400, avec les fichiers du dossier
+node tools/playground/set-branch.mjs     # sur une nouvelle branche : fait pointer l'aperçu sur elle
+tools/paquets.sh                         # les deux ZIP à téléverser dans WordPress
+```
+
+Refaire le contenu depuis le site actuel : `node tools/export/export.mjs`, puis `node tools/export/to-wxr.mjs`.
+Refaire la liste des clubs depuis le site de la fédération : `node tools/clubs/relever.mjs`.

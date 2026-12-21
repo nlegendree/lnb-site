@@ -1,0 +1,62 @@
+# CLAUDE.md : règles permanentes du site de la ligue
+
+Refonte de https://billardnormandie.fr/ (WordPress chez OVH, accès pas encore obtenus). Le livrable est un thème
+enfant (`themes/lnb`) et une petite extension (`plugins/lnb-core`), installés sur le site existant.
+Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulement).
+
+## Ce dépôt est public
+
+- Jamais de donnée venant du dépôt privé `lnb-calendar` (`data/` : joueurs, licences, convocations, contacts).
+- Jamais de téléphone, d'adresse e-mail ni d'adresse de domicile d'une personne, dans le contenu, le code, les
+  documents ou les messages de commit. Une salle de billard peut avoir son adresse.
+- L'export brut (`tools/export/data/`) n'est jamais committé. Seul le contenu trié l'est : `tools/export/tri.json` liste
+  les articles et les images écartés, et `to-wxr.mjs` s'arrête s'il reste un téléphone, un e-mail ou un domicile.
+- Une info inconnue est marquée [À CONFIRMER] ; on n'invente ni nom, ni date, ni chiffre.
+
+## Thème
+
+- Thème enfant de Twenty Twenty-Five, **blocs uniquement** : pas de page builder, de jQuery, de framework CSS ni
+  d'étape de build. Le parent n'est jamais modifié.
+- Réglages visuels **d'abord dans `theme.json`**, CSS ensuite. Couleurs, polices et espacements sont ceux du design
+  system de `lnb-calendar` (`DESIGN.md`) : le site et le calendrier doivent se ressembler.
+- Polices hébergées dans `assets/fonts`, aucun appel à un service tiers sans accord de l'internaute.
+- Tout nouvel élément est ajouté à la page `/design-system/` (composition `lnb/design-system`).
+- Noms en français dans le code, comme au BCS. Préfixes : `lnb_` (PHP), `lnb/` (compositions et blocs), `lnb-` (CSS).
+  Domaines de traduction : `lnb` et `lnb-core`.
+- WordPress 7.1 et PHP 8.1 au minimum, dernière version visée. Sorties échappées, aucune requête SQL directe.
+- Le thème s'affiche sans erreur si LNB Core ou Contact Form 7 est absent.
+
+## Pages
+
+- Le contenu d'une page est une composition `patterns/<page>-contenu.php`, écrite avec les fonctions de
+  `inc/composition.php` ; le blueprint la copie dans la page. Pour changer une mise en page, on change la composition.
+- Le bandeau, l'en-tête et le pied de page sont des compositions fixes appelées par les modèles.
+- Les identifiants des pages existantes sont gardés. Adresses, pages retirées et redirections : `tools/export/adresses.json`
+  (voir `docs/adresses-des-pages.md`), à garder identique à `plugins/lnb-core/includes/redirections.php`.
+  Un lien du thème part toujours de `lnb_url( 'clubs' )`, jamais d'une adresse écrite en dur.
+- Les maquettes S01 à S09 (page « Site » du canvas Claude Design) attendent la validation de Nathan : l'accueil,
+  l'en-tête et le pied de page les suivent déjà, les autres écrans sont provisoires.
+
+## Extension LNB Core
+
+- Clubs (type `lnb_club`), infos de la ligue (option `lnb_infos`), prochaines dates (lues dans le `calendar.json` du
+  calendrier public), redirections. Le contenu y vit, jamais dans le thème.
+- L'adresse du calendrier et celle de la commission sont des réglages. Calendrier injoignable ou sans date : le bloc
+  « Prochaines dates » ne s'affiche pas.
+
+## Interface
+
+- Site en français, public souvent senior : WCAG AA, cibles d'au moins 44 px (32 px entre les liens du pied de page),
+  clavier, mouvement réduit respecté, tout le contenu lisible sans JavaScript.
+- Titre court, une ligne de texte, pas plus. Ni point médian, ni tiret long. Peu d'arrondis.
+- Jamais de liste déroulante native visible : `select[data-lnb-liste]` et `assets/js/liste.js`.
+- Longue liste : pagination « Précédent, numéros, Suivant ». Une carte ou une ligne est cliquable en entier.
+- Ce qui n'est pas renseigné ne s'affiche pas.
+
+## Aperçu
+
+- WordPress Playground, à partir de `playground/blueprint.json`, qui doit toujours fonctionner sur la branche de travail.
+- Sur une nouvelle branche ou après une modification du blueprint : `node tools/playground/set-branch.mjs`. Ce script
+  écrit `playground/apercu-visiteur.json` et les liens du README : ne pas les modifier à la main.
+- Vérifier avant chaque envoi avec `node tools/playground/local.mjs`, à 1 440 px et 390 px.
+- Les images restent à leur adresse d'origine sur billardnormandie.fr ; `playground/apercu.php` ne sert qu'à l'aperçu.

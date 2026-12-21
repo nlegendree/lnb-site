@@ -1,0 +1,774 @@
+[
+	{
+		"article": 1434,
+		"id": 1435,
+		"type": "image/jpeg",
+		"fichier": "2023/03/Formation-11.03.2023.jpg",
+		"largeur": 2016,
+		"hauteur": 1512,
+		"tailles": {
+			"medium": {
+				"file": "Formation-11.03.2023-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Formation-11.03.2023-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Formation-11.03.2023-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1404,
+		"id": 1405,
+		"type": "image/jpeg",
+		"fichier": "2023/01/Christian1-1.jpg",
+		"largeur": 1536,
+		"hauteur": 2048,
+		"tailles": {
+			"medium": {
+				"file": "Christian1-1-225x300.jpg",
+				"width": 225,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Christian1-1-768x1024.jpg",
+				"width": 768,
+				"height": 1024,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Christian1-1-768x1024.jpg",
+				"width": 768,
+				"height": 1024,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1399,
+		"id": 1400,
+		"type": "image/jpeg",
+		"fichier": "2022/12/bonne-annee-effet-dore.jpg",
+		"largeur": 800,
+		"hauteur": 554,
+		"tailles": {
+			"medium": {
+				"file": "bonne-annee-effet-dore-300x208.jpg",
+				"width": 300,
+				"height": 208,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "bonne-annee-effet-dore-768x532.jpg",
+				"width": 768,
+				"height": 532,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1358,
+		"id": 1360,
+		"type": "image/jpeg",
+		"fichier": "2022/11/IMG_20221105_102510-snooker.jpg",
+		"largeur": 4624,
+		"hauteur": 2134,
+		"tailles": {
+			"medium": {
+				"file": "IMG_20221105_102510-snooker-300x138.jpg",
+				"width": 300,
+				"height": 138,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMG_20221105_102510-snooker-768x354.jpg",
+				"width": 768,
+				"height": 354,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMG_20221105_102510-snooker-1024x473.jpg",
+				"width": 1024,
+				"height": 473,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1349,
+		"id": 1350,
+		"type": "image/jpeg",
+		"fichier": "2022/11/Le-Havre-1.jpeg",
+		"largeur": 640,
+		"hauteur": 480,
+		"tailles": {
+			"medium": {
+				"file": "Le-Havre-1-300x225.jpeg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1317,
+		"id": 1318,
+		"type": "image/jpeg",
+		"fichier": "2022/09/Trophée-arbitres-2022.jpg",
+		"largeur": 1778,
+		"hauteur": 1281,
+		"tailles": {
+			"medium": {
+				"file": "Trophée-arbitres-2022-300x216.jpg",
+				"width": 300,
+				"height": 216,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Trophée-arbitres-2022-768x553.jpg",
+				"width": 768,
+				"height": 553,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Trophée-arbitres-2022-1024x738.jpg",
+				"width": 1024,
+				"height": 738,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1312,
+		"id": 1313,
+		"type": "image/jpeg",
+		"fichier": "2022/09/2022-09-Trophe-e-Manu-Les-vainqueurs-1.jpeg",
+		"largeur": 640,
+		"hauteur": 427,
+		"tailles": {
+			"medium": {
+				"file": "2022-09-Trophe-e-Manu-Les-vainqueurs-1-300x200.jpeg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1189,
+		"id": 1191,
+		"type": "image/jpeg",
+		"fichier": "2022/07/IMG_0502-1-bis.jpg",
+		"largeur": 750,
+		"hauteur": 563,
+		"tailles": {
+			"medium": {
+				"file": "IMG_0502-1-bis-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1140,
+		"id": 1169,
+		"type": "image/jpeg",
+		"fichier": "2022/06/Scan.jpg",
+		"largeur": 800,
+		"hauteur": 438,
+		"tailles": {
+			"medium": {
+				"file": "Scan-300x164.jpg",
+				"width": 300,
+				"height": 164,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Scan-768x420.jpg",
+				"width": 768,
+				"height": 420,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1125,
+		"id": 1126,
+		"type": "image/jpeg",
+		"fichier": "2022/06/20200916_164827-bis.jpg",
+		"largeur": 650,
+		"hauteur": 365,
+		"tailles": {
+			"medium": {
+				"file": "20200916_164827-bis-300x168.jpg",
+				"width": 300,
+				"height": 168,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1099,
+		"id": 1100,
+		"type": "image/jpeg",
+		"fichier": "2022/05/FL-3-Bandes-R2-Bernay-22.05.2022-bis.jpg",
+		"largeur": 800,
+		"hauteur": 361,
+		"tailles": {
+			"medium": {
+				"file": "FL-3-Bandes-R2-Bernay-22.05.2022-bis-300x135.jpg",
+				"width": 300,
+				"height": 135,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "FL-3-Bandes-R2-Bernay-22.05.2022-bis-768x347.jpg",
+				"width": 768,
+				"height": 347,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1095,
+		"id": 1096,
+		"type": "image/jpeg",
+		"fichier": "2022/05/Finale-Ligue-Bande-R1-08.05.2022.jpg",
+		"largeur": 4000,
+		"hauteur": 3000,
+		"tailles": {
+			"medium": {
+				"file": "Finale-Ligue-Bande-R1-08.05.2022-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Finale-Ligue-Bande-R1-08.05.2022-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Finale-Ligue-Bande-R1-08.05.2022-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1089,
+		"id": 1090,
+		"type": "image/jpeg",
+		"fichier": "2022/05/Scan-bis.jpg",
+		"largeur": 600,
+		"hauteur": 815,
+		"tailles": {
+			"medium": {
+				"file": "Scan-bis-221x300.jpg",
+				"width": 221,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1069,
+		"id": 1070,
+		"type": "image/jpeg",
+		"fichier": "2022/04/3-Bandes-Cormelles.jpg",
+		"largeur": 4032,
+		"hauteur": 1960,
+		"tailles": {
+			"medium": {
+				"file": "3-Bandes-Cormelles-300x146.jpg",
+				"width": 300,
+				"height": 146,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "3-Bandes-Cormelles-768x373.jpg",
+				"width": 768,
+				"height": 373,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "3-Bandes-Cormelles-1024x498.jpg",
+				"width": 1024,
+				"height": 498,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1064,
+		"id": 1065,
+		"type": "image/jpeg",
+		"fichier": "2022/04/Podium.jpg",
+		"largeur": 5184,
+		"hauteur": 3456,
+		"tailles": {
+			"medium": {
+				"file": "Podium-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Podium-768x512.jpg",
+				"width": 768,
+				"height": 512,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Podium-1024x683.jpg",
+				"width": 1024,
+				"height": 683,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1055,
+		"id": 1056,
+		"type": "image/jpeg",
+		"fichier": "2022/04/Scotch-double-cup-2022.jpg",
+		"largeur": 480,
+		"hauteur": 360,
+		"tailles": {
+			"medium": {
+				"file": "Scotch-double-cup-2022-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1050,
+		"id": 1051,
+		"type": "image/jpeg",
+		"fichier": "2022/03/D1-5-quilles-JPG.jpg",
+		"largeur": 4032,
+		"hauteur": 2268,
+		"tailles": {
+			"medium": {
+				"file": "D1-5-quilles-JPG-300x169.jpg",
+				"width": 300,
+				"height": 169,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "D1-5-quilles-JPG-768x432.jpg",
+				"width": 768,
+				"height": 432,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "D1-5-quilles-JPG-1024x576.jpg",
+				"width": 1024,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 988,
+		"id": 990,
+		"type": "image/jpeg",
+		"fichier": "2022/01/Textes-bonne-annee-2022.jpg",
+		"largeur": 640,
+		"hauteur": 427,
+		"tailles": {
+			"medium": {
+				"file": "Textes-bonne-annee-2022-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 984,
+		"id": 985,
+		"type": "image/jpeg",
+		"fichier": "2021/12/bank-2547356_1280.jpg",
+		"largeur": 1280,
+		"hauteur": 816,
+		"tailles": {
+			"medium": {
+				"file": "bank-2547356_1280-300x191.jpg",
+				"width": 300,
+				"height": 191,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "bank-2547356_1280-768x490.jpg",
+				"width": 768,
+				"height": 490,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "bank-2547356_1280-1024x653.jpg",
+				"width": 1024,
+				"height": 653,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 869,
+		"id": 870,
+		"type": "image/jpeg",
+		"fichier": "2021/10/Téléthon-2021.jpg",
+		"largeur": 4624,
+		"hauteur": 2084,
+		"tailles": {
+			"medium": {
+				"file": "Téléthon-2021-300x135.jpg",
+				"width": 300,
+				"height": 135,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Téléthon-2021-768x346.jpg",
+				"width": 768,
+				"height": 346,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Téléthon-2021-1024x462.jpg",
+				"width": 1024,
+				"height": 462,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 770,
+		"id": 771,
+		"type": "image/jpeg",
+		"fichier": "2021/09/IMG_0748.jpg",
+		"largeur": 3264,
+		"hauteur": 2448,
+		"tailles": {
+			"medium": {
+				"file": "IMG_0748-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMG_0748-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMG_0748-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 740,
+		"id": 741,
+		"type": "image/jpeg",
+		"fichier": "2021/03/euro-e1438003395665-bis.jpg",
+		"largeur": 700,
+		"hauteur": 495,
+		"tailles": {
+			"medium": {
+				"file": "euro-e1438003395665-bis-300x212.jpg",
+				"width": 300,
+				"height": 212,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 686,
+		"id": 687,
+		"type": "image/jpeg",
+		"fichier": "2020/09/conditions-de-reprise-des-competitions-2.jpg",
+		"largeur": 600,
+		"hauteur": 848,
+		"tailles": {
+			"medium": {
+				"file": "conditions-de-reprise-des-competitions-2-212x300.jpg",
+				"width": 212,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 659,
+		"id": 660,
+		"type": "image/jpeg",
+		"fichier": "2020/09/20200916_164827.jpg",
+		"largeur": 500,
+		"hauteur": 281,
+		"tailles": {
+			"medium": {
+				"file": "20200916_164827-300x169.jpg",
+				"width": 300,
+				"height": 169,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 654,
+		"id": 655,
+		"type": "image/jpeg",
+		"fichier": "2020/09/IMG_0253-1-bis.jpg",
+		"largeur": 500,
+		"hauteur": 375,
+		"tailles": {
+			"medium": {
+				"file": "IMG_0253-1-bis-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 616,
+		"id": 269,
+		"type": "image/jpeg",
+		"fichier": "2019/09/fond_billard.jpg",
+		"largeur": 2200,
+		"hauteur": 1200,
+		"tailles": {
+			"medium": {
+				"file": "fond_billard-300x164.jpg",
+				"width": 300,
+				"height": 164,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "fond_billard-768x419.jpg",
+				"width": 768,
+				"height": 419,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "fond_billard-1024x559.jpg",
+				"width": 1024,
+				"height": 559,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 564,
+		"id": 568,
+		"type": "image/jpeg",
+		"fichier": "2020/01/Pierre-Martory-bis.jpg",
+		"largeur": 407,
+		"hauteur": 271,
+		"tailles": {
+			"medium": {
+				"file": "Pierre-Martory-bis-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 527,
+		"id": 528,
+		"type": "image/jpeg",
+		"fichier": "2020/01/20200118-3B-D2-ROUEN-ALBERT-MORANGIS1.jpg",
+		"largeur": 1280,
+		"hauteur": 720,
+		"tailles": {
+			"medium": {
+				"file": "20200118-3B-D2-ROUEN-ALBERT-MORANGIS1-300x169.jpg",
+				"width": 300,
+				"height": 169,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "20200118-3B-D2-ROUEN-ALBERT-MORANGIS1-768x432.jpg",
+				"width": 768,
+				"height": 432,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "20200118-3B-D2-ROUEN-ALBERT-MORANGIS1-1024x576.jpg",
+				"width": 1024,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 524,
+		"id": 623,
+		"type": "image/jpeg",
+		"fichier": "2020/03/bonne-annee_076b-e1583945811576.jpg",
+		"largeur": 600,
+		"hauteur": 523,
+		"tailles": {
+			"medium": {
+				"file": "bonne-annee_076b-300x261.jpg",
+				"width": 300,
+				"height": 261,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "bonne-annee_076b-768x669.jpg",
+				"width": 768,
+				"height": 669,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 437,
+		"id": 438,
+		"type": "image/jpeg",
+		"fichier": "2019/12/1210C709-D945-41C6-94A0-6CE10EC34255_1_201_a.jpeg",
+		"largeur": 1000,
+		"hauteur": 604,
+		"tailles": {
+			"medium": {
+				"file": "1210C709-D945-41C6-94A0-6CE10EC34255_1_201_a-300x181.jpeg",
+				"width": 300,
+				"height": 181,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "1210C709-D945-41C6-94A0-6CE10EC34255_1_201_a-768x464.jpeg",
+				"width": 768,
+				"height": 464,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 421,
+		"id": 422,
+		"type": "image/jpeg",
+		"fichier": "2019/09/bernay.jpg",
+		"largeur": 1024,
+		"hauteur": 768,
+		"tailles": {
+			"medium": {
+				"file": "bernay-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "bernay-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "bernay-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 395,
+		"id": 396,
+		"type": "image/jpeg",
+		"fichier": "2019/09/IMG_0622-2.jpeg",
+		"largeur": 4864,
+		"hauteur": 3648,
+		"tailles": {
+			"medium": {
+				"file": "IMG_0622-2-300x225.jpeg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMG_0622-2-768x576.jpeg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMG_0622-2-1024x768.jpeg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 391,
+		"id": 392,
+		"type": "image/jpeg",
+		"fichier": "2019/09/FB_IMG_1568092290684.jpg",
+		"largeur": 2040,
+		"hauteur": 1243,
+		"tailles": {
+			"medium": {
+				"file": "FB_IMG_1568092290684-300x183.jpg",
+				"width": 300,
+				"height": 183,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "FB_IMG_1568092290684-768x468.jpg",
+				"width": 768,
+				"height": 468,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "FB_IMG_1568092290684-1024x624.jpg",
+				"width": 1024,
+				"height": 624,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 236,
+		"id": 317,
+		"type": "image/jpeg",
+		"fichier": "2019/08/38281.jpg",
+		"largeur": 770,
+		"hauteur": 470,
+		"tailles": {
+			"medium": {
+				"file": "38281-300x183.jpg",
+				"width": 300,
+				"height": 183,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "38281-768x469.jpg",
+				"width": 768,
+				"height": 469,
+				"mime-type": "image/jpeg"
+			}
+		}
+	}
+]

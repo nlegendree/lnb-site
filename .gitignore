@@ -1,0 +1,11 @@
+# Données brutes de l'export du site : jamais committées (coordonnées personnelles, noms de mineurs)
+tools/export/data/
+
+# Divers
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Fichiers ZIP fabriqués par tools/paquets.sh
+paquets/
