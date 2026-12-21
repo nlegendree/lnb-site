@@ -33,6 +33,7 @@ function lnb_modules(): array {
 		'joueurs'    => array(),
 		'service'    => array(),
 		'documents'  => array(),
+		'menu'       => array(),
 	);
 }
 
@@ -49,6 +50,7 @@ function lnb_modules_utiles( $html ) {
 		'data-lnb-joueurs'    => 'joueurs',
 		'data-lnb-service'    => 'service',
 		'lnb-documents-corps' => 'documents',
+		'wp-block-navigation__responsive-container-close' => 'menu',
 	);
 	foreach ( $reperes as $repere => $module ) {
 		if ( is_string( $html ) && str_contains( $html, $repere ) ) {

@@ -45,6 +45,11 @@ body {
 	outline-offset: 2px;
 }
 
+/* Le thème parent entoure aussi ce qu'on touche du doigt : le contour est gardé pour le clavier. */
+.wp-site-blocks :focus:not(:focus-visible) {
+	outline: 0;
+}
+
 .lnb-pied a:focus-visible {
 	outline-color: #fff;
 }
@@ -190,8 +195,8 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	}
 }
 
-/* Bouton du menu et croix, comme sur le site du BCS : un carré, deux traits qui pivotent et se croisent (0,45 s)
-   pendant que le menu apparaît en fondu (0,3 s). La croix prend exactement la place du bouton. */
+/* Bouton du menu et croix, comme sur le site du BCS : un carré, deux traits qui pivotent et se croisent
+   pendant que le menu apparaît en fondu (0,2 s). La fermeture fait l'inverse, à la même vitesse (assets/js/menu.js). La croix prend exactement la place du bouton. */
 .lnb-menu :is(.wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) {
 	box-sizing: border-box;
 	width: 52px;
@@ -250,7 +255,6 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	box-sizing: border-box;
 	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--lnb-entete));
 	padding: 0 var(--lnb-marge) 16px;
-	border-top: 1px solid var(--lnb-trait-bandeau);
 }
 
 .lnb-menu .is-menu-open :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog) {
@@ -353,15 +357,27 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 
 @media (prefers-reduced-motion: no-preference) {
 	.lnb-menu .wp-block-navigation__responsive-container.is-menu-open {
-		animation: lnb-fondu 0.3s ease-out both;
+		animation: lnb-fondu 0.2s ease-in-out both;
 	}
 
 	.lnb-menu .is-menu-open .wp-block-navigation__responsive-container-close::before {
-		animation: lnb-croix-1 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+		animation: lnb-croix-1 0.2s ease-in-out both;
 	}
 
 	.lnb-menu .is-menu-open .wp-block-navigation__responsive-container-close::after {
-		animation: lnb-croix-2 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+		animation: lnb-croix-2 0.2s ease-in-out both;
+	}
+
+	.lnb-menu .wp-block-navigation__responsive-container.lnb-se-ferme {
+		animation-name: lnb-fondu-fin;
+	}
+
+	.lnb-menu .lnb-se-ferme .wp-block-navigation__responsive-container-close::before {
+		animation-name: lnb-croix-1-fin;
+	}
+
+	.lnb-menu .lnb-se-ferme .wp-block-navigation__responsive-container-close::after {
+		animation-name: lnb-croix-2-fin;
 	}
 }
 
@@ -375,6 +391,24 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 
 @keyframes lnb-croix-2 {
 	from { transform: translateY(4px) rotate(0); }
+}
+
+@keyframes lnb-fondu-fin {
+	to { opacity: 0; }
+}
+
+@keyframes lnb-croix-1-fin {
+	to { transform: translateY(-4px) rotate(0); }
+}
+
+@keyframes lnb-croix-2-fin {
+	to { transform: translateY(4px) rotate(0); }
+}
+
+/* Pendant la fermeture, le bouton du menu est déjà là, sous la croix qui s'efface. */
+.has-modal-open .lnb-menu .wp-block-navigation__responsive-container-open:has(+ .lnb-se-ferme)::before,
+.has-modal-open .lnb-menu .wp-block-navigation__responsive-container-open:has(+ .lnb-se-ferme)::after {
+	opacity: 1;
 }
 
 @media (min-width: 1240px) {
@@ -665,6 +699,12 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	.lnb-bande > .lnb-colonne > .lnb-tete > .wp-block-button {
 		order: 2;
 		margin-block-start: 16px;
+	}
+
+	/* Page Actualités : le bouton « Suivre la ligue sur Facebook » reste en haut, avant la première publication. */
+	.lnb-bande > .lnb-colonne:has(.lnb-toutes) > .lnb-tete > .wp-block-button {
+		order: 0;
+		margin-block: 0 16px;
 	}
 
 	.lnb-bande > .lnb-colonne > .lnb-apres {
