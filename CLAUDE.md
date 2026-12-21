@@ -50,7 +50,8 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   dossiers, qui s'ouvrent dans Drive. Un fichier de contacts n'est jamais montré (`lnb_core_document_prive()`).
 - Actualités (bloc `lnb/actualites`, `includes/actualites.php`) : publications Facebook et articles du site mélangés par
   date, sur l'accueil et la page Actualités. Facebook est lu chaque heure (`LNB_FACEBOOK_JETON`), photos recopiées sur le
-  site, anciennes publications gardées ; sans jeton, les articles et le bouton « Suivre » restent.
+  site, anciennes publications gardées ; sans jeton (aperçu compris), le cadre officiel de Facebook (Page Plugin, comme au
+  BCS) montre les vraies publications à côté des articles, après accord (`assets/js/service.js`).
 - Archives : les fichiers de l'ancien site (`donnees/archives.json`, écrit par `tools/export/archives.mjs`) forment le
   groupe « Archives du site » de la page Documents. `assets/js/documents.js` change de dossier sans recharger la page ;
   sur ordinateur, ouvrir un groupe ferme les autres.

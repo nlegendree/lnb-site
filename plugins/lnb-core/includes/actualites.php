@@ -2,8 +2,8 @@
 /**
  * Actualités : les publications Facebook et les articles du site, mélangés, du plus récent au plus ancien.
  *
- * Une publication mène à Facebook, un article à sa page. Sans jeton Facebook, il reste les articles et le bouton
- * « Suivre la ligue sur Facebook ».
+ * Une publication mène à Facebook, un article à sa page. Sans jeton Facebook, le site ne peut pas
+ * lire les publications : le cadre officiel de Facebook les montre à côté des articles, après accord de l'internaute.
  *
  * @package LNB_Core
  */
@@ -30,18 +30,7 @@ function lnb_core_actualites(): array {
 		),
 		$articles
 	);
-	$publications = lnb_core_facebook_publications();
-	if ( lnb_core_exemples() && ! lnb_core_facebook_regle() ) {
-		// L'aperçu montre des exemples récents, et d'autres parmi les articles.
-		$dates = array_map( static fn( int $jours ): string => wp_date( 'Y-m-d', time() - $jours * DAY_IN_SECONDS ), array( 2, 9 ) );
-		foreach ( array( 1, 4 ) as $rang ) {
-			if ( isset( $liste[ $rang ] ) ) {
-				$dates[] = gmdate( 'Y-m-d', strtotime( $liste[ $rang ]['date'] . ' UTC' ) + DAY_IN_SECONDS );
-			}
-		}
-		$publications = lnb_core_facebook_exemples( $dates );
-	}
-	foreach ( $publications as $publication ) {
+	foreach ( lnb_core_facebook_publications() as $publication ) {
 		$liste[] = array(
 			'date'        => $publication['date'],
 			'publication' => $publication,
@@ -107,8 +96,9 @@ function lnb_core_bloc_actualites( array $attributs ): string {
 			lnb_core_facebook_exemples( array( wp_date( 'Y-m-d' ), wp_date( 'Y-m-d', time() - WEEK_IN_SECONDS ) ) )
 		)
 		: lnb_core_actualites();
-	$nombre = $toutes ? (int) get_option( 'posts_per_page' ) : max( 1, (int) $attributs['nombre'] );
 	$page   = $toutes ? max( 1, (int) get_query_var( 'paged' ) ) : 1;
+	$cadre  = $attributs['exemple'] || lnb_core_facebook_regle() || $page > 1 ? '' : lnb_core_facebook_cadre();
+	$nombre = $toutes ? (int) get_option( 'posts_per_page' ) : max( 1, (int) $attributs['nombre'] - ( '' === $cadre ? 0 : 1 ) );
 	$vues   = array_slice( $liste, ( $page - 1 ) * $nombre, $nombre );
 	$cartes = implode( '', array_map( 'lnb_core_carte_actualite', $vues ) );
 
@@ -118,14 +108,15 @@ function lnb_core_bloc_actualites( array $attributs ): string {
 	if ( '' === $cartes && '' === $suivre ) {
 		return '';
 	}
+	$articles = ( '' === $cartes ? '' : '<ul class="lnb-publications ' . ( $toutes ? 'lnb-toutes' : 'lnb-carrousel' ) . '">' . $cartes . '</ul>' )
+		. ( $toutes ? lnb_core_pages_actualites( $page, (int) ceil( count( $liste ) / $nombre ) ) : '' );
 	return lnb_core_bande(
 		'wp-block-lnb-actualites',
 		'page',
 		(string) $attributs['titre'],
 		$suivre,
 		( $exemple ? lnb_core_mention_exemple() : '' )
-			. ( '' === $cartes ? '' : '<ul class="lnb-publications ' . ( $toutes ? 'lnb-toutes' : 'lnb-carrousel' ) . '">' . $cartes . '</ul>' )
-			. ( $toutes ? lnb_core_pages_actualites( $page, (int) ceil( count( $liste ) / $nombre ) ) : '' )
+			. ( '' === $cadre ? $articles : '<div class="lnb-fil">' . $cadre . '<div>' . $articles . '</div></div>' )
 			. ( '' === $lien ? '' : '<div class="wp-block-buttons lnb-apres">' . lnb_core_bouton( $lien, __( 'Toutes les actualités', 'lnb-core' ), '' !== $cartes ) . '</div>' )
 	);
 }

@@ -28,6 +28,34 @@
 		}
 	},
 	{
+		"article": 1409,
+		"id": 1411,
+		"type": "image/jpeg",
+		"fichier": "2023/02/3-Bandes-Evreux.jpg",
+		"largeur": 4624,
+		"hauteur": 2084,
+		"tailles": {
+			"medium": {
+				"file": "3-Bandes-Evreux-300x135.jpg",
+				"width": 300,
+				"height": 135,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "3-Bandes-Evreux-768x346.jpg",
+				"width": 768,
+				"height": 346,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "3-Bandes-Evreux-1024x462.jpg",
+				"width": 1024,
+				"height": 462,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1404,
 		"id": 1405,
 		"type": "image/jpeg",
@@ -73,6 +101,62 @@
 				"file": "bonne-annee-effet-dore-768x532.jpg",
 				"width": 768,
 				"height": 532,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1382,
+		"id": 1383,
+		"type": "image/jpeg",
+		"fichier": "2022/12/Saint-Marcel-21.12.2022-4.jpg",
+		"largeur": 4624,
+		"hauteur": 2084,
+		"tailles": {
+			"medium": {
+				"file": "Saint-Marcel-21.12.2022-4-300x135.jpg",
+				"width": 300,
+				"height": 135,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Saint-Marcel-21.12.2022-4-768x346.jpg",
+				"width": 768,
+				"height": 346,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Saint-Marcel-21.12.2022-4-1024x462.jpg",
+				"width": 1024,
+				"height": 462,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1377,
+		"id": 1378,
+		"type": "image/jpeg",
+		"fichier": "2022/12/bc_fecamp.jpg",
+		"largeur": 1124,
+		"hauteur": 627,
+		"tailles": {
+			"medium": {
+				"file": "bc_fecamp-300x167.jpg",
+				"width": 300,
+				"height": 167,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "bc_fecamp-768x428.jpg",
+				"width": 768,
+				"height": 428,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "bc_fecamp-1024x571.jpg",
+				"width": 1024,
+				"height": 571,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -145,6 +229,34 @@
 				"file": "Le-Havre-1-300x225.jpeg",
 				"width": 300,
 				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1341,
+		"id": 1342,
+		"type": "image/jpeg",
+		"fichier": "2022/11/FF-Libre-U17-Charles-Legendre.jpg",
+		"largeur": 1200,
+		"hauteur": 1600,
+		"tailles": {
+			"medium": {
+				"file": "FF-Libre-U17-Charles-Legendre-225x300.jpg",
+				"width": 225,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "FF-Libre-U17-Charles-Legendre-768x1024.jpg",
+				"width": 768,
+				"height": 1024,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "FF-Libre-U17-Charles-Legendre-768x1024.jpg",
+				"width": 768,
+				"height": 1024,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -238,6 +350,34 @@
 		}
 	},
 	{
+		"article": 1174,
+		"id": 1175,
+		"type": "image/jpeg",
+		"fichier": "2022/07/Podium-equipe-Normande.jpg",
+		"largeur": 4128,
+		"hauteur": 3096,
+		"tailles": {
+			"medium": {
+				"file": "Podium-equipe-Normande-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Podium-equipe-Normande-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Podium-equipe-Normande-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1171,
 		"id": 1172,
 		"type": "image/png",
@@ -324,6 +464,50 @@
 		}
 	},
 	{
+		"article": 1111,
+		"id": 1112,
+		"type": "image/jpeg",
+		"fichier": "2022/05/Louviers-1.jpg",
+		"largeur": 320,
+		"hauteur": 240,
+		"tailles": {
+			"medium": {
+				"file": "Louviers-1-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1105,
+		"id": 1106,
+		"type": "image/jpeg",
+		"fichier": "2022/05/Axel.jpg",
+		"largeur": 1080,
+		"hauteur": 1445,
+		"tailles": {
+			"medium": {
+				"file": "Axel-224x300.jpg",
+				"width": 224,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Axel-768x1028.jpg",
+				"width": 768,
+				"height": 1028,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Axel-765x1024.jpg",
+				"width": 765,
+				"height": 1024,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1099,
 		"id": 1100,
 		"type": "image/jpeg",
@@ -385,6 +569,34 @@
 				"file": "Scan-bis-221x300.jpg",
 				"width": 221,
 				"height": 300,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1074,
+		"id": 1077,
+		"type": "image/jpeg",
+		"fichier": "2022/04/Photo-Groupe-Saint-Dizier-2022-04-24.jpg",
+		"largeur": 4032,
+		"hauteur": 3024,
+		"tailles": {
+			"medium": {
+				"file": "Photo-Groupe-Saint-Dizier-2022-04-24-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Photo-Groupe-Saint-Dizier-2022-04-24-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Photo-Groupe-Saint-Dizier-2022-04-24-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -534,6 +746,34 @@
 		}
 	},
 	{
+		"article": 1039,
+		"id": 1034,
+		"type": "image/jpeg",
+		"fichier": "2022/03/Stage-Cany-8.jpg",
+		"largeur": 1536,
+		"hauteur": 1025,
+		"tailles": {
+			"medium": {
+				"file": "Stage-Cany-8-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Stage-Cany-8-768x513.jpg",
+				"width": 768,
+				"height": 513,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Stage-Cany-8-1024x683.jpg",
+				"width": 1024,
+				"height": 683,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1005,
 		"id": 1010,
 		"type": "image/jpeg",
@@ -634,6 +874,28 @@
 		}
 	},
 	{
+		"article": 955,
+		"id": 956,
+		"type": "image/jpeg",
+		"fichier": "2021/12/Evreux-2.jpg",
+		"largeur": 800,
+		"hauteur": 584,
+		"tailles": {
+			"medium": {
+				"file": "Evreux-2-300x219.jpg",
+				"width": 300,
+				"height": 219,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Evreux-2-768x561.jpg",
+				"width": 768,
+				"height": 561,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 950,
 		"id": 951,
 		"type": "image/jpeg",
@@ -690,6 +952,22 @@
 		}
 	},
 	{
+		"article": 925,
+		"id": 892,
+		"type": "image/png",
+		"fichier": "2021/11/image-1.png",
+		"largeur": 559,
+		"hauteur": 420,
+		"tailles": {
+			"medium": {
+				"file": "image-1-300x225.png",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/png"
+			}
+		}
+	},
+	{
 		"article": 906,
 		"id": 624,
 		"type": "image/jpeg",
@@ -701,6 +979,22 @@
 				"file": "Bille-dor-6-300x200.jpg",
 				"width": 300,
 				"height": 200,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 890,
+		"id": 893,
+		"type": "image/jpeg",
+		"fichier": "2021/11/Finale-cadets-Toul-11.2021.jpg",
+		"largeur": 668,
+		"hauteur": 614,
+		"tailles": {
+			"medium": {
+				"file": "Finale-cadets-Toul-11.2021-300x276.jpg",
+				"width": 300,
+				"height": 276,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -750,6 +1044,22 @@
 		}
 	},
 	{
+		"article": 850,
+		"id": 855,
+		"type": "image/jpeg",
+		"fichier": "2021/09/Foire-de-Caen-2021-ter.jpg",
+		"largeur": 550,
+		"hauteur": 733,
+		"tailles": {
+			"medium": {
+				"file": "Foire-de-Caen-2021-ter-225x300.jpg",
+				"width": 225,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 770,
 		"id": 771,
 		"type": "image/jpeg",
@@ -773,6 +1083,34 @@
 				"file": "IMG_0748-1024x768.jpg",
 				"width": 1024,
 				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 755,
+		"id": 756,
+		"type": "image/jpeg",
+		"fichier": "2021/06/20210623_145616-A.jpg",
+		"largeur": 4624,
+		"hauteur": 2084,
+		"tailles": {
+			"medium": {
+				"file": "20210623_145616-A-300x135.jpg",
+				"width": 300,
+				"height": 135,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "20210623_145616-A-768x346.jpg",
+				"width": 768,
+				"height": 346,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "20210623_145616-A-1024x462.jpg",
+				"width": 1024,
+				"height": 462,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -962,6 +1300,22 @@
 		}
 	},
 	{
+		"article": 569,
+		"id": 570,
+		"type": "image/jpeg",
+		"fichier": "2020/02/Math-et-billard-7.jpg",
+		"largeur": 680,
+		"hauteur": 407,
+		"tailles": {
+			"medium": {
+				"file": "Math-et-billard-7-300x180.jpg",
+				"width": 300,
+				"height": 180,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 564,
 		"id": 568,
 		"type": "image/jpeg",
@@ -1023,6 +1377,34 @@
 				"file": "bonne-annee_076b-768x669.jpg",
 				"width": 768,
 				"height": 669,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 491,
+		"id": 492,
+		"type": "image/jpeg",
+		"fichier": "2019/12/20191207_162405.jpg",
+		"largeur": 900,
+		"hauteur": 1359,
+		"tailles": {
+			"medium": {
+				"file": "20191207_162405-199x300.jpg",
+				"width": 199,
+				"height": 300,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "20191207_162405-768x1160.jpg",
+				"width": 768,
+				"height": 1160,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "20191207_162405-678x1024.jpg",
+				"width": 678,
+				"height": 1024,
 				"mime-type": "image/jpeg"
 			}
 		}

@@ -2488,6 +2488,44 @@ ul.lnb-dossiers > li + li,
 	background: #fff;
 }
 
+/* Actualités : le cadre Facebook à côté des articles ; au-dessus sur téléphone. */
+.lnb-fil {
+	display: grid;
+	gap: 24px;
+}
+
+.lnb-fil > * {
+	min-width: 0;
+}
+
+.lnb-service-facebook .lnb-publication-facebook {
+	width: 40px;
+	height: 40px;
+}
+
+.lnb-service-facebook iframe {
+	max-width: 100%;
+	margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+	.lnb-fil {
+		grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+	}
+
+	.lnb-fil .lnb-carrousel {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.lnb-service-facebook[data-lnb-src] {
+		align-content: start;
+	}
+
+	.lnb-service-facebook .lnb-service-cadre {
+		min-height: 420px;
+	}
+}
+
 /* Tableaux */
 .wp-block-table :is(td, th) {
 	padding: 10px 12px;
@@ -2530,6 +2568,26 @@ ul.lnb-dossiers > li + li,
 	max-height: 70vh;
 	object-fit: contain;
 	object-position: left;
+}
+
+.lnb-article a {
+	overflow-wrap: anywhere;
+}
+
+.lnb-article-photo {
+	margin-block: 32px 0;
+}
+
+.lnb-article-photo img {
+	width: auto;
+	max-width: min(100%, 58rem);
+	height: auto;
+	max-height: 70vh;
+	border-radius: var(--wp--custom--rayon--base);
+}
+
+.lnb-article-photo + .lnb-article {
+	padding-block-start: 24px;
 }
 
 .lnb-suite {

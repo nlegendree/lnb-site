@@ -102,6 +102,7 @@ echo lnb_section(
 		)
 	)
 );
+echo lnb_section( lnb_bloc( 'lnb/actualites', array( 'titre' => __( 'Actualités : cadre Facebook et articles', 'lnb' ) ) ) );
 echo lnb_section(
 	lnb_bloc(
 		'lnb/prochaines-dates',

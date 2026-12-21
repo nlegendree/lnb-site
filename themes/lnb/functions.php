@@ -331,6 +331,21 @@ function lnb_bouton_sans_adresse( string $html, array $block ): string {
 add_filter( 'render_block_core/button', 'lnb_bouton_sans_adresse', 10, 2 );
 
 /**
+ * La photo principale s'affiche en tête d'un article, sauf si le texte la montre déjà.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function lnb_photo_article( string $html ): string {
+	if ( '' === $html || ! is_singular( 'post' ) ) {
+		return $html;
+	}
+	$fichier = pathinfo( (string) get_post_meta( (int) get_post_thumbnail_id(), '_wp_attached_file', true ), PATHINFO_FILENAME );
+	$racine  = (string) preg_replace( '/-(?:scaled|\d)$/', '', $fichier );
+	return '' !== $racine && preg_match( '#/' . preg_quote( $racine, '#' ) . '(?:-\d)?(?:-\d+x\d+)?\.\w{3,4}#', (string) get_post_field( 'post_content', get_the_ID() ) ) ? '' : $html;
+}
+add_filter( 'render_block_core/post-featured-image', 'lnb_photo_article' );
+
+/**
  * Les liaisons du thème dans l'éditeur.
  */
 function lnb_liaisons_editeur(): void {

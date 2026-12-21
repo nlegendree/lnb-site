@@ -1,5 +1,5 @@
 {
-	"a_savoir": "Nathan a demandé de reprendre tout le site (21 décembre 2026). Restent à part : les articles vides, les coordonnées, et les photos où l'on reconnaît des enfants ou des personnes fragiles, en attendant son accord.",
+	"a_savoir": "Nathan a demandé de reprendre tout le site, photos comprises (21 décembre 2026). Restent à part : les articles vides et les coordonnées personnelles.",
 	"articles_ecartes": {
 		"vide": [
 			1,
@@ -10,85 +10,12 @@
 	},
 	"images_ecartees": {
 		"une": {
-			"enfants": [
-				569,
-				755,
-				850,
-				890,
-				925,
-				955,
-				1039,
-				1074,
-				1105,
-				1111,
-				1174,
-				1341,
-				1382,
-				1409
-			],
-			"personnes_fragiles": [
-				491,
-				1377
-			],
 			"coordonnees": [
 				750,
 				765
 			]
 		},
-		"contenu": {
-			"enfants": {
-				"890": [
-					1,
-					2
-				],
-				"955": [
-					1
-				],
-				"1039": [
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7
-				],
-				"1074": [
-					1,
-					2,
-					3
-				],
-				"1105": [
-					1
-				],
-				"1111": [
-					1,
-					2
-				],
-				"1174": [
-					1,
-					2,
-					3,
-					4,
-					5,
-					6,
-					7,
-					8,
-					9,
-					10,
-					11,
-					12
-				],
-				"1382": [
-					2,
-					3
-				],
-				"1409": [
-					1,
-					2
-				]
-			}
-		}
+		"contenu": {}
 	},
 	"textes_retires": {
 		"633": [
@@ -107,6 +34,9 @@
 		],
 		"1171": [
 			"<!-- wp:paragraph -->\\s*<p>(E-mail|Tél\\.?)\\s*:?</p>\\s*<!-- /wp:paragraph -->"
+		],
+		"1105": [
+			"<!-- wp:paragraph -->\\s*<p><a href=\"https://www\\.sfr\\.fr/mentions-legales\\.html\">I</a></p>\\s*<!-- /wp:paragraph -->"
 		]
 	}
 }

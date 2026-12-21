@@ -4,8 +4,8 @@
  *
  * Le site lit la page toutes les heures, avec un jeton de la page posé dans wp-config.php :
  * define( 'LNB_FACEBOOK_JETON', '…' ), créé par un administrateur de la page. Les photos sont recopiées sur le
- * site : le navigateur d'un internaute ne demande jamais rien à Facebook. Sans jeton, il reste le bouton « Suivre
- * la ligue sur Facebook ».
+ * site : le navigateur d'un internaute ne demande jamais rien à Facebook. Sans jeton, le
+ * cadre officiel de Facebook montre les publications, après accord (comme sur le site du BCS).
  *
  * @package LNB_Core
  */
@@ -116,7 +116,35 @@ function lnb_core_facebook_publications(): array {
 }
 
 /**
- * Publications inventées, pour l'aperçu et la page Design system.
+ * Cadre officiel de Facebook (Page Plugin) : les publications de la page, à faire défiler. Il marche avec toute page
+ * publique, sans jeton, et ne se charge qu'après accord (assets/js/service.js du thème, qui règle sa taille).
+ */
+function lnb_core_facebook_cadre(): string {
+	$adresse = lnb_core_info( 'facebook' );
+	if ( '' === $adresse ) {
+		return '';
+	}
+	$src = add_query_arg(
+		array(
+			'href'                  => rawurlencode( $adresse ),
+			'tabs'                  => 'timeline',
+			'width'                 => '500',
+			'height'                => '560',
+			'small_header'          => 'true',
+			'adapt_container_width' => 'true',
+			'hide_cover'            => 'false',
+			'show_facepile'         => 'false',
+			'locale'                => 'fr_FR',
+		),
+		'https://www.facebook.com/plugins/page.php'
+	);
+	return '<div class="lnb-service lnb-service-facebook" data-lnb-service="facebook" data-lnb-src="' . esc_url( $src ) . '" data-lnb-titre="' . esc_attr__( 'Publications Facebook de la ligue', 'lnb-core' ) . '">'
+		. '<div class="lnb-service-cadre" hidden><span class="lnb-publication-facebook" aria-hidden="true"></span><p>' . esc_html__( 'Les publications de la ligue viennent de Facebook, qui dépose des cookies.', 'lnb-core' ) . '</p>'
+		. '<button type="button" class="wp-element-button">' . esc_html__( 'Afficher les publications', 'lnb-core' ) . '</button></div></div>';
+}
+
+/**
+ * Publications inventées, pour la page Design system.
  *
  * @param string[] $dates Dates (AAAA-MM-JJ).
  * @return array<int, array<string, string|bool>>

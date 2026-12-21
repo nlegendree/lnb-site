@@ -26,7 +26,7 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
 
 ## Facebook et Google Drive
 
-Sans ces réglages, le site marche : un bouton mène à la page Facebook, et les dossiers s'ouvrent dans Google Drive.
+Sans ces réglages, le site marche : le cadre officiel de Facebook montre les publications, après accord, et les dossiers s'ouvrent dans Google Drive.
 Avec eux, le site se met à jour seul, une fois par heure, sans rien demander aux internautes. Lecture essayée avec des
 réponses simulées seulement.
 
@@ -50,7 +50,8 @@ réponses simulées seulement.
   modifie comme avant. L'aperçu en montre une copie. Garder l'extension Elementor active.
 - **Documents d'archives** : les 68 fichiers restent dans la médiathèque de WordPress. Ne pas les supprimer.
 - **Articles** : 77 articles sur 81 sont repris (les 4 autres sont vides). Les coordonnées personnelles sont retirées des
-  textes, et les photos d'enfants reconnaissables ou de personnes vulnérables ne sont pas affichées
-  (`tools/export/tri.json`), en attendant l'accord de la ligue et des familles.
+  textes, et deux affiches qui en portent ne sont pas affichées (`tools/export/tri.json`). Toutes les autres photos sont
+  reprises, comme sur le site actuel (choix de Nathan). La ligue doit avoir l'accord des familles pour les photos
+  d'enfants.
 - **Photos d'illustration** : les articles 578, 906, 927 et 950 montrent des images de banques de photos avec leur
   filigrane. La ligue doit vérifier qu'elle en a la licence, ou les remplacer.

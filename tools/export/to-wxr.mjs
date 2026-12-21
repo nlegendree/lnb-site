@@ -213,7 +213,7 @@ function convertisseur({ anciens, articles, plan }) {
 				const video = noeud.attrs.src?.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/)?.[1];
 				return poser(video && paragraphe(`<a href="https://www.youtube.com/watch?v=${video}">Voir la vidéo sur YouTube</a>`));
 			}
-			if (['ul', 'ol'].includes(balise) && !/blocks-gallery/.test(noeud.attrs.class ?? '')) {
+			if (['ul', 'ol'].includes(balise) && !/blocks-gallery|wp-block-gallery/.test(noeud.attrs.class ?? '')) {
 				const lignes = noeud.enfants.filter((e) => e.balise === 'li').map((li) => propre(enLigne(li))).filter(Boolean);
 				const ordre = balise === 'ol';
 				return poser(
