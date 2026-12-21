@@ -49,6 +49,15 @@ await ecrire('apercu-visiteur.json', {
 		description: `${blueprint.meta.description} Sans connexion. Généré par tools/playground/set-branch.mjs, ne pas modifier à la main.`,
 	},
 	login: false,
+	steps: [
+		...blueprint.steps,
+		// L'import du contenu connecte Playground en administrateur : ici, personne n'est jamais connecté.
+		{
+			step: 'writeFile',
+			path: '/wordpress/wp-content/mu-plugins/lnb-visiteur.php',
+			data: "<?php add_filter( 'determine_current_user', '__return_zero', PHP_INT_MAX );",
+		},
+	],
 });
 
 const lien = (fichier, options = '') => `https://playground.wordpress.net/?blueprint-url=${BRUT}${branche}/playground/${fichier}${options}`;
