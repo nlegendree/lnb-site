@@ -25,6 +25,7 @@ require_once LNB_CORE_DIR . 'includes/clubs.php';
 require_once LNB_CORE_DIR . 'includes/calendrier.php';
 require_once LNB_CORE_DIR . 'includes/blocs.php';
 require_once LNB_CORE_DIR . 'includes/redirections.php';
+require_once LNB_CORE_DIR . 'includes/connexion.php';
 
 /**
  * Les adresses des clubs (/clubs/nom-du-club/) sont prises en compte dès l'activation.

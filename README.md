@@ -30,6 +30,7 @@ modification, l'ancienne version peut rester cinq minutes.
 | [Règles du projet](CLAUDE.md) | Contraintes techniques, choix, données à ne jamais publier |
 | [Adresses des pages](docs/adresses-des-pages.md) | Les nouvelles adresses, les pages retirées, les redirections |
 | [Mise en production](docs/mise-en-production.md) | Ce qu'il faudra faire une fois les accès obtenus |
+| [Connexion unique](docs/connexion-unique.md) | Un seul compte pour WordPress et l'espace ligue : essai et réglages |
 
 ## Le dépôt
 
