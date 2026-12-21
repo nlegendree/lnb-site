@@ -516,6 +516,11 @@
 			"title": "En-tête"
 		},
 		{
+			"area": "header",
+			"name": "entete-espace",
+			"title": "En-tête de l'espace ligue"
+		},
+		{
 			"area": "footer",
 			"name": "footer",
 			"title": "Pied de page"

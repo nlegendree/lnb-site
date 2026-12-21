@@ -47,7 +47,7 @@
 			"themeData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "main",
+				"ref": "claude/project-thread-sqysnk",
 				"refType": "branch",
 				"path": "themes/lnb"
 			},
@@ -65,7 +65,7 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "main",
+				"ref": "claude/project-thread-sqysnk",
 				"refType": "branch",
 				"path": "plugins/lnb-core"
 			},
@@ -116,7 +116,7 @@
 			"progress": {
 				"caption": "Adresse du calendrier et de l'espace ligue (démonstration)"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => '', 'adresse_calendrier' => 'https://lnb-calendar-demo.onrender.com/', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
+			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => 'https://www.facebook.com/normandiebillard/', 'adresse_calendrier' => 'https://lnb-calendar-demo.onrender.com/', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
 		},
 		{
 			"step": "importWxr",
@@ -125,7 +125,7 @@
 			},
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/content.xml"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/content.xml"
 			},
 			"fetchAttachments": false,
 			"rewriteUrls": false,
@@ -147,7 +147,7 @@
 			"path": "/wordpress/wp-content/mu-plugins/lnb-apercu.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/apercu.php"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/apercu.php"
 			}
 		},
 		{
@@ -155,7 +155,7 @@
 			"path": "/tmp/lnb-images.json",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/images.json"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/images.json"
 			}
 		},
 		{

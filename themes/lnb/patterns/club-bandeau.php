@@ -15,9 +15,12 @@ defined( 'ABSPATH' ) || exit;
 <section class="wp-block-group lnb-bandeau has-accent-3-color has-bandeau-background-color has-text-color has-background"><!-- wp:group {"className":"lnb-colonne","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group lnb-colonne"><!-- wp:buttons {"className":"lnb-retour"} -->
 <div class="wp-block-buttons lnb-retour"><!-- wp:button {"className":"is-style-outline"} -->
-<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( lnb_url( 'clubs' ) ); ?>"><?php esc_html_e( 'Tous les clubs', 'lnb' ); ?></a></div>
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( lnb_url( 'clubs' ) ); ?>"><?php esc_html_e( 'Retour aux clubs', 'lnb' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
-<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /--></div>
+<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"lnb/chapeau"}}},"className":"lnb-chapeau"} -->
+<p class="lnb-chapeau"><?php esc_html_e( 'Ville, département', 'lnb' ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

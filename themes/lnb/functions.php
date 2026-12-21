@@ -20,13 +20,51 @@ function lnb_styles(): void {
 add_action( 'wp_enqueue_scripts', 'lnb_styles' );
 
 /**
+ * Modules du thème : nom => modules dont il a besoin.
+ *
+ * @return array<string, string[]>
+ */
+function lnb_modules(): array {
+	return array(
+		'liste'      => array(),
+		'formulaire' => array( 'lnb-liste' ),
+		'carrousel'  => array(),
+		'feuille'    => array(),
+		'joueurs'    => array(),
+		'service'    => array(),
+	);
+}
+
+/**
+ * Un module n'est chargé que si la page contient ce dont il s'occupe.
+ *
+ * @param string $html Rendu d'un bloc.
+ */
+function lnb_modules_utiles( $html ) {
+	$reperes = array(
+		'lnb-carrousel'    => 'carrousel',
+		'data-lnb-liste'   => 'liste',
+		'lnb-panneau'      => 'feuille',
+		'data-lnb-joueurs' => 'joueurs',
+		'data-lnb-service' => 'service',
+	);
+	foreach ( $reperes as $repere => $module ) {
+		if ( is_string( $html ) && str_contains( $html, $repere ) ) {
+			wp_enqueue_script_module( 'lnb-' . $module );
+		}
+	}
+	return $html;
+}
+add_filter( 'render_block', 'lnb_modules_utiles' );
+
+/**
  * La même dans l'éditeur, la catégorie des compositions de la ligue et les modules du thème.
  */
 function lnb_installer(): void {
 	add_theme_support( 'editor-styles' );
 	add_editor_style( 'style.css' );
 	register_block_pattern_category( 'lnb', array( 'label' => __( 'Ligue de Normandie', 'lnb' ) ) );
-	foreach ( array( 'liste' => array(), 'formulaire' => array( 'lnb-liste' ) ) as $module => $requis ) {
+	foreach ( lnb_modules() as $module => $requis ) {
 		wp_register_script_module( 'lnb-' . $module, get_theme_file_uri( 'assets/js/' . $module . '.js' ), $requis, wp_get_theme()->get( 'Version' ) );
 	}
 }
@@ -76,17 +114,14 @@ function lnb_pages(): array {
 	return array(
 		'accueil'      => array( 7, '/' ),
 		'calendrier'   => array( 23, '/calendrier/' ),
-		'carambole'    => array( 44, '/carambole/' ),
 		'snooker'      => array( 52, '/snooker/' ),
 		'classements'  => array( 2298, '/snooker/tous-les-classements-sur-cuescore/' ),
-		'poches'       => array( 46, '/billards-a-poches/' ),
 		'clubs'        => array( 13, '/clubs/' ),
 		'formation'    => array( 546, '/formation/' ),
 		'ligue'        => array( 38, '/ligue/' ),
 		'presentation' => array( 9, '/ligue/presentation-et-role/' ),
 		'comite'       => array( 11, '/ligue/comite-directeur/' ),
 		'documents'    => array( 69, '/ligue/documents/' ),
-		'aide'         => array( 777, '/ligue/aide-aux-clubs/' ),
 		'actualites'   => array( 71, '/actualites/' ),
 		'contact'      => array( 90004, '/contact/' ),
 		'plan'         => array( 90005, '/plan-du-site/' ),
@@ -129,32 +164,39 @@ function lnb_info( string $cle ): string {
 }
 
 /**
+ * Adresse du lien « Espace ligue » ; vide, il ne s'affiche pas.
+ */
+function lnb_adresse_espace(): string {
+	return function_exists( 'lnb_core_adresse_espace' ) ? lnb_core_adresse_espace() : '';
+}
+
+/**
  * Entrée du menu ; avec des enfants, elle ouvre un sous-menu.
  *
- * @param string   $cle     Clé de la page.
+ * @param string   $cle     Clé de la page, ou adresse complète.
  * @param string   $libelle Libellé.
  * @param string[] $enfants Entrées du sous-menu : clé => libellé.
- * @param bool     $marquer Souligner l'entrée quand sa page est affichée (non pour une page déjà sous une autre rubrique).
+ * @param string   $classe  Classe de l'entrée.
  */
-function lnb_lien_menu( string $cle, string $libelle, array $enfants = array(), bool $marquer = true ): string {
-	$attributs = array(
-		'label' => $libelle,
-		'url'   => lnb_url( $cle ),
+function lnb_lien_menu( string $cle, string $libelle, array $enfants = array(), string $classe = '' ): string {
+	$page      = isset( lnb_pages()[ $cle ] );
+	$attributs = array_filter(
+		array(
+			'label'     => $libelle,
+			'url'       => $page ? lnb_url( $cle ) : $cle,
+			'className' => $classe,
+			'type'      => $page ? 'page' : '',
+			'id'        => $page ? lnb_page_id( $cle ) : 0,
+			'kind'      => $page ? 'post-type' : 'custom',
+		)
 	);
-	if ( $marquer ) {
-		$attributs += array(
-			'type' => 'page',
-			'id'   => lnb_page_id( $cle ),
-			'kind' => 'post-type',
-		);
-	}
 	$json      = wp_json_encode( $attributs, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG );
 	if ( ! $enfants ) {
 		return "<!-- wp:navigation-link $json /-->\n";
 	}
 	$dedans = '';
 	foreach ( $enfants as $c => $l ) {
-		$dedans .= lnb_lien_menu( $c, $l, array(), $marquer && 'calendrier' !== $cle );
+		$dedans .= lnb_lien_menu( $c, $l );
 	}
 	return "<!-- wp:navigation-submenu $json -->\n$dedans<!-- /wp:navigation-submenu -->\n";
 }
@@ -190,16 +232,18 @@ add_filter( 'render_block_core/navigation-link', 'lnb_rubrique_active', 10, 2 );
  */
 function lnb_liens_sortants( string $html ): string {
 	$ici     = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+	// Le calendrier et l'espace ligue font partie du site, même à une autre adresse.
+	$outil   = (string) wp_parse_url( lnb_info( 'adresse_calendrier' ), PHP_URL_HOST );
 	$balises = new WP_HTML_Tag_Processor( $html );
 	while ( $balises->next_tag( 'a' ) ) {
 		$hote = wp_parse_url( (string) $balises->get_attribute( 'href' ), PHP_URL_HOST );
-		if ( $hote && $hote !== $ici ) {
+		if ( $hote && $hote !== $ici && $hote !== $outil ) {
 			$balises->add_class( 'lnb-sortie' );
 		}
 	}
 	return $balises->get_updated_html();
 }
-foreach ( array( 'core/list', 'core/paragraph', 'core/button', 'core/heading', 'lnb/club' ) as $lnb_bloc ) {
+foreach ( array( 'core/list', 'core/paragraph', 'core/button', 'core/heading' ) as $lnb_bloc ) {
 	add_filter( 'render_block_' . $lnb_bloc, 'lnb_liens_sortants' );
 }
 unset( $lnb_bloc );
@@ -207,7 +251,7 @@ unset( $lnb_bloc );
 /* Bandeau des pages ------------------------------------------------------------------------------------------ */
 
 /**
- * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit.
+ * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit ; pour un club, sa ville et son département.
  *
  * @param array    $args Arguments de la liaison.
  * @param WP_Block $bloc Bloc lié.
@@ -216,6 +260,10 @@ function lnb_chapeau( array $args, WP_Block $bloc ): ?string {
 	$id = (int) ( $bloc->context['postId'] ?? 0 );
 	if ( is_home() && ! is_front_page() ) {
 		$id = (int) get_option( 'page_for_posts' );
+	}
+	if ( 'lnb_club' === get_post_type( $id ) && function_exists( 'lnb_core_club' ) ) {
+		$club = lnb_core_club( $id );
+		return esc_html( implode( ', ', array_filter( array( $club['ville'], $club['departements'][0] ?? '' ) ) ) );
 	}
 	$page = get_post( $id );
 	return $page && '' !== $page->post_excerpt ? esc_html( $page->post_excerpt ) : '';
@@ -253,6 +301,20 @@ function lnb_chapeau_vide( string $html, array $block ): string {
 	return isset( $block['attrs']['metadata']['bindings'] ) && '' === trim( wp_strip_all_tags( $html ) ) ? '' : $html;
 }
 add_filter( 'render_block_core/paragraph', 'lnb_chapeau_vide', 10, 2 );
+
+/**
+ * Un titre de page long s'écrit plus petit dans le bandeau.
+ *
+ * @param string $html Rendu du bloc Titre.
+ */
+function lnb_titre_long( string $html ): string {
+	$balises = new WP_HTML_Tag_Processor( $html );
+	if ( mb_strlen( trim( wp_strip_all_tags( $html ) ) ) > 12 && $balises->next_tag( 'h1' ) ) {
+		$balises->add_class( 'lnb-titre-long' );
+	}
+	return $balises->get_updated_html();
+}
+add_filter( 'render_block_core/post-title', 'lnb_titre_long' );
 
 /**
  * Un bouton lié à une info qui n'est pas renseignée ne s'affiche pas.

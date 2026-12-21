@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       LNB Core
  * Plugin URI:        https://billardnormandie.fr/
- * Description:       Fonctions de la Ligue de Normandie de Billard indépendantes du thème : fiches des clubs, infos de la ligue, prochaines dates lues dans le calendrier, redirection des pages retirées.
+ * Description:       Fonctions de la Ligue de Normandie de Billard indépendantes du thème : fiches des clubs, infos de la ligue, prochaines dates lues dans le calendrier, documents du Google Drive, actualités Facebook, redirection des pages retirées.
  * Version:           0.1.0
  * Requires at least: 7.1
  * Requires PHP:      8.1
@@ -21,11 +21,15 @@ define( 'LNB_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LNB_CORE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once LNB_CORE_DIR . 'includes/infos.php';
+require_once LNB_CORE_DIR . 'includes/icones.php';
 require_once LNB_CORE_DIR . 'includes/clubs.php';
 require_once LNB_CORE_DIR . 'includes/calendrier.php';
+require_once LNB_CORE_DIR . 'includes/documents.php';
+require_once LNB_CORE_DIR . 'includes/facebook.php';
 require_once LNB_CORE_DIR . 'includes/blocs.php';
 require_once LNB_CORE_DIR . 'includes/redirections.php';
 require_once LNB_CORE_DIR . 'includes/connexion.php';
+require_once LNB_CORE_DIR . 'includes/espace.php';
 
 /**
  * Les adresses des clubs (/clubs/nom-du-club/) sont prises en compte dès l'activation.
@@ -35,4 +39,13 @@ function lnb_core_activer(): void {
 	flush_rewrite_rules();
 }
 register_activation_hook( __FILE__, 'lnb_core_activer' );
-register_deactivation_hook( __FILE__, 'flush_rewrite_rules' );
+
+/**
+ * À la désactivation, les lectures du Drive et de Facebook s'arrêtent.
+ */
+function lnb_core_desactiver(): void {
+	wp_unschedule_hook( 'lnb_core_drive' );
+	wp_unschedule_hook( 'lnb_core_facebook' );
+	flush_rewrite_rules();
+}
+register_deactivation_hook( __FILE__, 'lnb_core_desactiver' );

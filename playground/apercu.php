@@ -2,12 +2,15 @@
 /**
  * Aperçu seulement (chargé par playground/blueprint.json comme extension indispensable), jamais en production :
  * les images à la une restent sur le site actuel. Playground n'en garde que la fiche, et ce fichier donne leur
- * vraie adresse, sur https://billardnormandie.fr.
+ * vraie adresse, sur https://billardnormandie.fr. Il demande aussi à LNB Core de montrer des exemples, marqués comme
+ * inventés, là où la ligue doit encore donner un accès (publications Facebook, Google Drive, calendrier).
  *
  * @package LNB
  */
 
 defined( 'ABSPATH' ) || exit;
+
+const LNB_EXEMPLES = true;
 
 const LNB_APERCU_ORIGINE = 'https://billardnormandie.fr/wp-content/uploads';
 
@@ -19,6 +22,9 @@ const LNB_APERCU_ORIGINE = 'https://billardnormandie.fr/wp-content/uploads';
 function lnb_apercu_adresse( string $adresse ): string {
 	return str_replace( wp_get_upload_dir()['baseurl'], LNB_APERCU_ORIGINE, $adresse );
 }
+
+// Écran de connexion de l'aperçu : le compte de Playground, propre au navigateur de chacun.
+add_filter( 'login_message', static fn( $message ) => $message . '<p class="message">Aperçu : identifiant <strong>admin</strong>, mot de passe <strong>password</strong>.</p>' );
 
 add_filter(
 	'wp_get_attachment_url',

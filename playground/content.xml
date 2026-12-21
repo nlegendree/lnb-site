@@ -55,7 +55,7 @@
 		<dc:creator><![CDATA[lnb]]></dc:creator>
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=13</guid>
 		<description></description>
-		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/clubs-contenu"} /-->]]></content:encoded>
+		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/clubs-page"} /-->]]></content:encoded>
 		<excerpt:encoded><![CDATA[22 clubs dans cinq départements.]]></excerpt:encoded>
 		<wp:post_id>13</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
@@ -79,7 +79,7 @@
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=23</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/calendrier-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Toutes les dates de la saison, par mode de jeu, par club et par joueur.]]></excerpt:encoded>
+		<excerpt:encoded><![CDATA[Toutes les dates de la saison.]]></excerpt:encoded>
 		<wp:post_id>23</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
@@ -118,52 +118,6 @@
 	</item>
 
 	<item>
-		<title><![CDATA[Carambole]]></title>
-		<link>https://billardnormandie.fr/carambole/</link>
-		<pubDate>Mon, 21 Dec 2026 20:54:31 GMT</pubDate>
-		<dc:creator><![CDATA[lnb]]></dc:creator>
-		<guid isPermaLink="false">https://billardnormandie.fr/?p=44</guid>
-		<description></description>
-		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/carambole-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Libre, cadre, bande, 3 bandes, 5 quilles et 4 billes, en individuel et par équipes.]]></excerpt:encoded>
-		<wp:post_id>44</wp:post_id>
-		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[carambole]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>0</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[Billards à poches]]></title>
-		<link>https://billardnormandie.fr/billards-a-poches/</link>
-		<pubDate>Mon, 21 Dec 2026 20:54:31 GMT</pubDate>
-		<dc:creator><![CDATA[lnb]]></dc:creator>
-		<guid isPermaLink="false">https://billardnormandie.fr/?p=46</guid>
-		<description></description>
-		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/billards-a-poches-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Le blackball et le billard américain en Normandie.]]></excerpt:encoded>
-		<wp:post_id>46</wp:post_id>
-		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[billards-a-poches]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>0</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
 		<title><![CDATA[Snooker]]></title>
 		<link>https://billardnormandie.fr/snooker/</link>
 		<pubDate>Mon, 21 Dec 2026 20:54:31 GMT</pubDate>
@@ -171,7 +125,7 @@
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=52</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/snooker-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Deux divisions régionales, la Coupe de Normandie et les scores en direct sur CueScore.]]></excerpt:encoded>
+		<excerpt:encoded><![CDATA[La page du snooker en Normandie, tenue par son responsable.]]></excerpt:encoded>
 		<wp:post_id>52</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
@@ -286,7 +240,7 @@
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=90003</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/politique-de-cookies"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Aucun cookie de mesure d’audience ni de publicité.]]></excerpt:encoded>
+		<excerpt:encoded><![CDATA[Aucune mesure d’audience, aucune publicité.]]></excerpt:encoded>
 		<wp:post_id>90003</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
@@ -378,7 +332,7 @@
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=11</guid>
 		<description></description>
 		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/comite-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Les bénévoles qui font vivre la ligue, et leur fonction.]]></excerpt:encoded>
+		<excerpt:encoded><![CDATA[Les bénévoles qui font vivre la ligue.]]></excerpt:encoded>
 		<wp:post_id>11</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
@@ -400,37 +354,14 @@
 		<dc:creator><![CDATA[lnb]]></dc:creator>
 		<guid isPermaLink="false">https://billardnormandie.fr/?p=69</guid>
 		<description></description>
-		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/documents-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Statuts, comptes rendus, défraiements et prévention.]]></excerpt:encoded>
+		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/documents-page"} /-->]]></content:encoded>
+		<excerpt:encoded><![CDATA[Tous les fichiers de la ligue, à télécharger.]]></excerpt:encoded>
 		<wp:post_id>69</wp:post_id>
 		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
 		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
 		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
 		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
 		<wp:post_name><![CDATA[documents]]></wp:post_name>
-		<wp:status><![CDATA[publish]]></wp:status>
-		<wp:post_parent>38</wp:post_parent>
-		<wp:menu_order>0</wp:menu_order>
-		<wp:post_type><![CDATA[page]]></wp:post_type>
-		<wp:post_password><![CDATA[]]></wp:post_password>
-		<wp:is_sticky>0</wp:is_sticky>
-	</item>
-
-	<item>
-		<title><![CDATA[Aide aux clubs]]></title>
-		<link>https://billardnormandie.fr/ligue/aide-aux-clubs/</link>
-		<pubDate>Mon, 21 Dec 2026 20:54:31 GMT</pubDate>
-		<dc:creator><![CDATA[lnb]]></dc:creator>
-		<guid isPermaLink="false">https://billardnormandie.fr/?p=777</guid>
-		<description></description>
-		<content:encoded><![CDATA[<!-- wp:pattern {"slug":"lnb/aide-contenu"} /-->]]></content:encoded>
-		<excerpt:encoded><![CDATA[Des documents prêts à l’emploi pour développer son club.]]></excerpt:encoded>
-		<wp:post_id>777</wp:post_id>
-		<wp:post_date><![CDATA[2026-12-21 20:54:31]]></wp:post_date>
-		<wp:post_date_gmt><![CDATA[2026-12-21 20:54:31]]></wp:post_date_gmt>
-		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
-		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
-		<wp:post_name><![CDATA[aide-aux-clubs]]></wp:post_name>
 		<wp:status><![CDATA[publish]]></wp:status>
 		<wp:post_parent>38</wp:post_parent>
 		<wp:menu_order>0</wp:menu_order>

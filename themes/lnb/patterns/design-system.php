@@ -49,16 +49,18 @@ echo lnb_section(
 	)
 );
 echo lnb_section(
-	lnb_titre( __( 'Cartes', 'lnb' ) ),
-	lnb_cartes(
+	lnb_titre( __( 'Boutons avec une icône', 'lnb' ) ),
+	lnb_boutons(
 		array(
-			array( __( 'Carte cliquable', 'lnb' ), __( 'Toute la carte mène à la page.', 'lnb' ), '#carte' ),
-			array( __( 'Autre carte', 'lnb' ), __( 'Un titre et une phrase.', 'lnb' ), '#carte-2' ),
-		)
+			'#lieu'       => __( 'Trouver un club', 'lnb' ),
+			'#calendrier' => __( 'Voir le calendrier', 'lnb' ),
+			'#enveloppe'  => __( 'Écrire', 'lnb' ),
+		),
+		array( 'lieu', 'calendrier', 'enveloppe' )
 	)
 );
 echo lnb_section(
-	lnb_titre( __( 'Étapes', 'lnb' ) ),
+	lnb_titre( __( 'Étapes, en carrousel sur téléphone', 'lnb' ) ),
 	lnb_etapes(
 		array(
 			__( 'Première étape', 'lnb' )  => __( 'Une phrase courte.', 'lnb' ),
@@ -76,19 +78,40 @@ echo lnb_section(
 		)
 	)
 );
-echo lnb_bloc(
-	'lnb/prochaines-dates',
-	array(
-		'titre'   => __( 'Dates (exemple inventé)', 'lnb' ),
-		'exemple' => true,
+echo lnb_section(
+	lnb_titre( __( 'Membres du comité', 'lnb' ) ),
+	lnb_membres(
+		array(
+			array( __( 'Fonction', 'lnb' ), __( 'Prénom Nom', 'lnb' ), __( 'autre fonction', 'lnb' ) ),
+			array( __( 'Autre fonction', 'lnb' ), __( 'Prénom Nom', 'lnb' ) ),
+		)
+	)
+);
+echo lnb_section( lnb_federations() );
+echo lnb_section(
+	lnb_titre( __( 'Cadre avec une action', 'lnb' ) ),
+	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url( 'contact' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )
+);
+echo lnb_section( lnb_bloc( 'lnb/mes-dates' ) );
+echo lnb_section(
+	lnb_bloc(
+		'lnb/facebook',
+		array(
+			'titre'   => __( 'Publications Facebook', 'lnb' ),
+			'exemple' => true,
+		)
 	)
 );
 echo lnb_section(
-	lnb_titre( __( 'Tableau', 'lnb' ) ),
-	lnb_fonctions(
+	lnb_bloc(
+		'lnb/prochaines-dates',
 		array(
-			__( 'Fonction', 'lnb' )       => __( 'Prénom Nom', 'lnb' ),
-			__( 'Autre fonction', 'lnb' ) => __( 'Prénom Nom', 'lnb' ),
+			'titre'   => __( 'Dates', 'lnb' ),
+			'exemple' => true,
 		)
 	)
+);
+echo lnb_section(
+	lnb_titre( __( 'Documents', 'lnb' ) ),
+	lnb_bloc( 'lnb/documents', array( 'exemple' => true ) )
 );

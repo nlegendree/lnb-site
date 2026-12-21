@@ -14,6 +14,9 @@ démonstration) ; rien n'est en service.
 - Le mot de passe de l'outil reste valable : c'est le secours si WordPress est en panne.
 - Dans WordPress, « Espace ligue » (barre du haut) ouvre l'outil, déjà connecté.
 
+- « Espace ligue », sur le site, mène à `/espace-ligue/` : connexion, puis « Commission sportive » ou « Modifier le site ».
+  Un compte qui ne peut pas modifier le site va droit à l'outil.
+
 ## Réglages
 
 1. Installer l'extension « OpenID Connect Server » (essayée en version 2.0.3).
@@ -44,4 +47,3 @@ Sans ces réglages, rien ne change, ni sur le site ni dans l'outil.
 - Se déconnecter de l'outil ne déconnecte pas de WordPress, et inversement.
 - Une personne retirée de WordPress garde sa session de l'outil jusqu'à un jour ; retirer son compte dans l'outil est immédiat.
 - Délier un compte de l'outil de son compte WordPress se fait à la main (`wordpress_id` dans `data/accounts.json`).
-- L'écran de connexion définitif (maquette S09).

@@ -27,7 +27,7 @@ echo lnb_section(
 	lnb_texte( __( 'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.', 'lnb' ) )
 );
 echo lnb_section(
-	lnb_titre( __( 'Données personnelles', 'lnb' ) ),
+	lnb_titre( __( 'Données personnelles', 'lnb' ), 2, 'donnees' ),
 	lnb_texte( __( 'Le formulaire de contact demande un nom, une adresse e-mail et un message. Ils servent uniquement à répondre, et sont effacés au plus tard trois ans après.', 'lnb' ) ),
 	lnb_texte( __( 'Pour voir, corriger ou effacer vos données, écrivez à la ligue par ', 'lnb' ) . '<a href="' . esc_url( lnb_url( 'contact' ) ) . '">' . __( 'la page Contact', 'lnb' ) . '</a>' ),
 	lnb_texte( __( 'En cas de désaccord, vous pouvez saisir la CNIL (www.cnil.fr).', 'lnb' ) )

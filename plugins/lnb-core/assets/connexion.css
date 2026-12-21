@@ -1,0 +1,169 @@
+/* Écran de connexion (planche S09 a) : une carte claire sur le bleu du bandeau. */
+
+body.login {
+	display: grid;
+	align-content: center;
+	justify-items: center;
+	gap: 16px;
+	box-sizing: border-box;
+	min-height: 100vh;
+	padding: 24px 16px;
+	background: #e6eefb;
+	color: #0b1a33;
+	font: 400 1.0625rem/1.4 "Source Sans 3", "Segoe UI", Arial, sans-serif;
+}
+
+.login #login {
+	box-sizing: border-box;
+	width: min(540px, 100%);
+	margin: 0;
+	padding: 28px 20px 24px;
+	border: 1px solid #c9d2df;
+	border-radius: 4px;
+	background: #fff;
+}
+
+.login h1.wp-login-logo {
+	margin: 0 0 20px;
+	text-align: start;
+}
+
+.login h1.wp-login-logo a {
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+	width: auto;
+	height: 64px;
+	margin: 0;
+	padding-inline-start: 100px;
+	background: var(--lnb-logo) left center / auto 64px no-repeat;
+	color: #0b2350;
+	font: 800 1.25rem/1.15 "Archivo", Arial, sans-serif;
+	font-stretch: 75%;
+	text-align: start;
+	text-indent: 0;
+	text-transform: uppercase;
+}
+
+.login form {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.login form::before {
+	content: "Connexion";
+	display: block;
+	margin-block-end: 18px;
+	color: #0b2350;
+	font: italic 800 3.25rem/1 "Archivo", Arial, sans-serif;
+	font-stretch: 68%;
+	text-transform: uppercase;
+}
+
+.login form:not(#loginform)::before {
+	content: none;
+}
+
+.login :is(label, .forgetmenot label) {
+	font-size: 1.0625rem;
+	font-weight: 600;
+}
+
+.login form .input,
+.login input[type="text"],
+.login input[type="password"] {
+	box-sizing: border-box;
+	min-height: 52px;
+	margin: 6px 0 18px;
+	padding: 0 14px;
+	border: 1.5px solid #3d5278;
+	border-radius: 4px;
+	background: #fff;
+	color: #0b1a33;
+	font: 500 1.0625rem/1.4 "Source Sans 3", Arial, sans-serif;
+}
+
+.login .button.wp-hide-pw {
+	height: 52px;
+	min-width: 52px;
+	margin-block-start: 6px;
+	color: #0b2350;
+}
+
+.login .forgetmenot {
+	float: none;
+	margin-block-end: 16px;
+}
+
+.login .submit .button-primary {
+	float: none;
+	width: 100%;
+	min-height: 54px;
+	border: 1.5px solid #0b2350;
+	border-radius: 4px;
+	background: #0b2350;
+	color: #fff;
+	font: 700 1.125rem/1.4 "Source Sans 3", Arial, sans-serif;
+}
+
+.login .submit .button-primary:hover {
+	background: #16305f;
+}
+
+.lnb-connexion-phrase {
+	margin-block-end: 16px !important;
+	color: #3b4659;
+}
+
+.login :is(#nav, #backtoblog) {
+	margin: 8px 0 0;
+	padding: 0;
+	font-size: 1.0625rem;
+}
+
+.login :is(#nav, #backtoblog) a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: #124a86;
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.login :is(.message, .notice, .success, #login_error) {
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	border: 1px solid #c3cee0;
+	border-radius: 4px;
+	background: #eaeff7;
+	box-shadow: none;
+	font-size: 1.0625rem;
+}
+
+.login #login_error {
+	border-color: #efb3b6;
+	background: #fdecec;
+	color: #8c0f17;
+}
+
+.login :is(a, button, input):focus-visible {
+	outline: 3px solid #0b2350;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.login .privacy-policy-page-link,
+.login .language-switcher {
+	margin: 0;
+	padding: 0;
+}
+
+@media (min-width: 600px) {
+	.login #login {
+		padding: 36px 36px 28px;
+	}
+}

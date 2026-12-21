@@ -21,10 +21,8 @@ echo lnb_section(
 		array(
 			lnb_url( 'calendrier' ) => __( 'Calendrier', 'lnb' ),
 			lnb_url( 'clubs' ) => __( 'Trouver un club', 'lnb' ),
-			lnb_url( 'carambole' ) => __( 'Carambole', 'lnb' ),
 			lnb_url( 'snooker' ) => __( 'Snooker', 'lnb' ),
 			lnb_url( 'classements' ) => __( 'Classements snooker', 'lnb' ),
-			lnb_url( 'poches' ) => __( 'Billards à poches', 'lnb' ),
 			lnb_url( 'formation' ) => __( 'Formation', 'lnb' ),
 		)
 	)
@@ -36,7 +34,6 @@ echo lnb_section(
 			lnb_url( 'presentation' ) => __( 'Présentation et rôle', 'lnb' ),
 			lnb_url( 'comite' ) => __( 'Comité directeur', 'lnb' ),
 			lnb_url( 'documents' ) => __( 'Documents', 'lnb' ),
-			lnb_url( 'aide' ) => __( 'Aide aux clubs', 'lnb' ),
 			lnb_url( 'contact' ) => __( 'Contact', 'lnb' ),
 		)
 	)

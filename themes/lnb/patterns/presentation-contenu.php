@@ -43,3 +43,4 @@ echo lnb_section(
 		)
 	)
 );
+echo lnb_section( lnb_federations() );

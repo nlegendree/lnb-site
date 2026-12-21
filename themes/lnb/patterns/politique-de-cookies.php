@@ -16,7 +16,10 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
 
 echo lnb_section(
-	lnb_texte( __( 'Le site ne mesure pas l’audience, n’affiche pas de publicité et ne charge aucun contenu d’un autre site. Les vidéos, les cartes et CueScore s’ouvrent chez eux, quand vous suivez leur lien.', 'lnb' ) ),
+	lnb_texte( __( 'Le site ne mesure pas l’audience, n’affiche pas de publicité et ne charge rien d’un autre site sans votre accord. Facebook, CueScore, Google Drive et les cartes s’ouvrent chez eux, quand vous suivez leur lien.', 'lnb' ) ),
+	lnb_titre( __( 'L’agenda du snooker', 'lnb' ) ),
+	lnb_texte( __( 'Il vient de Google et ne s’affiche qu’avec votre accord, gardé six mois sur votre appareil.', 'lnb' ) ),
+	"<!-- wp:html -->\n<div data-lnb-service=\"choix\" hidden></div>\n<!-- /wp:html -->\n",
 	lnb_titre( __( 'Se connecter', 'lnb' ) ),
 	lnb_texte( __( 'Seuls les membres du bureau qui se connectent reçoivent un cookie, nécessaire à leur session.', 'lnb' ) )
 );
