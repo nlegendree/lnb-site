@@ -5,7 +5,7 @@ extension (**LNB Core**), à installer sur le site actuel. Travail en cours, rie
 
 ## Voir l'aperçu
 
-Les liens s'ouvrent dans le navigateur, sans rien installer, en une à deux minutes. Rien de ce qu'on y fait n'est
+Les liens s'ouvrent dans le navigateur, sans rien installer, en une trentaine de secondes. Rien de ce qu'on y fait n'est
 enregistré.
 
 **Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
