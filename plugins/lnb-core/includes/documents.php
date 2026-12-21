@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 const LNB_CORE_DOSSIER = 'application/vnd.google-apps.folder';
 
 /**
- * Les trois groupes de la page : clé => libellé, dossiers (ID du Drive => nom), dossier dont le contenu est lu.
+ * Les groupes de la page : clé => libellé, dossiers (ID du Drive => nom), dossier dont le contenu est lu.
  *
  * Avec la clé, les dossiers de « Compétitions » sont ceux du Drive au moment de la lecture ; sans elle, ceux du
  * relevé du 21 décembre 2026. « Documents divers » n'y est pas : il contient une liste de contacts.
@@ -66,20 +66,50 @@ function lnb_core_groupes_documents(): array {
 				'1GsWhLMoXmhlsJN9OUnt1TTwPvcLujAa4' => __( 'Passage du diplôme fédéral d’aptitude', 'lnb-core' ),
 			),
 		),
+		'archives'     => array(
+			'libelle'  => __( 'Archives du site', 'lnb-core' ),
+			'racine'   => '',
+			'dossiers' => array_map( static fn( array $e ): string => $e['nom'], array_filter( lnb_core_archives(), static fn( array $e ): bool => $e['dossier'] ) ),
+		),
 	);
 }
 
 /**
- * Fichiers déposés sur le site actuel, hors du Drive : ils suivent les dossiers « Aide aux clubs ».
+ * Fichiers de l'ancien site, hors du Drive (donnees/archives.json, écrit par tools/export/archives.mjs), sous la même
+ * forme que le contenu du Drive. Ils restent à leur adresse d'origine.
  *
- * @return array<string, string> Adresse => libellé.
+ * @return array<string, array<string, mixed>>
  */
-function lnb_core_fichiers_du_site(): array {
-	return array(
-		'https://billardnormandie.fr/wp-content/uploads/2021/11/eval-club-v3-141.xlsx'                 => __( 'Outil de diagnostic (Excel)', 'lnb-core' ),
-		'https://billardnormandie.fr/wp-content/uploads/2021/11/Règles-du-Croquet-sur-le-billard.docx' => __( 'Croquet sur le billard, règles (Word)', 'lnb-core' ),
-		'https://billardnormandie.fr/wp-content/uploads/2021/11/Règles-du-Foot-sur-le-billard.docx'    => __( 'Foot sur le billard, règles (Word)', 'lnb-core' ),
-	);
+function lnb_core_archives(): array {
+	static $elements = null;
+	if ( null !== $elements ) {
+		return $elements;
+	}
+	$elements = array();
+	$dossiers = json_decode( (string) file_get_contents( LNB_CORE_DIR . 'donnees/archives.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier de l'extension.
+	foreach ( is_array( $dossiers ) ? $dossiers : array() as $dossier ) {
+		$id              = 'archives-' . sanitize_title( $dossier['dossier'] );
+		$elements[ $id ] = array(
+			'nom'     => $dossier['dossier'],
+			'parent'  => 'archives',
+			'dossier' => true,
+			'mime'    => LNB_CORE_DOSSIER,
+			'taille'  => 0,
+			'date'    => '',
+		);
+		foreach ( $dossier['fichiers'] as $rang => $fichier ) {
+			$elements[ $id . '-' . $rang ] = array(
+				'nom'     => $fichier['nom'] . '.' . pathinfo( $fichier['fichier'], PATHINFO_EXTENSION ),
+				'parent'  => $id,
+				'dossier' => false,
+				'mime'    => '',
+				'taille'  => $fichier['taille'],
+				'date'    => $fichier['date'],
+				'url'     => 'https://billardnormandie.fr' . $fichier['fichier'],
+			);
+		}
+	}
+	return $elements;
 }
 
 /**
@@ -151,7 +181,7 @@ function lnb_core_drive_relever(): void {
 		return;
 	}
 	$racines = array();
-	foreach ( lnb_core_groupes_documents() as $groupe ) {
+	foreach ( array_diff_key( lnb_core_groupes_documents(), array( 'archives' => true ) ) as $groupe ) {
 		$racines = array_merge( $racines, '' === $groupe['racine'] ? array() : array( $groupe['racine'] ), array_map( 'strval', array_keys( $groupe['dossiers'] ) ) );
 	}
 	$elements = array();
@@ -250,7 +280,7 @@ function lnb_core_drive_exemple(): array {
 	}
 	$elements['ex-n2-2'] = $fichier( 'ex-n2', 'Exemple de fichier au nom très long, qui passe à la ligne sans être coupé ni sortir de l’écran.pdf', 'application/pdf', 112, '2026-12-15' );
 	$xls                 = 'application/vnd.ms-excel';
-	foreach ( lnb_core_groupes_documents() as $groupe ) {
+	foreach ( array_diff_key( lnb_core_groupes_documents(), array( 'archives' => true ) ) as $groupe ) {
 		foreach ( array_keys( $groupe['dossiers'] ) as $id ) {
 			if ( '1GLKYexh4IyDTIxKKs_rqDHkACALpWIqt' === $id ) {
 				continue;
@@ -283,7 +313,7 @@ function lnb_core_dossiers_affiches( array $drive ): array {
 			}
 			uasort( $dossiers, static fn( string $a, string $b ): int => strnatcasecmp( remove_accents( $a ), remove_accents( $b ) ) );
 		}
-		$affiches[ $cle ] = $drive ? array_filter( $dossiers, static fn( $id ): bool => lnb_core_dossier_plein( $drive, (string) $id ), ARRAY_FILTER_USE_KEY ) : $dossiers;
+		$affiches[ $cle ] = $drive && 'archives' !== $cle ? array_filter( $dossiers, static fn( $id ): bool => lnb_core_dossier_plein( $drive, (string) $id ), ARRAY_FILTER_USE_KEY ) : $dossiers;
 	}
 	return $affiches;
 }
@@ -338,7 +368,7 @@ function lnb_core_adresse_drive( string $id ): string {
 function lnb_core_type_document( array $fichier ): string {
 	$types     = array(
 		'PDF'        => 'pdf',
-		'Excel'      => 'xls|xlsx|xlsm|xlsb|ods|csv',
+		'Excel'      => 'xls|xlsx|xlsm|xlsb|xltm|ods|csv',
 		'Word'       => 'doc|docx|docm|odt|rtf',
 		'PowerPoint' => 'ppt|pptx|ppsx|odp',
 		'Image'      => 'jpg|jpeg|png|gif|webp|heic',
@@ -371,7 +401,8 @@ function lnb_core_lignes_documents( array $fichiers, bool $tete = true ): string
 	foreach ( $fichiers as $id => $f ) {
 		$type  = lnb_core_type_document( $f );
 		$dans  = 'Vidéo' === $type || str_starts_with( $f['mime'], 'application/vnd.google-apps' );
-		$url   = ! empty( $f['exemple'] ) ? '#exemple'
+		$url   = ! empty( $f['exemple'] ) ? '#exemple' : ( $f['url'] ?? '' );
+		$url   = '' !== $url ? $url
 			: ( $dans ? 'https://drive.google.com/file/d/' . rawurlencode( $id ) . '/view' : 'https://drive.google.com/uc?export=download&id=' . rawurlencode( $id ) );
 		$jour  = (int) strtotime( $f['date'] . ' 12:00 UTC' );
 		$date  = $f['date'] ? gmdate( 'j ', $jour ) . lnb_core_mois_court( $jour ) . gmdate( ' Y', $jour ) : '';
@@ -425,14 +456,16 @@ function lnb_core_bloc_documents( array $attributs ): string {
 	$groupes  = lnb_core_groupes_documents();
 	$dossiers = lnb_core_dossiers_affiches( $drive );
 	$ici      = $attributs['exemple'] ? '#' : (string) get_permalink();
+	// Tout ce qui se lit dans la page : le Drive s'il est relié, et les archives de l'ancien site.
+	$contenu = $drive + lnb_core_archives();
 	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- simple lecture de l'adresse demandée.
-	$cherche = $drive && isset( $_GET['document'] ) && is_string( $_GET['document'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['document'] ) ) ) : '';
+	$cherche = isset( $_GET['document'] ) && is_string( $_GET['document'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['document'] ) ) ) : '';
 	$demande = isset( $_GET['dossier'] ) && is_string( $_GET['dossier'] ) ? sanitize_text_field( wp_unslash( $_GET['dossier'] ) ) : '';
 	// phpcs:enable
 	$ouvert = '';
 	$choisi = '';
-	foreach ( $drive && '' === $cherche ? $dossiers : array() as $cle => $liste ) {
-		if ( isset( $liste[ $demande ] ) ) {
+	foreach ( '' === $cherche ? $dossiers : array() as $cle => $liste ) {
+		if ( isset( $liste[ $demande ] ) && ( $drive || isset( $contenu[ $demande ] ) ) ) {
 			$ouvert = $cle;
 			$choisi = $demande;
 		}
@@ -442,7 +475,7 @@ function lnb_core_bloc_documents( array $attributs ): string {
 		$ouvert = (string) array_key_first( array_filter( $dossiers ) );
 		$choisi = (string) array_key_first( $dossiers[ $ouvert ] ?? array() );
 	}
-	$classe = 'wp-block-lnb-documents' . ( $drive ? '' : ' is-sans-fichiers' ) . ( $page_dossier || '' !== $cherche ? ' is-dossier' : '' );
+	$classe = 'wp-block-lnb-documents' . ( $drive || $page_dossier || '' !== $cherche ? '' : ' is-sans-fichiers' ) . ( $page_dossier || '' !== $cherche ? ' is-dossier' : '' );
 
 	// Bandeau.
 	$nom    = $page_dossier ? $dossiers[ $ouvert ][ $choisi ] : ( '' !== $cherche ? __( 'Recherche', 'lnb-core' ) : '' );
@@ -452,30 +485,29 @@ function lnb_core_bloc_documents( array $attributs ): string {
 		. ( '' === $nom ? '' : '<div class="lnb-retour lnb-telephone">' . lnb_core_bouton( $ici, __( 'Documents', 'lnb-core' ), false, 'retour' ) . '</div>' )
 		. '<div class="lnb-bandeau-ligne"><div><h1' . ( mb_strlen( $nom ) > 12 ? ' class="lnb-titre-long"' : '' ) . '>' . $titre . '</h1>'
 		. ( '' === $chapeau ? '' : '<p class="lnb-chapeau">' . ( $page_dossier ? '<span class="lnb-ordinateur">' . esc_html( $chapeau ) . '</span><span class="lnb-telephone">' . esc_html( $groupes[ $ouvert ]['libelle'] ) . '</span>' : esc_html( $chapeau ) ) . '</p>' ) . '</div>'
-		. ( $drive ? '<form class="lnb-recherche' . ( $page_dossier ? ' lnb-ordinateur' : '' ) . '" role="search" action="' . esc_url( $ici ) . '"><label for="lnb-document">' . esc_html__( 'Rechercher un document', 'lnb-core' ) . '</label><div><input type="search" id="lnb-document" name="document" value="' . esc_attr( $cherche ) . '" placeholder="' . esc_attr__( 'Nom du document', 'lnb-core' ) . '"><button type="submit" aria-label="' . esc_attr__( 'Rechercher', 'lnb-core' ) . '">' . lnb_core_icone( 'loupe', 22 ) . '</button></div></form>' : '' )
+		. '<form class="lnb-recherche' . ( $page_dossier ? ' lnb-ordinateur' : '' ) . '" role="search" action="' . esc_url( $ici ) . '"><label for="lnb-document">' . esc_html__( 'Rechercher un document', 'lnb-core' ) . '</label><div><input type="search" id="lnb-document" name="document" value="' . esc_attr( $cherche ) . '" placeholder="' . esc_attr__( 'Nom du document', 'lnb-core' ) . '"><button type="submit" aria-label="' . esc_attr__( 'Rechercher', 'lnb-core' ) . '">' . lnb_core_icone( 'loupe', 22 ) . '</button></div></form>'
 		. '</div></div></section>';
 
-	// Dossiers.
-	$nav = '';
+	// Dossiers. Sans la clé du Drive, à l'arrivée, il n'y a qu'eux : tous les groupes sont ouverts.
+	$seuls = '' === $choisi && '' === $cherche;
+	$nav   = '';
 	foreach ( $dossiers as $cle => $liste ) {
 		$lignes = '';
 		foreach ( $liste as $id => $libelle ) {
 			$courant = (string) $id === $choisi;
+			$dedans  = $drive || 'archives' === $cle;
 			$lignes .= sprintf(
 				'<li><a class="lnb-dossier%1$s" href="%2$s"%3$s>%4$s<span>%5$s</span>%6$s</a></li>',
 				$courant ? ( $page_dossier ? ' is-courant' : ' is-courant is-premier' ) : '',
-				esc_url( $drive ? ( $attributs['exemple'] ? '#exemple' : add_query_arg( 'dossier', rawurlencode( (string) $id ), $ici ) ) : lnb_core_adresse_drive( (string) $id ) ),
-				$courant && $page_dossier ? ' aria-current="page"' : ( $drive ? '' : ' target="_blank" rel="noopener"' ),
+				esc_url( $dedans ? ( $attributs['exemple'] ? '#exemple' : add_query_arg( 'dossier', rawurlencode( (string) $id ), $ici ) ) : lnb_core_adresse_drive( (string) $id ) ),
+				$courant && $page_dossier ? ' aria-current="page"' : ( $dedans ? '' : ' target="_blank" rel="noopener"' ),
 				lnb_core_icone( 'dossier', 24 ),
 				esc_html( $libelle ),
-				lnb_core_icone( $drive ? 'chevron' : 'sortie', 20 )
+				lnb_core_icone( $dedans ? 'chevron' : 'sortie', 20 )
 			);
 		}
-		foreach ( 'aide' === $cle ? lnb_core_fichiers_du_site() : array() as $url => $libelle ) {
-			$lignes .= '<li><a class="lnb-dossier" href="' . esc_url( $url ) . '">' . lnb_core_icone( 'document', 24 ) . '<span>' . esc_html( $libelle ) . '</span>' . lnb_core_icone( 'telecharger', 20 ) . '</a></li>';
-		}
 		if ( '' !== $lignes ) {
-			$nav .= '<details' . ( ! $drive || $cle === $ouvert || '' !== $cherche && 'competitions' === $cle ? ' open' : '' ) . '><summary>' . esc_html( $groupes[ $cle ]['libelle'] ) . lnb_core_icone( 'bas', 22 ) . '</summary><ul>' . $lignes . '</ul></details>';
+			$nav .= '<details' . ( $seuls || $cle === $ouvert || '' !== $cherche && 'competitions' === $cle ? ' open' : '' ) . '><summary>' . esc_html( $groupes[ $cle ]['libelle'] ) . lnb_core_icone( 'bas', 22 ) . '</summary><ul>' . $lignes . '</ul></details>';
 		}
 	}
 	$nav = '<nav class="lnb-dossiers" aria-label="' . esc_attr__( 'Dossiers', 'lnb-core' ) . '">' . $nav . '</nav>';
@@ -484,7 +516,7 @@ function lnb_core_bloc_documents( array $attributs ): string {
 	$fichiers = '';
 	if ( '' !== $cherche ) {
 		$mots     = array_filter( explode( '-', sanitize_title( $cherche ) ) );
-		$trouves  = array_filter( $drive, static fn( array $e ): bool => ! $e['dossier'] && $mots && ! array_filter( $mots, static fn( string $m ): bool => ! str_contains( sanitize_title( $e['nom'] ), $m ) ) );
+		$trouves  = array_filter( $contenu, static fn( array $e ): bool => ! $e['dossier'] && $mots && ! array_filter( $mots, static fn( string $m ): bool => ! str_contains( sanitize_title( $e['nom'] ), $m ) ) );
 		$nombre   = count( $trouves );
 		$fichiers = '<div class="lnb-tete"><h2>' . esc_html( $cherche ) . '</h2></div><p>'
 			/* translators: %d: nombre de documents. */
@@ -492,11 +524,12 @@ function lnb_core_bloc_documents( array $attributs ): string {
 			. ( $trouves ? '<div class="lnb-docs">' . lnb_core_lignes_documents( array_slice( $trouves, 0, 100, true ) ) . '</div>' : '' );
 	} elseif ( '' !== $choisi ) {
 		$fichiers = '<div class="lnb-ordinateur"><p class="lnb-surtitre">' . esc_html( $groupes[ $ouvert ]['libelle'] ) . '</p><div class="lnb-tete"><h2>' . esc_html( $dossiers[ $ouvert ][ $choisi ] ) . '</h2></div></div>'
-			. '<div class="lnb-docs">' . lnb_core_contenu_dossier( $drive, $choisi ) . '</div>'
-			. '<div class="lnb-docs-pied"><p>' . esc_html__( 'Une ligne télécharge le document.', 'lnb-core' ) . '</p><a class="lnb-lien-fort lnb-sortie" href="' . esc_url( lnb_core_adresse_drive( $choisi ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Ouvrir ce dossier dans Google Drive', 'lnb-core' ) . '</a></div>';
+			. '<div class="lnb-docs">' . lnb_core_contenu_dossier( $contenu, $choisi ) . '</div>'
+			. '<div class="lnb-docs-pied"><p>' . esc_html__( 'Une ligne télécharge le document.', 'lnb-core' ) . '</p>'
+				. ( 'archives' === $ouvert ? '' : '<a class="lnb-lien-fort lnb-sortie" href="' . esc_url( lnb_core_adresse_drive( $choisi ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Ouvrir ce dossier dans Google Drive', 'lnb-core' ) . '</a>' ) . '</div>';
 	}
 	return '<div class="' . esc_attr( $classe ) . '">' . ( $attributs['exemple'] ? '' : $bandeau ) . '<div class="lnb-colonne lnb-documents-corps">'
-		. ( $exemple ? lnb_core_mention_exemple() : '' )
+		. ( $exemple && 'archives' !== $ouvert ? lnb_core_mention_exemple() : '' )
 		. '<div class="lnb-documents-grille">' . $nav . ( '' === $fichiers ? '' : '<div class="lnb-documents-fichiers">' . $fichiers . '</div>' ) . '</div></div></div>';
 }
 

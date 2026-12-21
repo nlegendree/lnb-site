@@ -1,5 +1,5 @@
 /**
- * Contenu d'un autre site (agenda Google du snooker), affiché seulement après accord, au clic.
+ * Contenu d'un autre site (agenda et plans Google de la page Snooker), affiché seulement après accord, au clic.
  *
  * L'accord est gardé six mois dans le navigateur (localStorage, pas de cookie) et se retire dans la page Politique de
  * cookies (bloc data-lnb-service="choix"). Sans accord, aucune requête ne part vers cet autre site.
@@ -60,8 +60,8 @@ document.querySelectorAll( '[data-lnb-service="choix"]' ).forEach( ( bloc ) => {
 	bouton.className = 'wp-element-button';
 	const dire = () => {
 		const oui = lire();
-		etat.textContent = oui ? 'Vous avez accepté l’agenda Google.' : 'Vous n’avez pas accepté l’agenda Google.';
-		bouton.textContent = oui ? 'Retirer mon accord' : 'Accepter l’agenda Google';
+		etat.textContent = oui ? 'Vous avez accepté les contenus de Google.' : 'Vous n’avez pas accepté les contenus de Google.';
+		bouton.textContent = oui ? 'Retirer mon accord' : 'Accepter les contenus de Google';
 	};
 	bouton.addEventListener( 'click', () => {
 		garder( ! lire() );

@@ -26,10 +26,22 @@ require_once LNB_CORE_DIR . 'includes/clubs.php';
 require_once LNB_CORE_DIR . 'includes/calendrier.php';
 require_once LNB_CORE_DIR . 'includes/documents.php';
 require_once LNB_CORE_DIR . 'includes/facebook.php';
+require_once LNB_CORE_DIR . 'includes/actualites.php';
 require_once LNB_CORE_DIR . 'includes/blocs.php';
 require_once LNB_CORE_DIR . 'includes/redirections.php';
 require_once LNB_CORE_DIR . 'includes/connexion.php';
 require_once LNB_CORE_DIR . 'includes/espace.php';
+
+/**
+ * En français, le premier jour du mois s'écrit « 1er » : « 1er février 2023 ».
+ *
+ * @param string $date   Date écrite.
+ * @param string $format Format demandé.
+ */
+function lnb_core_premier_du_mois( string $date, string $format ): string {
+	return str_contains( $format, 'j F' ) ? (string) preg_replace( '/\b1 (?=\p{L})/u', '1er ', $date ) : $date;
+}
+add_filter( 'wp_date', 'lnb_core_premier_du_mois', 10, 2 );
 
 /**
  * Les adresses des clubs (/clubs/nom-du-club/) sont prises en compte dès l'activation.

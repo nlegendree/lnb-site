@@ -43,3 +43,14 @@ réponses simulées seulement.
 
 - L'hébergement : l'outil du calendrier est en Python, que l'hébergement OVH actuel ne fait pas tourner.
 - La connexion unique entre WordPress et l'espace ligue : essayée en local, voir `docs/connexion-unique.md`.
+
+## Contenu de l'ancien site
+
+- **Page Snooker** : ne pas la remplacer. La page actuelle, faite avec Elementor, reste en place et son responsable la
+  modifie comme avant. L'aperçu en montre une copie. Garder l'extension Elementor active.
+- **Documents d'archives** : les 68 fichiers restent dans la médiathèque de WordPress. Ne pas les supprimer.
+- **Articles** : 77 articles sur 81 sont repris (les 4 autres sont vides). Les coordonnées personnelles sont retirées des
+  textes, et les photos d'enfants reconnaissables ou de personnes vulnérables ne sont pas affichées
+  (`tools/export/tri.json`), en attendant l'accord de la ligue et des familles.
+- **Photos d'illustration** : les articles 578, 906, 927 et 950 montrent des images de banques de photos avec leur
+  filigrane. La ligue doit vérifier qu'elle en a la licence, ou les remplacer.

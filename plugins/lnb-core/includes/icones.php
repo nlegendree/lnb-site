@@ -87,6 +87,6 @@ function lnb_core_mention_exemple(): string {
  */
 function lnb_core_bande( string $classe, string $fond, string $titre, string $bouton, string $contenu ): string {
 	return '<section class="' . esc_attr( $classe . ' lnb-bande lnb-bande-' . $fond ) . '"><div class="lnb-colonne">'
-		. ( '' === $titre && '' === $bouton ? '' : '<div class="lnb-tete"><h2>' . esc_html( $titre ) . '</h2>' . $bouton . '</div>' )
+		. ( '' === $titre && '' === $bouton ? '' : '<div class="lnb-tete">' . ( '' === $titre ? '' : '<h2>' . esc_html( $titre ) . '</h2>' ) . $bouton . '</div>' )
 		. $contenu . '</div></section>';
 }

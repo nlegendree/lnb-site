@@ -38,7 +38,7 @@ echo lnb_boutons(
 <!-- /wp:group --></section>
 <!-- /wp:group -->
 <?php
-echo lnb_bloc( 'lnb/facebook', array( 'titre' => __( 'Actualités', 'lnb' ) ) );
+echo lnb_bloc( 'lnb/actualites', array( 'titre' => __( 'Actualités', 'lnb' ) ) );
 echo lnb_bloc( 'lnb/mes-dates' );
 echo lnb_bloc( 'lnb/prochaines-dates', array( 'titre' => __( 'Prochaines dates', 'lnb' ) ) );
 echo lnb_bloc( 'lnb/documents-saison' );

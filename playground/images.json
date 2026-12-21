@@ -78,6 +78,34 @@
 		}
 	},
 	{
+		"article": 1365,
+		"id": 1366,
+		"type": "image/jpeg",
+		"fichier": "2022/12/Trophée-Nathan-1.jpg",
+		"largeur": 4032,
+		"hauteur": 3024,
+		"tailles": {
+			"medium": {
+				"file": "Trophée-Nathan-1-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Trophée-Nathan-1-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Trophée-Nathan-1-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1358,
 		"id": 1360,
 		"type": "image/jpeg",
@@ -117,6 +145,34 @@
 				"file": "Le-Havre-1-300x225.jpeg",
 				"width": 300,
 				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1324,
+		"id": 1325,
+		"type": "image/jpeg",
+		"fichier": "2022/10/IMGP4032.jpg",
+		"largeur": 3072,
+		"hauteur": 2048,
+		"tailles": {
+			"medium": {
+				"file": "IMGP4032-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMGP4032-768x512.jpg",
+				"width": 768,
+				"height": 512,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMGP4032-1024x683.jpg",
+				"width": 1024,
+				"height": 683,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -182,6 +238,22 @@
 		}
 	},
 	{
+		"article": 1171,
+		"id": 1172,
+		"type": "image/png",
+		"fichier": "2022/06/250.affiche-ff-coupe-provincesjpg.png",
+		"largeur": 250,
+		"hauteur": 353,
+		"tailles": {
+			"medium": {
+				"file": "250.affiche-ff-coupe-provincesjpg-212x300.png",
+				"width": 212,
+				"height": 300,
+				"mime-type": "image/png"
+			}
+		}
+	},
+	{
 		"article": 1140,
 		"id": 1169,
 		"type": "image/jpeg",
@@ -215,6 +287,38 @@
 				"file": "20200916_164827-bis-300x168.jpg",
 				"width": 300,
 				"height": 168,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1122,
+		"id": 1123,
+		"type": "image/jpeg",
+		"fichier": "2022/05/CEHB-pour-Finale-U17.jpeg",
+		"largeur": 640,
+		"hauteur": 424,
+		"tailles": {
+			"medium": {
+				"file": "CEHB-pour-Finale-U17-300x199.jpeg",
+				"width": 300,
+				"height": 199,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1118,
+		"id": 1119,
+		"type": "image/jpeg",
+		"fichier": "2022/05/3-Bandes-Masters-finale-de-France.jpg",
+		"largeur": 305,
+		"hauteur": 214,
+		"tailles": {
+			"medium": {
+				"file": "3-Bandes-Masters-finale-de-France-300x210.jpg",
+				"width": 300,
+				"height": 210,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -342,6 +446,34 @@
 		}
 	},
 	{
+		"article": 1058,
+		"id": 1059,
+		"type": "image/jpeg",
+		"fichier": "2022/04/Podium-championnat-d-Europe.jpg",
+		"largeur": 1080,
+		"hauteur": 720,
+		"tailles": {
+			"medium": {
+				"file": "Podium-championnat-d-Europe-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Podium-championnat-d-Europe-768x512.jpg",
+				"width": 768,
+				"height": 512,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Podium-championnat-d-Europe-1024x683.jpg",
+				"width": 1024,
+				"height": 683,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 1055,
 		"id": 1056,
 		"type": "image/jpeg",
@@ -386,6 +518,78 @@
 		}
 	},
 	{
+		"article": 1044,
+		"id": 1045,
+		"type": "image/jpeg",
+		"fichier": "2022/03/aero-competition-280-fr-2.jpg",
+		"largeur": 752,
+		"hauteur": 299,
+		"tailles": {
+			"medium": {
+				"file": "aero-competition-280-fr-2-300x119.jpg",
+				"width": 300,
+				"height": 119,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 1005,
+		"id": 1010,
+		"type": "image/jpeg",
+		"fichier": "2022/02/IMG_20220220_150238-Dijon-3.jpg",
+		"largeur": 3968,
+		"hauteur": 2976,
+		"tailles": {
+			"medium": {
+				"file": "IMG_20220220_150238-Dijon-3-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMG_20220220_150238-Dijon-3-768x576.jpg",
+				"width": 768,
+				"height": 576,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMG_20220220_150238-Dijon-3-1024x768.jpg",
+				"width": 1024,
+				"height": 768,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 996,
+		"id": 997,
+		"type": "image/png",
+		"fichier": "2022/02/Screenshot-2022-02-03-at-09-05-02-9-Billard-Club-Dijonnais-BCD-Facebook.png",
+		"largeur": 1176,
+		"hauteur": 430,
+		"tailles": {
+			"medium": {
+				"file": "Screenshot-2022-02-03-at-09-05-02-9-Billard-Club-Dijonnais-BCD-Facebook-300x110.png",
+				"width": 300,
+				"height": 110,
+				"mime-type": "image/png"
+			},
+			"medium_large": {
+				"file": "Screenshot-2022-02-03-at-09-05-02-9-Billard-Club-Dijonnais-BCD-Facebook-768x281.png",
+				"width": 768,
+				"height": 281,
+				"mime-type": "image/png"
+			},
+			"large": {
+				"file": "Screenshot-2022-02-03-at-09-05-02-9-Billard-Club-Dijonnais-BCD-Facebook-1024x374.png",
+				"width": 1024,
+				"height": 374,
+				"mime-type": "image/png"
+			}
+		}
+	},
+	{
 		"article": 988,
 		"id": 990,
 		"type": "image/jpeg",
@@ -425,6 +629,94 @@
 				"file": "bank-2547356_1280-1024x653.jpg",
 				"width": 1024,
 				"height": 653,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 950,
+		"id": 951,
+		"type": "image/jpeg",
+		"fichier": "2021/11/stock-photo-inscription-covid-on-white-background-world-health-organization-who-introduced-new-official-1642888921.jpg",
+		"largeur": 1500,
+		"hauteur": 1101,
+		"tailles": {
+			"medium": {
+				"file": "stock-photo-inscription-covid-on-white-background-world-health-organization-who-introduced-new-official-1642888921-300x220.jpg",
+				"width": 300,
+				"height": 220,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "stock-photo-inscription-covid-on-white-background-world-health-organization-who-introduced-new-official-1642888921-768x564.jpg",
+				"width": 768,
+				"height": 564,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "stock-photo-inscription-covid-on-white-background-world-health-organization-who-introduced-new-official-1642888921-1024x752.jpg",
+				"width": 1024,
+				"height": 752,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 927,
+		"id": 928,
+		"type": "image/jpeg",
+		"fichier": "2021/11/le-chien-en-t-shirt-jaune-joue-au-billard-de-l-athlète-tenue-sport-avec-un-se-tient-près-du-arrière-plan-blanc-isolé-159622789.jpg",
+		"largeur": 1600,
+		"hauteur": 1327,
+		"tailles": {
+			"medium": {
+				"file": "le-chien-en-t-shirt-jaune-joue-au-billard-de-l-athlète-tenue-sport-avec-un-se-tient-près-du-arrière-plan-blanc-isolé-159622789-300x249.jpg",
+				"width": 300,
+				"height": 249,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "le-chien-en-t-shirt-jaune-joue-au-billard-de-l-athlète-tenue-sport-avec-un-se-tient-près-du-arrière-plan-blanc-isolé-159622789-768x637.jpg",
+				"width": 768,
+				"height": 637,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "le-chien-en-t-shirt-jaune-joue-au-billard-de-l-athlète-tenue-sport-avec-un-se-tient-près-du-arrière-plan-blanc-isolé-159622789-1024x849.jpg",
+				"width": 1024,
+				"height": 849,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 906,
+		"id": 624,
+		"type": "image/jpeg",
+		"fichier": "2020/03/Bille-dor-6.jpg",
+		"largeur": 600,
+		"hauteur": 400,
+		"tailles": {
+			"medium": {
+				"file": "Bille-dor-6-300x200.jpg",
+				"width": 300,
+				"height": 200,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 878,
+		"id": 885,
+		"type": "image/jpeg",
+		"fichier": "2021/10/3-Bandes.jpg",
+		"largeur": 342,
+		"hauteur": 147,
+		"tailles": {
+			"medium": {
+				"file": "3-Bandes-300x129.jpg",
+				"width": 300,
+				"height": 129,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -502,6 +794,22 @@
 		}
 	},
 	{
+		"article": 715,
+		"id": 716,
+		"type": "image/jpeg",
+		"fichier": "2020/10/IMG_0638-bis.jpg",
+		"largeur": 450,
+		"hauteur": 338,
+		"tailles": {
+			"medium": {
+				"file": "IMG_0638-bis-300x225.jpg",
+				"width": 300,
+				"height": 225,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 686,
 		"id": 687,
 		"type": "image/jpeg",
@@ -513,6 +821,22 @@
 				"file": "conditions-de-reprise-des-competitions-2-212x300.jpg",
 				"width": 212,
 				"height": 300,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 662,
+		"id": 663,
+		"type": "image/jpeg",
+		"fichier": "2020/09/Foire-de-Caen-2.jpg",
+		"largeur": 500,
+		"hauteur": 281,
+		"tailles": {
+			"medium": {
+				"file": "Foire-de-Caen-2-300x169.jpg",
+				"width": 300,
+				"height": 169,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -550,6 +874,50 @@
 		}
 	},
 	{
+		"article": 651,
+		"id": 652,
+		"type": "image/jpeg",
+		"fichier": "2020/08/Screenshot_2020-08-12-Gymnase-Maxime-Marchand-Mail-Carrington-Louviers-Mapgician.jpg",
+		"largeur": 1180,
+		"hauteur": 622,
+		"tailles": {
+			"medium": {
+				"file": "Screenshot_2020-08-12-Gymnase-Maxime-Marchand-Mail-Carrington-Louviers-Mapgician-300x158.jpg",
+				"width": 300,
+				"height": 158,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "Screenshot_2020-08-12-Gymnase-Maxime-Marchand-Mail-Carrington-Louviers-Mapgician-768x405.jpg",
+				"width": 768,
+				"height": 405,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "Screenshot_2020-08-12-Gymnase-Maxime-Marchand-Mail-Carrington-Louviers-Mapgician-1024x540.jpg",
+				"width": 1024,
+				"height": 540,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 633,
+		"id": 635,
+		"type": "image/jpeg",
+		"fichier": "2020/06/Magali-Declunder-bis.jpg",
+		"largeur": 500,
+		"hauteur": 317,
+		"tailles": {
+			"medium": {
+				"file": "Magali-Declunder-bis-300x190.jpg",
+				"width": 300,
+				"height": 190,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
 		"article": 616,
 		"id": 269,
 		"type": "image/jpeg",
@@ -573,6 +941,22 @@
 				"file": "fond_billard-1024x559.jpg",
 				"width": 1024,
 				"height": 559,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 578,
+		"id": 624,
+		"type": "image/jpeg",
+		"fichier": "2020/03/Bille-dor-6.jpg",
+		"largeur": 600,
+		"hauteur": 400,
+		"tailles": {
+			"medium": {
+				"file": "Bille-dor-6-300x200.jpg",
+				"width": 300,
+				"height": 200,
 				"mime-type": "image/jpeg"
 			}
 		}
@@ -639,6 +1023,50 @@
 				"file": "bonne-annee_076b-768x669.jpg",
 				"width": 768,
 				"height": 669,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 474,
+		"id": 476,
+		"type": "image/jpeg",
+		"fichier": "2019/12/IMG_20191222_114744_1-e1577134974154.jpg",
+		"largeur": 1000,
+		"hauteur": 481,
+		"tailles": {
+			"medium": {
+				"file": "IMG_20191222_114744_1-300x144.jpg",
+				"width": 300,
+				"height": 144,
+				"mime-type": "image/jpeg"
+			},
+			"medium_large": {
+				"file": "IMG_20191222_114744_1-768x369.jpg",
+				"width": 768,
+				"height": 369,
+				"mime-type": "image/jpeg"
+			},
+			"large": {
+				"file": "IMG_20191222_114744_1-1024x492.jpg",
+				"width": 1024,
+				"height": 492,
+				"mime-type": "image/jpeg"
+			}
+		}
+	},
+	{
+		"article": 440,
+		"id": 443,
+		"type": "image/jpeg",
+		"fichier": "2019/12/PLEBORGEOIS.jpg",
+		"largeur": 400,
+		"hauteur": 512,
+		"tailles": {
+			"medium": {
+				"file": "PLEBORGEOIS-234x300.jpg",
+				"width": 234,
+				"height": 300,
 				"mime-type": "image/jpeg"
 			}
 		}

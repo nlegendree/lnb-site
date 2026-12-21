@@ -95,9 +95,9 @@ echo lnb_section(
 echo lnb_section( lnb_bloc( 'lnb/mes-dates' ) );
 echo lnb_section(
 	lnb_bloc(
-		'lnb/facebook',
+		'lnb/actualites',
 		array(
-			'titre'   => __( 'Publications Facebook', 'lnb' ),
+			'titre'   => __( 'Actualités : publication Facebook', 'lnb' ),
 			'exemple' => true,
 		)
 	)

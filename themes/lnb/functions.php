@@ -32,6 +32,7 @@ function lnb_modules(): array {
 		'feuille'    => array(),
 		'joueurs'    => array(),
 		'service'    => array(),
+		'documents'  => array(),
 	);
 }
 
@@ -42,11 +43,12 @@ function lnb_modules(): array {
  */
 function lnb_modules_utiles( $html ) {
 	$reperes = array(
-		'lnb-carrousel'    => 'carrousel',
-		'data-lnb-liste'   => 'liste',
-		'lnb-panneau'      => 'feuille',
-		'data-lnb-joueurs' => 'joueurs',
-		'data-lnb-service' => 'service',
+		'lnb-carrousel'       => 'carrousel',
+		'data-lnb-liste'      => 'liste',
+		'lnb-panneau'         => 'feuille',
+		'data-lnb-joueurs'    => 'joueurs',
+		'data-lnb-service'    => 'service',
+		'lnb-documents-corps' => 'documents',
 	);
 	foreach ( $reperes as $repere => $module ) {
 		if ( is_string( $html ) && str_contains( $html, $repere ) ) {
