@@ -19,6 +19,9 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    Contact Form 7.
 5. **Mettre en place les pages** : compositions `lnb/...-contenu` dans les pages existantes, pages nouvelles, clubs,
    formulaire de contact. Le script de reprise reste à écrire ; l'aperçu le fait aujourd'hui dans le blueprint.
+   La liste « objet » du formulaire garde les libellés et les options `default:get first_as_label` de l'aperçu : les liens
+   du site choisissent l'objet. Sur la page Snooker, remplacer les deux liens de courrier par
+   `/contact/?objet=Snooker#formulaire`.
 6. **Régler** l'adresse du calendrier et de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
 8. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.

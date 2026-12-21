@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
 
 echo lnb_section(
-	lnb_titre( __( 'Écrire à la ligue', 'lnb' ) ),
+	lnb_titre( __( 'Écrire à la ligue', 'lnb' ), 2, 'formulaire' ),
 	lnb_texte( __( 'Un message suffit : la ligue le transmet à la bonne personne.', 'lnb' ) ),
 	"<!-- wp:shortcode -->\n[contact-form-7 id=\"90010\" title=\"Contact\"]\n<!-- /wp:shortcode -->\n"
 );

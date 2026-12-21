@@ -93,7 +93,7 @@ const { html, css } = await page.evaluate(async (site) => {
 		for (const cle of ['href', 'src', 'poster']) {
 			const valeur = e.getAttribute(cle);
 			if (valeur) {
-				e.setAttribute(cle, valeur.replace(/^https?:\/\/(?:www\.)?billardnormandie\.fr/, site).replace(/^(?:mailto|tel):.*/, '/?page_id=90004'));
+				e.setAttribute(cle, valeur.replace(/^https?:\/\/(?:www\.)?billardnormandie\.fr/, site).replace(/^(?:mailto|tel):.*/, '/?page_id=90004&objet=Snooker#formulaire'));
 			}
 		}
 	});

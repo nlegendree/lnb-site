@@ -90,7 +90,7 @@ echo lnb_section(
 echo lnb_section( lnb_instances() );
 echo lnb_section(
 	lnb_titre( __( 'Cadre avec une action', 'lnb' ) ),
-	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url( 'contact' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )
+	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url_contact( 'Vie de la ligue' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )
 );
 echo lnb_section( lnb_bloc( 'lnb/mes-dates' ) );
 echo lnb_section(

@@ -159,6 +159,19 @@ function lnb_url( string $cle ): string {
 }
 
 /**
+ * Adresse du formulaire de contact, avec l'objet déjà choisi : même libellé que dans la liste du formulaire.
+ *
+ * @param string $objet Objet ; vide, l'internaute le choisit.
+ */
+function lnb_url_contact( string $objet = '' ): string {
+	$url = lnb_url( 'contact' );
+	if ( '' !== $objet ) {
+		$url = add_query_arg( 'objet', rawurlencode( $objet ), $url );
+	}
+	return $url . '#formulaire';
+}
+
+/**
  * Info de la ligue tenue par l'extension LNB Core (vide sans elle).
  *
  * @param string $cle Clé de l'info.
