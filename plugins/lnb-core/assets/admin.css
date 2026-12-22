@@ -1,0 +1,129 @@
+/* Administration de la ligue : tableau de bord, fiche d'un club, infos de la ligue. */
+
+.lnb-simple #dashboard-widgets .postbox-container {
+	width: 100%;
+	max-width: 860px;
+}
+
+.lnb-simple #dashboard-widgets .postbox-container:not(#postbox-container-1),
+.lnb-simple #lnb_tableau .handle-actions,
+.lnb-simple.index-php #screen-meta-links,
+.lnb-simple.post-type-page :is(.page-title-action, .tablenav, .search-box),
+.lnb-simple.post-type-lnb_club :is(.tablenav, .subsubsub, .check-column, #edit-slug-box, #minor-publishing, #pageparentdiv, #screen-meta-links, .wp-hidden-children, .category-tabs) {
+	display: none;
+}
+
+#lnb_tableau .postbox-header h2 {
+	font-size: 18px;
+}
+
+#lnb_tableau h3 {
+	margin: 28px 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.lnb-lignes {
+	margin: 0;
+	border: 1px solid #c9d2df;
+	border-radius: 3px;
+}
+
+.lnb-lignes li {
+	margin: 0;
+}
+
+.lnb-lignes li + li {
+	border-top: 1px solid #c9d2df;
+}
+
+.lnb-lignes a {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 16px;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 44px;
+	padding: 8px 14px;
+	box-sizing: border-box;
+	color: #0b1a33;
+	font-size: 15px;
+	text-decoration: none;
+}
+
+.lnb-lignes a:hover {
+	background: #eef3fc;
+}
+
+.lnb-lignes a:focus-visible {
+	outline: 2px solid #0b2350;
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+.lnb-lignes span {
+	color: #3b4659;
+	font-size: 14px;
+}
+
+.lnb-actions a {
+	min-height: 56px;
+}
+
+.lnb-actions strong {
+	color: #0b2350;
+	font-size: 17px;
+}
+
+.lnb-etats {
+	margin: 0;
+}
+
+.lnb-etats > div {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px 16px;
+	padding: 8px 14px;
+	border-left: 4px solid #1e8f5e;
+	font-size: 15px;
+}
+
+.lnb-etats > div + div {
+	margin-top: 6px;
+}
+
+.lnb-etats > .lnb-alerte {
+	border-left-color: #b77a00;
+	background: #fbf2dc;
+}
+
+.lnb-etats dt {
+	min-width: 180px;
+	font-weight: 600;
+}
+
+.lnb-etats dd {
+	margin: 0;
+}
+
+/* Fiche d'un club et infos de la ligue : grands champs, une colonne sur téléphone. */
+:is(#lnb-club, .toplevel_page_lnb-infos) .form-table :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"]) {
+	min-height: 44px;
+	font-size: 16px;
+}
+
+#lnb-club .form-table th {
+	width: 240px;
+}
+
+@media (max-width: 782px) {
+	#lnb-club .form-table th {
+		width: auto;
+	}
+}
+
+.lnb-pied .button {
+	min-height: 44px;
+	padding-inline: 16px;
+	line-height: 42px;
+}

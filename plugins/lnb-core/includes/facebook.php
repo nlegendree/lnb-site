@@ -61,6 +61,7 @@ function lnb_core_facebook_relever(): void {
 		static fn( array $p ): bool => $p['date'] < $debut && ! in_array( $p['url'], array_column( $publications, 'url' ), true )
 	);
 	update_option( 'lnb_facebook', array_slice( array_merge( $publications, $gardes ), 0, 300 ), false );
+	lnb_core_noter_lecture( 'facebook' );
 }
 add_action( 'lnb_core_facebook', 'lnb_core_facebook_relever' );
 

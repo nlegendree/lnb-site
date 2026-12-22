@@ -219,6 +219,7 @@ function lnb_core_drive_relever(): void {
 		$niveau = $suivant;
 	}
 	update_option( 'lnb_drive', $elements, false );
+	lnb_core_noter_lecture( 'drive' );
 }
 add_action( 'lnb_core_drive', 'lnb_core_drive_relever' );
 

@@ -31,6 +31,8 @@ require_once LNB_CORE_DIR . 'includes/blocs.php';
 require_once LNB_CORE_DIR . 'includes/redirections.php';
 require_once LNB_CORE_DIR . 'includes/connexion.php';
 require_once LNB_CORE_DIR . 'includes/espace.php';
+require_once LNB_CORE_DIR . 'includes/simplification.php';
+require_once LNB_CORE_DIR . 'includes/tableau-de-bord.php';
 
 /**
  * En français, le premier jour du mois s'écrit « 1er » : « 1er février 2023 ».

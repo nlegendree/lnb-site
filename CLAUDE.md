@@ -62,6 +62,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Clés et jetons vivent dans `wp-config.php`, jamais dans le dépôt. L'aperçu montre des exemples marqués comme inventés
   (`LNB_EXEMPLES`, posée par `playground/apercu.php`, jamais en production).
 - Espace ligue : `/espace-ligue/` (`includes/espace.php`), en service seulement avec la connexion unique.
+- Administration simplifiée (`includes/simplification.php`, `includes/tableau-de-bord.php`) pour tout compte sans
+  `manage_options`, au strict minimum : articles, clubs, comité directeur, infos de la ligue. On masque, on ne supprime
+  pas. Une page nouvelle s'ajoute à `lnb_core_pages_du_site()`. Mode d'emploi : `docs/guide-de-la-redaction.md`.
 - L'adresse du calendrier et celle de la commission sont des réglages. Calendrier injoignable ou sans date : le bloc
   « Prochaines dates » ne s'affiche pas.
 
@@ -78,6 +81,6 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 
 - WordPress Playground, à partir de `playground/blueprint.json`, qui doit toujours fonctionner sur la branche de travail.
 - Sur une nouvelle branche ou après une modification du blueprint : `node tools/playground/set-branch.mjs`. Ce script
-  écrit `playground/apercu-visiteur.json` et les liens du README : ne pas les modifier à la main.
+  écrit `playground/apercu-visiteur.json`, `playground/apercu-redaction.json` et les liens du README : ne pas les modifier à la main.
 - Vérifier avant chaque envoi avec `node tools/playground/local.mjs`, à 1 440 px et 390 px.
 - Les images restent à leur adresse d'origine sur billardnormandie.fr ; `playground/apercu.php` ne sert qu'à l'aperçu.

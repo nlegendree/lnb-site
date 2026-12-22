@@ -58,6 +58,9 @@ function lnb_core_lignes_calendrier(): array {
 		set_transient( 'lnb_calendrier_clubs', $recherche( 'clubs', array( 'id', 'name' ) ), DAY_IN_SECONDS );
 		set_transient( 'lnb_calendrier_joueurs', $recherche( 'players', array( 'id', 'name', 'club' ) ), DAY_IN_SECONDS );
 	}
+	if ( $lignes ) {
+		lnb_core_noter_lecture( 'calendrier' );
+	}
 	// Un calendrier muet est redemandé plus vite, sans ralentir chaque page.
 	set_transient( 'lnb_calendrier', $lignes, $lignes ? HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 	return $lignes;

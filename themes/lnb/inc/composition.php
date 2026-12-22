@@ -89,12 +89,15 @@ function lnb_bouton_info( string $cle, string $libelle ): string {
 }
 
 /**
- * Section d'une page : ses textes se modifient, sa structure reste en place.
+ * Section d'une page : ses textes se modifient, sa structure reste en place. Une section de cartes du comité laisse
+ * ajouter ou retirer des cartes : le verrou « contenu seulement » l'empêcherait.
  *
  * @param string ...$blocs Blocs de la section.
  */
 function lnb_section( string ...$blocs ): string {
-	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"lnb-section\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group lnb-section\">" . trim( implode( '', $blocs ) ) . "</section>\n<!-- /wp:group -->\n";
+	$contenu = implode( '', $blocs );
+	$verrou  = str_contains( $contenu, '"className":"lnb-membres"' ) ? 'all' : 'contentOnly';
+	return "<!-- wp:group {\"templateLock\":\"$verrou\",\"tagName\":\"section\",\"className\":\"lnb-section\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group lnb-section\">" . trim( $contenu ) . "</section>\n<!-- /wp:group -->\n";
 }
 
 /**
@@ -151,7 +154,7 @@ function lnb_membres( array $membres ): string {
 	foreach ( $membres as $membre ) {
 		$aussi = $membre[2] ?? '';
 		$photo = $membre[3] ?? '';
-		$html .= "<!-- wp:group {\"className\":\"lnb-membre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membre\">"
+		$html .= "<!-- wp:group {\"metadata\":{\"name\":\"Personne\"},\"templateLock\":\"contentOnly\",\"className\":\"lnb-membre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membre\">"
 			. ( '' === $photo ? '' : lnb_image( 'https://billardnormandie.fr/wp-content/uploads/' . $photo, '', 'lnb-membre-photo' ) )
 			. lnb_titre( $membre[0], 3 )
 			. "<!-- wp:paragraph {\"className\":\"lnb-membre-nom\"} -->\n<p class=\"lnb-membre-nom\">" . esc_html( $membre[1] ) . "</p>\n<!-- /wp:paragraph -->\n"

@@ -206,6 +206,13 @@
 				"caption": "Mise en place du contenu des pages"
 			},
 			"code": "<?php require '/wordpress/wp-load.php'; kses_remove_filters(); $registre = WP_Block_Patterns_Registry::get_instance(); foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $page ) { if ( ! preg_match( '/^<!-- wp:pattern \\{\"slug\":\"(lnb\\/[^\"]+)\"\\} \\/-->$/', trim( $page->post_content ), $m ) ) { continue; } $p = $registre->get_registered( $m[1] ); if ( $p ) { wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $p['content'] ) ) ); } }"
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Compte de test, sans les droits d'administrateur"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; if ( ! username_exists( 'redaction' ) ) { wp_insert_user( array( 'user_login' => 'redaction', 'user_pass' => 'redaction', 'user_email' => 'redaction@example.invalid', 'display_name' => 'Rédaction (test)', 'role' => 'editor' ) ); }"
 		}
 	]
 }

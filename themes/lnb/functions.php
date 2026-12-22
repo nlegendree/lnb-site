@@ -75,12 +75,14 @@ function lnb_installer(): void {
 add_action( 'init', 'lnb_installer' );
 
 /**
- * L'extrait des pages est la ligne affichée sous leur titre.
+ * L'extrait des pages est la ligne affichée sous leur titre. Une page s'ouvre en entier dans l'éditeur, comme sur le
+ * site ; seul son contenu se modifie.
  */
-function lnb_extrait_des_pages(): void {
+function lnb_reglages_des_pages(): void {
 	add_post_type_support( 'page', 'excerpt' );
+	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
 }
-add_action( 'init', 'lnb_extrait_des_pages' );
+add_action( 'init', 'lnb_reglages_des_pages', 20 );
 
 /**
  * Module du formulaire de contact : la liste déroulante du site remplace celle du navigateur.
