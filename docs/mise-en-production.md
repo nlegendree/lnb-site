@@ -33,7 +33,7 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
 
 ## Facebook et Google Drive
 
-Sans ces réglages, le site marche : le cadre officiel de Facebook montre les publications, après accord, et les dossiers s'ouvrent dans Google Drive.
+Sans ces réglages, le site marche : les actualités sont les articles du site, avec le bouton « Suivre la ligue sur Facebook », et les dossiers s'ouvrent dans Google Drive.
 Avec eux, le site se met à jour seul, une fois par heure, sans rien demander aux internautes. Lecture essayée avec des
 réponses simulées seulement.
 

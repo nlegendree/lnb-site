@@ -43,7 +43,7 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Snooker (52) : copie à l'identique de la page actuelle (demande de Nathan), faite par `tools/export/snooker.mjs` dans
   `playground/snooker.html`, styles limités à `.lnb-copie`. En production, la page existante reste en place.
 - `clubs` (13) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles `page-13.html` et
-  `page-69.html`.
+  `page-69.html`. `calendrier` (23) a aussi son modèle, `page-23.html`.
 - Une rangée de cartes (publications, étapes) défile sur téléphone : classe `lnb-carrousel`, module `carrousel.js`.
 
 ## Extension LNB Core
@@ -52,10 +52,12 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   calendrier public), redirections. Le contenu y vit, jamais dans le thème.
 - Documents : LNB Core lit chaque heure le Google Drive de la ligue (`LNB_DRIVE_CLE`) ; sans clé, la page montre les
   dossiers, qui s'ouvrent dans Drive. Un fichier de contacts n'est jamais montré (`lnb_core_document_prive()`).
-- Actualités (bloc `lnb/actualites`, `includes/actualites.php`) : publications Facebook et articles du site mélangés par
-  date, sur l'accueil et la page Actualités. Facebook est lu chaque heure (`LNB_FACEBOOK_JETON`), photos recopiées sur le
-  site, anciennes publications gardées ; sans jeton (aperçu compris), le cadre officiel de Facebook (Page Plugin, comme au
-  BCS) montre les vraies publications à côté des articles, après accord (`assets/js/service.js`).
+- Actualités (bloc `lnb/actualites`, `includes/actualites.php`) : une carte par publication Facebook et par article du
+  site, mélangés par date, sur l'accueil et la page Actualités. Facebook est lu chaque heure (`LNB_FACEBOOK_JETON`), photos
+  recopiées sur le site, anciennes publications gardées. Sans jeton : les articles et le bouton « Suivre » (l'aperçu ajoute
+  deux publications d'exemple). Jamais le cadre officiel de Facebook (Nathan, 22 décembre 2026).
+- Calendrier : la page 23 affiche le calendrier public de l'outil dans la page (bloc `lnb/calendrier`), et tout lien vers
+  une date, un joueur ou un club y mène par `lnb_core_adresse_calendrier()`. Voir `docs/calendrier-dans-le-site.md`.
 - Archives : les fichiers de l'ancien site (`donnees/archives.json`, écrit par `tools/export/archives.mjs`) forment le
   groupe « Archives du site » de la page Documents. `assets/js/documents.js` change de dossier sans recharger la page ;
   sur ordinateur, ouvrir un groupe ferme les autres.
@@ -64,7 +66,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Espace ligue : `/espace-ligue/` (`includes/espace.php`), en service seulement avec la connexion unique.
 - Administration simplifiée (`includes/simplification.php`, `includes/tableau-de-bord.php`) pour tout compte sans
   `manage_options`, au strict minimum : articles, clubs, comité directeur, infos de la ligue. On masque, on ne supprime
-  pas. Une page nouvelle s'ajoute à `lnb_core_pages_du_site()`. Mode d'emploi : `docs/guide-de-la-redaction.md`.
+  pas. Une page nouvelle s'ajoute à `lnb_core_pages_du_site()`. Le tableau de bord suit celui du BCS : actions
+  en gros boutons, puis le site page par page (`lnb_core_pages_a_changer()`, `lnb_core_pages_automatiques()`) ; tout ce qui
+  se clique est un bouton. Mode d'emploi : `docs/guide-de-la-redaction.md`.
 - Mise en place du vrai site (`includes/reprise.php`, écran dans Outils, `wp lnb reprise`) : pose le contenu de
   `donnees/reprise.json`, écrit par `tools/export/reprise.mjs` à partir de `content.xml`. À relancer après `to-wxr.mjs`.
   Toujours réversible. Le formulaire de contact est `donnees/formulaire.txt`, pour l'aperçu comme pour le vrai site.

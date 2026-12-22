@@ -33,6 +33,7 @@ function lnb_modules(): array {
 		'joueurs'    => array(),
 		'service'    => array(),
 		'documents'  => array(),
+		'calendrier' => array(),
 		'menu'       => array(),
 	);
 }
@@ -48,6 +49,7 @@ function lnb_modules_utiles( $html ) {
 		'data-lnb-liste'      => 'liste',
 		'lnb-panneau'         => 'feuille',
 		'data-lnb-joueurs'    => 'joueurs',
+		'data-lnb-calendrier' => 'calendrier',
 		'data-lnb-service'    => 'service',
 		'lnb-documents-corps' => 'documents',
 		'wp-block-navigation__responsive-container-close' => 'menu',

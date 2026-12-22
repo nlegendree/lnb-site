@@ -1,6 +1,7 @@
 <?php
 /**
- * Tableau de bord de la ligue : ce qu'on peut faire, ce qu'il reste à compléter, ce que le site relit tout seul.
+ * Tableau de bord de la ligue, comme sur le site du BCS : les actions en gros boutons, ce qu'il reste à compléter, puis
+ * le site page par page (ce qui s'y change, et ce qui se met à jour tout seul).
  *
  * Dans l'administration simplifiée, il remplace tout le tableau de bord de WordPress ; pour un administrateur, il
  * s'affiche en tête.
@@ -64,29 +65,28 @@ function lnb_core_manques_club( array $club ): array {
 }
 
 /**
- * Sources que le site relit seul : nom, état en clair, et si elle demande une action.
+ * État des sources que le site relit seul (calendrier, Drive, Facebook), en clair.
  *
- * @return array<int, array{0: string, 1: string, 2: bool}>
+ * @return array<string, string>
  */
 function lnb_core_etat_sources(): array {
 	$lectures = (array) get_option( 'lnb_lectures', array() );
 	$sources  = array(
-		'calendrier' => array( __( 'Prochaines dates', 'lnb-core' ), '' !== lnb_core_info( 'adresse_calendrier' ), __( 'L’adresse du calendrier manque dans « Infos de la ligue ».', 'lnb-core' ) ),
-		'drive'      => array( __( 'Documents', 'lnb-core' ), lnb_core_drive_regle(), __( 'Pas encore relié : les dossiers s’ouvrent dans Google Drive.', 'lnb-core' ) ),
-		'facebook'   => array( __( 'Publications Facebook', 'lnb-core' ), lnb_core_facebook_regle(), __( 'Pas encore relié : le site montre le cadre de Facebook.', 'lnb-core' ) ),
+		'calendrier' => array( '' !== lnb_core_info( 'adresse_calendrier' ), __( 'L’adresse du calendrier manque dans « Infos de la ligue ».', 'lnb-core' ) ),
+		'drive'      => array( lnb_core_drive_regle(), __( 'Pas encore relié : les dossiers s’ouvrent dans Google Drive.', 'lnb-core' ) ),
+		'facebook'   => array( lnb_core_facebook_regle(), __( 'Facebook n’est pas encore relié : seuls les articles s’affichent.', 'lnb-core' ) ),
 	);
 	$etats    = array();
-	foreach ( $sources as $cle => [ $nom, $relie, $sinon ] ) {
+	foreach ( $sources as $cle => [ $relie, $sinon ] ) {
 		$heure = (int) ( $lectures[ $cle ] ?? 0 );
 		if ( ! $relie ) {
-			$etats[] = array( $nom, $sinon, true );
+			$etats[ $cle ] = $sinon;
 		} elseif ( ! $heure ) {
-			$etats[] = array( $nom, __( 'Pas encore lu.', 'lnb-core' ), true );
+			$etats[ $cle ] = __( 'Pas encore lu.', 'lnb-core' );
 		} else {
 			/* translators: %s: durée, comme « 20 minutes ». */
-			$texte   = sprintf( __( 'Lu il y a %s.', 'lnb-core' ), human_time_diff( $heure ) );
-			$ancien  = $heure < time() - DAY_IN_SECONDS;
-			$etats[] = array( $nom, $ancien ? $texte . ' ' . __( 'La source ne répond plus, prévenez l’administrateur du site.', 'lnb-core' ) : $texte, $ancien );
+			$etats[ $cle ] = sprintf( __( 'Lu il y a %s.', 'lnb-core' ), human_time_diff( $heure ) )
+				. ( $heure < time() - DAY_IN_SECONDS ? ' ' . __( 'La source ne répond plus, prévenez l’administrateur du site.', 'lnb-core' ) : '' );
 		}
 	}
 	return $etats;
@@ -124,62 +124,172 @@ add_action( 'admin_enqueue_scripts', 'lnb_core_styles_admin' );
 add_filter( 'admin_body_class', static fn( string $classes ): string => $classes . ( lnb_core_admin_simplifiee() ? ' lnb-simple' : '' ) );
 
 /**
- * Liste de liens : chaque ligne est cliquable en entier.
+ * Gros bouton d'action.
  *
- * @param array<int, array{0: string, 1: string, 2: string}> $lignes Libellé, précision, adresse.
- * @param string                                             $classe Classe de la liste.
+ * @param string $url    Adresse.
+ * @param string $icone  Dashicon, sans le préfixe.
+ * @param string $titre  Libellé.
+ * @param string $detail Précision.
+ * @param bool   $fort   Bouton principal.
  */
-function lnb_core_lignes_admin( array $lignes, string $classe = '' ): void {
-	echo '<ul class="lnb-lignes ' . esc_attr( $classe ) . '">';
-	foreach ( $lignes as [ $titre, $detail, $url ] ) {
-		echo '<li><a href="' . esc_url( $url ) . '"><strong>' . esc_html( $titre ) . '</strong>' . ( '' === $detail ? '' : '<span>' . esc_html( $detail ) . '</span>' ) . '</a></li>';
+function lnb_core_tuile( string $url, string $icone, string $titre, string $detail, bool $fort = false ): void {
+	printf(
+		'<a class="lnb-tuile%1$s" href="%2$s"><span class="dashicons dashicons-%3$s" aria-hidden="true"></span><strong>%4$s</strong><span>%5$s</span></a>',
+		$fort ? ' lnb-tuile-forte' : '',
+		esc_url( $url ),
+		esc_attr( $icone ),
+		esc_html( $titre ),
+		esc_html( $detail )
+	);
+}
+
+/**
+ * Bouton d'une ligne, avec le nom de la ligne pour les lecteurs d'écran (« Modifier : Formation »).
+ *
+ * @param string $url     Adresse, ou rien.
+ * @param string $libelle Libellé.
+ * @param string $sujet   Nom de la ligne.
+ * @param bool   $plein   Bouton principal.
+ */
+function lnb_core_bouton_ligne( string $url, string $libelle, string $sujet, bool $plein = false ): string {
+	return '' === $url ? '' : sprintf(
+		'<a class="button%1$s" href="%2$s">%3$s<span class="screen-reader-text"> : %4$s</span></a>',
+		$plein ? ' button-primary' : '',
+		esc_url( $url ),
+		esc_html( $libelle ),
+		esc_html( $sujet )
+	);
+}
+
+/**
+ * Liste du tableau de bord : une icône, un nom, une précision, et les boutons de la ligne.
+ *
+ * @param array<int, array{icone?: string, nom: string, detail: string, etat?: string, boutons: string}> $lignes Lignes.
+ */
+function lnb_core_lignes_admin( array $lignes ): void {
+	echo '<ul class="lnb-lignes">';
+	foreach ( $lignes as $l ) {
+		echo '<li>' . ( isset( $l['icone'] ) ? '<span class="dashicons dashicons-' . esc_attr( $l['icone'] ) . '" aria-hidden="true"></span>' : '' )
+			. '<div><strong>' . esc_html( $l['nom'] ) . '</strong><span>' . esc_html( $l['detail'] ) . '</span>'
+			. ( empty( $l['etat'] ) ? '' : '<span class="lnb-etat">' . esc_html( $l['etat'] ) . '</span>' ) . '</div>'
+			. '<p>' . $l['boutons'] . '</p></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- échappé par lnb_core_bouton_ligne().
 	}
 	echo '</ul>';
+}
+
+/**
+ * Pages que la ligue change de temps en temps, de la plus souvent à la plus rarement : icône et ce qui s'y change.
+ *
+ * @return array<int, array{0: string, 1: string}>
+ */
+function lnb_core_pages_a_changer(): array {
+	return array(
+		546  => array( 'welcome-learn-more', __( 'Chaque saison : les stages, les formations et l’arbitrage.', 'lnb-core' ) ),
+		7    => array( 'admin-home', __( 'De temps en temps : la photo et les textes. Le reste se met à jour tout seul.', 'lnb-core' ) ),
+		11   => array( 'groups', __( 'Après une élection : les noms, les fonctions et les photos.', 'lnb-core' ) ),
+		2298 => array( 'awards', __( 'Chaque saison : les liens vers les classements.', 'lnb-core' ) ),
+		52   => array( 'star-filled', __( 'Tenue par le responsable du snooker.', 'lnb-core' ) ),
+		38   => array( 'building', __( 'Rarement : ce que fait la ligue et ses instances.', 'lnb-core' ) ),
+		9    => array( 'info-outline', __( 'Rarement : l’histoire et le rôle de la ligue.', 'lnb-core' ) ),
+	);
+}
+
+/**
+ * Pages qui se remplissent toutes seules, avec l'endroit d'où vient leur contenu.
+ *
+ * @return array<int, array{icone: string, nom: string, detail: string, etat: string, boutons: string}>
+ */
+function lnb_core_pages_automatiques(): array {
+	$etats = lnb_core_etat_sources();
+	$pages = array(
+		23 => array( 'calendar-alt', __( 'Calendrier', 'lnb-core' ), __( 'Vient de l’outil du calendrier.', 'lnb-core' ), 'calendrier', lnb_core_info( 'adresse_commission' ), __( 'Ouvrir l’outil', 'lnb-core' ) ),
+		71 => array( 'megaphone', __( 'Actualités', 'lnb-core' ), __( 'Vos articles et les publications Facebook.', 'lnb-core' ), 'facebook', admin_url( 'edit.php' ), __( 'Gérer les articles', 'lnb-core' ) ),
+		69 => array( 'media-document', __( 'Documents', 'lnb-core' ), __( 'Vient du Google Drive de la ligue.', 'lnb-core' ), 'drive', '', '' ),
+		13 => array( 'location', __( 'Clubs', 'lnb-core' ), __( 'Vient des fiches des clubs.', 'lnb-core' ), '', current_user_can( 'edit_others_posts' ) ? admin_url( 'edit.php?post_type=lnb_club' ) : '', __( 'Gérer les clubs', 'lnb-core' ) ),
+	);
+	$lignes = array();
+	foreach ( $pages as $id => [ $icone, $nom, $detail, $source, $url, $libelle ] ) {
+		if ( get_post( $id ) ) {
+			$lignes[] = array(
+				'icone'   => $icone,
+				'nom'     => $nom,
+				'detail'  => $detail,
+				'etat'    => $etats[ $source ] ?? '',
+				'boutons' => lnb_core_bouton_ligne( $url, $libelle, $nom ) . lnb_core_bouton_ligne( (string) get_permalink( $id ), __( 'Voir', 'lnb-core' ), $nom ),
+			);
+		}
+	}
+	return $lignes;
 }
 
 /**
  * Contenu du tableau de bord.
  */
 function lnb_core_tableau_de_bord(): void {
-	$actions = array( array( __( 'Écrire un article', 'lnb-core' ), __( 'Une actualité, avec une photo', 'lnb-core' ), admin_url( 'post-new.php' ) ) );
+	echo '<p class="lnb-voir-site"><a class="button" href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Voir le site', 'lnb-core' ) . '</a></p><div class="lnb-tuiles">';
+	lnb_core_tuile( admin_url( 'post-new.php' ), 'edit', __( 'Écrire un article', 'lnb-core' ), __( 'Une actualité, avec une photo', 'lnb-core' ), true );
 	if ( current_user_can( 'edit_others_posts' ) ) {
-		$actions[] = array( __( 'Mettre à jour un club', 'lnb-core' ), __( 'Salle, billards, contact du club', 'lnb-core' ), admin_url( 'edit.php?post_type=lnb_club' ) );
-	}
-	if ( isset( lnb_core_pages_du_site()[11] ) && current_user_can( 'edit_post', 11 ) ) {
-		$actions[] = array( __( 'Changer le comité directeur', 'lnb-core' ), __( 'Noms, fonctions, photos', 'lnb-core' ), admin_url( LNB_CORE_COMITE ) );
+		lnb_core_tuile( admin_url( 'edit.php?post_type=lnb_club' ), 'location', __( 'Mettre à jour un club', 'lnb-core' ), __( 'Salle, billards, contact du club', 'lnb-core' ) );
 	}
 	if ( current_user_can( 'edit_others_pages' ) ) {
-		$actions[] = array( __( 'Changer les infos de la ligue', 'lnb-core' ), __( 'E-mail, Facebook, adresse du calendrier', 'lnb-core' ), admin_url( 'admin.php?page=lnb-infos' ) );
+		lnb_core_tuile( '#lnb-pages', 'edit-page', __( 'Modifier une page', 'lnb-core' ), __( 'Formation, accueil, comité directeur…', 'lnb-core' ) );
+		lnb_core_tuile( admin_url( 'admin.php?page=lnb-infos' ), 'email', __( 'Infos de la ligue', 'lnb-core' ), __( 'E-mail, Facebook, adresse du calendrier', 'lnb-core' ) );
 	}
-	lnb_core_lignes_admin( $actions, 'lnb-actions' );
+	echo '</div>';
 
 	$manques = lnb_core_a_completer();
 	if ( $manques ) {
 		echo '<h3>' . esc_html__( 'À compléter', 'lnb-core' ) . '</h3>';
-		lnb_core_lignes_admin( $manques );
+		lnb_core_lignes_admin(
+			array_map(
+				static fn( array $m ): array => array(
+					'nom'     => $m[0],
+					/* translators: %s: ce qui manque. */
+					'detail'  => sprintf( __( 'Il manque : %s.', 'lnb-core' ), $m[1] ),
+					'boutons' => lnb_core_bouton_ligne( $m[2], __( 'Compléter', 'lnb-core' ), $m[0] ),
+				),
+				$manques
+			)
+		);
 	}
 
-	echo '<h3>' . esc_html__( 'Mis à jour tout seul', 'lnb-core' ) . '</h3><dl class="lnb-etats">';
-	foreach ( lnb_core_etat_sources() as [ $nom, $etat, $alerte ] ) {
-		echo '<div' . ( $alerte ? ' class="lnb-alerte"' : '' ) . '><dt>' . esc_html( $nom ) . '</dt><dd>' . esc_html( $etat ) . '</dd></div>';
+	$noms  = lnb_core_pages_du_site();
+	$pages = array();
+	foreach ( lnb_core_pages_a_changer() as $id => [ $icone, $detail ] ) {
+		if ( isset( $noms[ $id ] ) && get_post( $id ) && current_user_can( 'edit_post', $id ) ) {
+			$pages[] = array(
+				'icone'   => $icone,
+				'nom'     => $noms[ $id ],
+				'detail'  => $detail,
+				'boutons' => lnb_core_bouton_ligne( (string) get_edit_post_link( $id, 'raw' ), __( 'Modifier', 'lnb-core' ), $noms[ $id ], true ) . lnb_core_bouton_ligne( (string) get_permalink( $id ), __( 'Voir', 'lnb-core' ), $noms[ $id ] ),
+			);
+		}
 	}
-	echo '</dl>';
+	if ( $pages ) {
+		echo '<h3 id="lnb-pages">' . esc_html__( 'Les pages à modifier', 'lnb-core' ) . '</h3>';
+		lnb_core_lignes_admin( $pages );
+		echo '<p class="lnb-suite"><a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html__( 'Toutes les pages', 'lnb-core' ) . '</a></p>';
+	}
+	echo '<h3>' . esc_html__( 'Les pages qui se remplissent toutes seules', 'lnb-core' ) . '</h3>';
+	lnb_core_lignes_admin( lnb_core_pages_automatiques() );
 
 	$articles = array();
 	foreach ( get_posts( array( 'post_status' => array( 'publish', 'draft', 'pending', 'future' ), 'numberposts' => 5 ) ) as $article ) {
 		if ( current_user_can( 'edit_post', $article->ID ) ) {
-			$articles[] = array( get_the_title( $article ), 'publish' === $article->post_status ? (string) get_the_date( '', $article ) : (string) get_post_status_object( $article->post_status )->label, (string) get_edit_post_link( $article->ID, 'raw' ) );
+			$titre      = html_entity_decode( get_the_title( $article ), ENT_QUOTES, 'UTF-8' );
+			$publie     = 'publish' === $article->post_status;
+			$articles[] = array(
+				'nom'     => $titre,
+				'detail'  => $publie ? (string) get_the_date( '', $article ) : (string) get_post_status_object( $article->post_status )->label,
+				'boutons' => lnb_core_bouton_ligne( (string) get_edit_post_link( $article->ID, 'raw' ), __( 'Modifier', 'lnb-core' ), $titre ) . ( $publie ? lnb_core_bouton_ligne( (string) get_permalink( $article ), __( 'Voir', 'lnb-core' ), $titre ) : '' ),
+			);
 		}
 	}
 	if ( $articles ) {
 		echo '<h3>' . esc_html__( 'Derniers articles', 'lnb-core' ) . '</h3>';
 		lnb_core_lignes_admin( $articles );
+		echo '<p class="lnb-suite"><a class="button" href="' . esc_url( admin_url( 'edit.php' ) ) . '">' . esc_html__( 'Tous les articles', 'lnb-core' ) . '</a></p>';
 	}
-	echo '<p class="lnb-pied"><a class="button" href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Voir le site', 'lnb-core' ) . '</a>';
-	if ( current_user_can( 'edit_pages' ) ) {
-		echo ' <a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=page' ) ) . '">' . esc_html__( 'Modifier une autre page', 'lnb-core' ) . '</a>';
-	}
-	echo '</p>';
 }
 
 /* Liste des clubs ----------------------------------------------------------------------------------------------- */

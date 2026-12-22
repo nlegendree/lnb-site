@@ -502,7 +502,11 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 		view-transition-name: lnb-onglet;
 	}
 
-	.lnb-menu .has-child > .wp-block-navigation__submenu-container {
+	/* Juste sous le libellé, et aligné sur lui, plutôt qu'au bas de l'en-tête. */
+	.lnb-menu .has-child > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		top: calc(50% + 20px) !important;
+		right: auto !important;
+		left: -17px !important;
 		min-width: 250px !important;
 		padding: 0;
 		border: 1px solid var(--wp--preset--color--accent-6) !important;
@@ -2279,6 +2283,24 @@ ul.lnb-dossiers > li + li,
 	}
 }
 
+/* Barre « Filtrer », collée en bas de l'écran tant que la liste s'y trouve. */
+.lnb-barre-filtre {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	padding: 10px var(--lnb-marge);
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-barre-filtre button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+}
+
 /* Filtres : une rangée dans le bandeau sur ordinateur ; sur téléphone, un panneau qui monte du bas de l'écran. */
 .lnb-panneau-tete {
 	display: none;
@@ -2395,26 +2417,78 @@ ul.lnb-dossiers > li + li,
 		margin-top: auto;
 	}
 
-	.lnb-barre-filtre {
-		position: sticky;
-		z-index: 10;
-		bottom: 0;
-		padding: 10px var(--lnb-marge);
-		border-top: 1px solid var(--wp--preset--color--accent-6);
-		background: var(--wp--preset--color--base);
-	}
-
-	.lnb-barre-filtre button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 10px;
-		width: 100%;
-	}
-
 	html:has(.lnb-panneau:popover-open) {
 		overflow: hidden;
 	}
+}
+
+/* Page Calendrier : le calendrier de l'outil, dans un cadre aussi haut que son contenu ------------------------------- */
+
+.wp-block-lnb-calendrier iframe {
+	display: block;
+	width: 100%;
+	height: 44rem;
+	border: 0;
+}
+
+/* Son bandeau prolonge celui du site, sans trait ni espace. */
+.wp-block-lnb-calendrier[data-lnb-calendrier] {
+	position: relative;
+	background: linear-gradient(var(--wp--preset--color--bandeau) 200px, transparent 200px);
+}
+
+.lnb-calendrier-attente {
+	position: absolute;
+	inset: 0 0 auto;
+	margin: 0;
+	color: var(--wp--preset--color--accent-3);
+}
+
+.wp-block-lnb-calendrier:is(.lnb-calendrier-pret, .lnb-calendrier-absent) .lnb-calendrier-attente,
+.wp-block-lnb-calendrier.lnb-calendrier-absent :is(iframe, .lnb-barre-filtre),
+.wp-block-lnb-calendrier .lnb-barre-filtre[hidden] {
+	display: none;
+}
+
+.wp-block-lnb-calendrier.lnb-calendrier-absent {
+	background: none;
+}
+
+.lnb-calendrier-repli > .lnb-colonne {
+	padding-block: 24px;
+}
+
+@media (scripting: enabled) {
+	[data-lnb-calendrier]:not(.lnb-calendrier-absent) .lnb-calendrier-repli {
+		display: none;
+	}
+}
+
+@media (scripting: none) {
+	.lnb-calendrier-attente {
+		display: none;
+	}
+}
+
+/* Le calendrier montre ses filtres en rangée à partir de 1 000 px. */
+@media (min-width: 768px) and (max-width: 999.98px) {
+	.wp-block-lnb-calendrier .lnb-barre-filtre:not([hidden]) {
+		display: block;
+	}
+}
+
+/* Une date ouverte a son propre titre, à la place de celui de la page. */
+.lnb-calendrier-fiche .lnb-principal > .lnb-bandeau {
+	display: none;
+}
+
+/* Le panneau des filtres, ouvert dans le cadre, prend la place de la barre. */
+.lnb-page-fixe {
+	overflow: hidden;
+}
+
+.lnb-page-fixe .lnb-barre-filtre {
+	visibility: hidden;
 }
 
 /* Fiche d'un club : dates et billards à gauche, photo et « Venir au club » à droite ------------------------------------- */
@@ -2600,44 +2674,6 @@ ul.lnb-dossiers > li + li,
 	border: 1px solid var(--wp--preset--color--accent-6);
 	border-radius: var(--wp--custom--rayon--base);
 	background: #fff;
-}
-
-/* Actualités : le cadre Facebook à côté des articles ; au-dessus sur téléphone. */
-.lnb-fil {
-	display: grid;
-	gap: 24px;
-}
-
-.lnb-fil > * {
-	min-width: 0;
-}
-
-.lnb-service-facebook .lnb-publication-facebook {
-	width: 40px;
-	height: 40px;
-}
-
-.lnb-service-facebook iframe {
-	max-width: 100%;
-	margin-inline: auto;
-}
-
-@media (min-width: 900px) {
-	.lnb-fil {
-		grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
-	}
-
-	.lnb-fil .lnb-carrousel {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-
-	.lnb-service-facebook[data-lnb-src] {
-		align-content: start;
-	}
-
-	.lnb-service-facebook .lnb-service-cadre {
-		min-height: 420px;
-	}
 }
 
 /* Tableaux */

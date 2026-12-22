@@ -1,12 +1,11 @@
 /**
- * Contenu d'un autre site (publications Facebook ; agenda et plans Google de la page Snooker), affiché seulement après accord, au clic.
+ * Contenu d'un autre site (agenda et plans Google de la page Snooker), affiché seulement après accord, au clic.
  *
  * L'accord est gardé six mois dans le navigateur (localStorage, pas de cookie) et se retire dans la page Politique de
  * cookies (bloc data-lnb-service="choix"). Sans accord, aucune requête ne part vers cet autre site.
  */
 const SERVICES = {
 	google: { cle: 'lnb-services', nom: 'Google' },
-	facebook: { cle: 'lnb-services-facebook', nom: 'Facebook' },
 };
 const DUREE = 183 * 24 * 60 * 60 * 1000;
 
@@ -33,41 +32,12 @@ function garder( { cle }, oui ) {
 	}
 }
 
-/**
- * Facebook dessine son cadre à la largeur demandée dans l'adresse (180 à 500 px) : on lui donne celle du bloc, et une
- * hauteur moindre que l'écran, pour qu'il reste toujours de la page autour où faire défiler.
- */
-function dimensionner( bloc, cadre ) {
-	const largeur = Math.max( 180, Math.min( 500, Math.floor( bloc.clientWidth ) ) );
-	if ( cadre.src && Math.abs( cadre.offsetWidth - largeur ) <= 24 ) {
-		return;
-	}
-	const hauteur = Math.max( 360, Math.min( 600, Math.floor( window.innerHeight * 0.65 ) ) );
-	const adresse = new URL( bloc.dataset.lnbSrc );
-	adresse.searchParams.set( 'width', String( largeur ) );
-	adresse.searchParams.set( 'height', String( hauteur ) );
-	cadre.style.width = `${ largeur }px`;
-	cadre.style.height = `${ hauteur }px`;
-	cadre.src = adresse.href;
-}
-
 function afficher( bloc, focus = false ) {
 	const cadre = document.createElement( 'iframe' );
-	const facebook = 'facebook' === bloc.dataset.lnbService;
 	cadre.title = bloc.dataset.lnbTitre;
 	cadre.loading = 'lazy';
-	if ( ! facebook ) {
-		cadre.src = bloc.dataset.lnbSrc;
-	}
+	cadre.src = bloc.dataset.lnbSrc;
 	bloc.querySelector( '.lnb-service-cadre' ).replaceWith( cadre );
-	if ( facebook ) {
-		dimensionner( bloc, cadre );
-		let attente;
-		window.addEventListener( 'resize', () => {
-			clearTimeout( attente );
-			attente = setTimeout( () => dimensionner( bloc, cadre ), 400 );
-		} );
-	}
 	if ( focus ) {
 		cadre.focus();
 	}

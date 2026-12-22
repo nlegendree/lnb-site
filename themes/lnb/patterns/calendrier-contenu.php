@@ -3,7 +3,7 @@
  * Title: Calendrier : contenu
  * Slug: lnb/calendrier-contenu
  * Categories: lnb
- * Description: Prochaines dates et accès au calendrier. Provisoire (maquette S06).
+ * Description: Ce qui suit le calendrier de la ligue : les tournois de snooker.
  * Post Types: page
  * Block Types: core/post-content
  * Inserter: yes
@@ -15,12 +15,6 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
 
-echo lnb_section(
-	lnb_bouton_info( 'adresse_calendrier', __( 'Ouvrir le calendrier', 'lnb' ) )
-);
-echo lnb_section(
-	lnb_bloc( 'lnb/prochaines-dates', array( 'titre' => __( 'Prochaines dates', 'lnb' ), 'nombre' => 12 ) )
-);
 echo lnb_section(
 	lnb_titre( __( 'Snooker', 'lnb' ) ),
 	lnb_texte( __( 'Les tournois de snooker se suivent et s’inscrivent sur CueScore.', 'lnb' ) ),

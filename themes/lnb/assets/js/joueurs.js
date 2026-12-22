@@ -8,6 +8,13 @@
 const simple = ( texte ) => texte.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
 
 async function rechercher( formulaire ) {
+	// Le calendrier est une page du site : la vue va après le # de son adresse (assets/js/calendrier.js).
+	if ( formulaire.dataset.lnbPage ) {
+		formulaire.addEventListener( 'submit', ( e ) => {
+			e.preventDefault();
+			window.location.assign( `${ formulaire.dataset.lnbPage }#${ new URLSearchParams( new FormData( formulaire ) ) }` );
+		} );
+	}
 	const boite = formulaire.querySelector( '.lnb-joueur' );
 	let joueurs = [];
 	boite.hidden = false;

@@ -27,8 +27,7 @@ La liste fait foi dans `tools/export/adresses.json` ; les redirections sont serv
 
 Les identifiants à partir de 90001 sont des pages nouvelles : en production, WordPress leur donnera un autre numéro.
 
-`/calendrier/` présente aujourd'hui les calendriers de la ligue. Quand le calendrier public sera installé sur le même
-hébergement, il pourra prendre cette adresse.
+`/calendrier/` affiche le calendrier public de l'outil dans la page (`docs/calendrier-dans-le-site.md`).
 
 ## Pages retirées
 

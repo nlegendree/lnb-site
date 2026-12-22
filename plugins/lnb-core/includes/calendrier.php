@@ -1,6 +1,7 @@
 <?php
 /**
- * Prochaines dates de la ligue, lues dans le calendrier public (fichier calendar.json de l'outil).
+ * Calendrier de la ligue : le calendrier public dans la page Calendrier, et ses prochaines dates sur les autres pages
+ * (fichier calendar.json de l'outil).
  *
  * Le site ne garde aucune date : il lit le calendrier au plus une fois par heure. S'il ne répond pas, rien ne
  * s'affiche, et les liens vers le calendrier restent.
@@ -11,11 +12,24 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Adresse du calendrier public, avec une vue déjà choisie (?m=libre, ?d=f12, ?v=club&h=club-rouen).
+ * Page Calendrier du site quand le calendrier s'y affiche ; vide s'il ne répond pas : les liens mènent alors à
+ * l'adresse de l'outil.
+ */
+function lnb_core_page_calendrier(): string {
+	return 'publish' === get_post_status( 23 ) && lnb_core_lignes_calendrier() ? (string) get_permalink( 23 ) : '';
+}
+
+/**
+ * Adresse du calendrier, avec une vue déjà choisie : dans la page du site (/calendrier/#v=club&h=club-rouen), sinon dans
+ * l'outil (?v=club&h=club-rouen).
  *
  * @param array<string, string> $vue Paramètres du calendrier.
  */
 function lnb_core_adresse_calendrier( array $vue = array() ): string {
+	$page = lnb_core_page_calendrier();
+	if ( '' !== $page ) {
+		return $page . ( $vue ? '#' . http_build_query( $vue ) : '' );
+	}
 	$adresse = lnb_core_info( 'adresse_calendrier' );
 	return '' === $adresse ? '' : add_query_arg( array_map( 'rawurlencode', $vue ), trailingslashit( $adresse ) );
 }
@@ -228,7 +242,7 @@ function lnb_core_bloc_dates( array $attributs ): string {
 			. '<ul class="lnb-tours">' . implode( '', array_map( 'lnb_core_ligne_tour', $tours ) ) . '</ul>';
 		$tete  = '';
 	}
-	$calendrier = lnb_core_info( 'adresse_calendrier' );
+	$calendrier = is_page( 23 ) ? '' : lnb_core_adresse_calendrier();
 	return lnb_core_bande(
 		'wp-block-lnb-prochaines-dates',
 		'blanc',
@@ -236,6 +250,33 @@ function lnb_core_bloc_dates( array $attributs ): string {
 		'' === $calendrier || $attributs['exemple'] ? '' : lnb_core_bouton( $calendrier, __( 'Tout le calendrier', 'lnb-core' ), false, 'calendrier' ),
 		( $exemple ? lnb_core_mention_exemple() : '' ) . $html
 	);
+}
+
+/**
+ * Bloc « Calendrier de la ligue » : le calendrier public dans la page (assets/js/calendrier.js du thème). S'il ne répond
+ * pas, ou sans JavaScript : les prochaines dates connues et le lien vers l'outil.
+ */
+function lnb_core_bloc_calendrier(): string {
+	$adresse = lnb_core_info( 'adresse_calendrier' );
+	if ( '' === $adresse ) {
+		return '';
+	}
+	$repli = '<div class="lnb-calendrier-repli"><div class="lnb-colonne"><div class="wp-block-buttons">' . lnb_core_bouton( trailingslashit( $adresse ), __( 'Ouvrir le calendrier', 'lnb-core' ), true, 'calendrier' ) . '</div></div>'
+		. lnb_core_bloc_dates(
+			array(
+				'titre'   => __( 'Prochaines dates', 'lnb-core' ),
+				'nombre'  => 12,
+				'mode'    => '',
+				'exemple' => false,
+			)
+		) . '</div>';
+	if ( '' === lnb_core_page_calendrier() ) {
+		return '<div class="wp-block-lnb-calendrier">' . $repli . '</div>';
+	}
+	return '<div class="wp-block-lnb-calendrier" data-lnb-calendrier="' . esc_url( trailingslashit( $adresse ) ) . '">'
+		. '<p class="lnb-calendrier-attente lnb-colonne" role="status">' . esc_html__( 'Chargement du calendrier…', 'lnb-core' ) . '</p>'
+		. '<div class="lnb-barre-filtre" hidden><button type="button" class="wp-element-button">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . '<span></span></button></div>'
+		. $repli . '</div>';
 }
 
 /**
@@ -311,7 +352,7 @@ function lnb_core_bloc_mes_dates( array $attributs ): string {
 		return '';
 	}
 	return '<section class="wp-block-lnb-mes-dates lnb-bande lnb-bande-blanc"><div class="lnb-colonne"><div class="lnb-cadre"><div><h2>' . esc_html( (string) $attributs['titre'] ) . '</h2><p>' . esc_html__( 'Vos tours, vos poules et vos convocations.', 'lnb-core' ) . '</p></div>'
-		. '<form action="' . esc_url( trailingslashit( $adresse ) ) . '" data-lnb-joueurs="' . esc_url( rest_url( 'lnb/v1/joueurs' ) ) . '"><input type="hidden" name="v" value="player"><input type="hidden" name="p" value="" disabled>'
+		. '<form action="' . esc_url( trailingslashit( $adresse ) ) . '" data-lnb-joueurs="' . esc_url( rest_url( 'lnb/v1/joueurs' ) ) . '" data-lnb-page="' . esc_url( lnb_core_page_calendrier() ) . '"><input type="hidden" name="v" value="player"><input type="hidden" name="p" value="" disabled>'
 		. '<div class="lnb-joueur" hidden><label for="lnb-joueur">' . esc_html__( 'Nom du joueur', 'lnb-core' ) . '</label><input type="text" id="lnb-joueur" autocomplete="off" placeholder="' . esc_attr__( 'Rechercher un joueur', 'lnb-core' ) . '">' . lnb_core_icone( 'loupe', 22 ) . '</div>'
 		. '<button type="submit" class="wp-element-button">' . esc_html__( 'Voir mes dates', 'lnb-core' ) . '</button></form></div></div></section>';
 }

@@ -81,6 +81,13 @@ function lnb_core_blocs(): array {
 			'attributes'      => array(),
 			'render_callback' => 'lnb_core_bloc_espace',
 		),
+		'lnb/calendrier'       => array(
+			'title'           => __( 'Calendrier de la ligue', 'lnb-core' ),
+			'description'     => __( 'Tout le calendrier, avec ses filtres, dans la page. Il vient de l’outil du calendrier.', 'lnb-core' ),
+			'icon'            => 'calendar',
+			'attributes'      => array(),
+			'render_callback' => 'lnb_core_bloc_calendrier',
+		),
 		'lnb/prochaines-dates' => array(
 			'title'           => __( 'Prochaines dates', 'lnb-core' ),
 			'description'     => __( 'Les prochaines dates du calendrier de la ligue.', 'lnb-core' ),
