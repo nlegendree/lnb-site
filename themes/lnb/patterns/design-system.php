@@ -78,6 +78,7 @@ echo lnb_section(
 		)
 	)
 );
+echo lnb_section( lnb_titre( __( 'Liens avec une phrase, en deux colonnes', 'lnb' ) ), lnb_pour_debuter() );
 echo lnb_section(
 	lnb_titre( __( 'Membres du comité', 'lnb' ) ),
 	lnb_membres(

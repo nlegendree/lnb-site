@@ -54,4 +54,5 @@ echo lnb_bande(
 	),
 	lnb_boutons( array( lnb_url( 'clubs' ) => __( 'Trouver un club', 'lnb' ) ), array( 'lieu' ) )
 );
+echo lnb_bande( 'blanc', lnb_pour_debuter() );
 echo lnb_bande( 'page', lnb_instances() );

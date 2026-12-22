@@ -1596,6 +1596,32 @@ a.lnb-ico::before,
 	transform: rotate(45deg);
 }
 
+/* Avec une phrase sous le nom. */
+.is-style-lnb-liens > li > a:has(strong) {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	min-height: 72px;
+	font-weight: 400;
+}
+
+.lnb-duo {
+	display: grid;
+	gap: 40px;
+}
+
+@media (min-width: 900px) {
+	.lnb-duo {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 48px;
+	}
+}
+
+.lnb-duo > .wp-block-group {
+	min-width: 0;
+	margin: 0;
+}
+
 /* Un lien qui sort du site : la même petite flèche partout. */
 .is-style-lnb-liens > li > a.lnb-sortie::after,
 .lnb-sortie:not(.wp-block-button__link)::after,

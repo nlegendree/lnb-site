@@ -44,12 +44,13 @@ function lnb_liste( array $lignes ): string {
 /**
  * Liste de liens : une ligne par lien, cliquable en entier.
  *
- * @param array<string, string> $liens Adresse => libellé.
+ * @param array<string, string|string[]> $liens Adresse => libellé, ou libellé et phrase.
  */
 function lnb_liens( array $liens ): string {
 	$html = '';
 	foreach ( $liens as $url => $libelle ) {
-		$html .= "<!-- wp:list-item -->\n<li><a href=\"" . esc_url( $url ) . '">' . esc_html( $libelle ) . "</a></li>\n<!-- /wp:list-item -->\n";
+		$texte = is_array( $libelle ) ? '<strong>' . esc_html( $libelle[0] ) . '</strong> ' . esc_html( $libelle[1] ) : esc_html( $libelle );
+		$html .= "<!-- wp:list-item -->\n<li><a href=\"" . esc_url( $url ) . '">' . $texte . "</a></li>\n<!-- /wp:list-item -->\n";
 	}
 	return "<!-- wp:list {\"className\":\"is-style-lnb-liens\"} -->\n<ul class=\"wp-block-list is-style-lnb-liens\">" . trim( $html ) . "</ul>\n<!-- /wp:list -->\n";
 }
@@ -130,6 +131,42 @@ function lnb_bande( string $fond, string ...$blocs ): string {
 	$classe = 'lnb-bande lnb-bande-' . $fond;
 	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"$classe\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group $classe\"><!-- wp:group {\"className\":\"lnb-colonne\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-colonne\">"
 		. trim( implode( '', $blocs ) ) . "</div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Deux blocs de liens côte à côte sur ordinateur, l'un sous l'autre sur téléphone.
+ *
+ * @param array<string, array<string, string|string[]>> $listes Titre => liens, comme pour lnb_liens().
+ */
+function lnb_duo( array $listes ): string {
+	$html = '';
+	foreach ( $listes as $titre => $liens ) {
+		$html .= "<!-- wp:group {\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group\">" . lnb_titre( $titre ) . lnb_liens( $liens ) . "</div>\n<!-- /wp:group -->\n";
+	}
+	return "<!-- wp:group {\"className\":\"lnb-duo\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-duo\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * « Quel billard aimez-vous ? » et « Jeunes, femmes, handibillard ». Chaque discipline mène aux clubs où l'on y joue. Les
+ * portails « femmes » et « handibillard » sont ceux du menu de la fédération.
+ */
+function lnb_pour_debuter(): string {
+	$clubs = static fn( string $discipline ): string => add_query_arg( 'discipline', $discipline, lnb_url( 'clubs' ) );
+	return lnb_duo(
+		array(
+			__( 'Quel billard aimez-vous ?', 'lnb' )        => array(
+				$clubs( 'carambole' ) => array( __( 'Carambole', 'lnb' ), __( 'Trois billes, sans poche : la vôtre doit toucher les deux autres.', 'lnb' ) ),
+				$clubs( 'snooker' )   => array( __( 'Snooker', 'lnb' ), __( 'Une grande table : empocher une rouge, puis une couleur.', 'lnb' ) ),
+				$clubs( 'blackball' ) => array( __( 'Blackball', 'lnb' ), __( 'Empocher ses sept billes, rouges ou jaunes, puis la noire.', 'lnb' ) ),
+				$clubs( 'americain' ) => array( __( 'Américain', 'lnb' ), __( 'Des billes numérotées, à empocher selon le jeu choisi.', 'lnb' ) ),
+			),
+			__( 'Jeunes, femmes, handibillard', 'lnb' ) => array(
+				'https://www.ffbillard.com/pages/billard-scolaire-19.html' => array( __( 'Jeunes', 'lnb' ), __( 'Découvrir le billard avec son école.', 'lnb' ) ),
+				'https://sites.google.com/view/portail-billard-feminin/accueil' => array( __( 'Femmes', 'lnb' ), __( 'Le portail du billard féminin.', 'lnb' ) ),
+				'https://sites.google.com/view/handi-billard/accueil' => array( __( 'Handibillard', 'lnb' ), __( 'Le billard se joue aussi en fauteuil.', 'lnb' ) ),
+			),
+		)
+	);
 }
 
 /**
