@@ -107,7 +107,7 @@ const { html, css } = await page.evaluate(async (site) => {
 		const titre = agenda ? 'Agenda du snooker' : `Plan : ${cadre.getAttribute('aria-label')}`;
 		const bloc = document.createElement('div');
 		bloc.className = `lnb-service lnb-copie-${agenda ? 'agenda' : 'plan'}`;
-		bloc.dataset.lnbService = 'google';
+		bloc.dataset.lnbService = agenda ? 'google-agenda' : 'google-plans';
 		bloc.dataset.lnbSrc = cadre.getAttribute('src');
 		bloc.dataset.lnbTitre = titre;
 		bloc.innerHTML = `<div class="lnb-service-cadre" hidden><p>${agenda ? 'Cet agenda vient' : 'Ce plan vient'} de Google, qui peut déposer des cookies.</p><button type="button" class="wp-element-button">${agenda ? 'Afficher l’agenda' : 'Afficher le plan'}</button></div>`;
