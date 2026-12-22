@@ -1,34 +1,24 @@
 /**
- * « Trouver mes dates » : le nom d'un joueur se cherche parmi ceux du calendrier, et le bouton ouvre ses dates.
+ * Champ d'un nom de joueur ou de club (« Trouver mes dates », page Calendrier) : il propose les noms du calendrier.
  *
  * Modèle « combobox » de l'ARIA Authoring Practices Guide : on tape, les noms trouvés s'affichent dessous, flèches
- * et Entrée choisissent, Échap referme. Si la liste ne vient pas, le champ reste caché et le bouton ouvre la
- * recherche du calendrier.
+ * et Entrée choisissent, Échap referme. Un nom choisi ouvre ses dates. Si la liste ne vient pas, ou sans JavaScript, le
+ * nom écrit est envoyé et le site cherche lui-même.
  */
 const simple = ( texte ) => texte.normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).toLowerCase();
 
 async function rechercher( formulaire ) {
-	// Le calendrier est une page du site : la vue va après le # de son adresse (assets/js/calendrier.js).
-	if ( formulaire.dataset.lnbPage ) {
-		formulaire.addEventListener( 'submit', ( e ) => {
-			e.preventDefault();
-			window.location.assign( `${ formulaire.dataset.lnbPage }#${ new URLSearchParams( new FormData( formulaire ) ) }` );
-		} );
-	}
 	const boite = formulaire.querySelector( '.lnb-joueur' );
+	const champ = boite.querySelector( 'input' );
 	let joueurs = [];
-	boite.hidden = false;
 	try {
 		joueurs = await ( await fetch( formulaire.dataset.lnbJoueurs ) ).json();
 	} catch {
-		// Calendrier injoignable : le bouton suffit.
+		// Le nom écrit suffira.
 	}
 	if ( ! Array.isArray( joueurs ) || ! joueurs.length ) {
-		boite.hidden = true;
 		return;
 	}
-	const champ = boite.querySelector( 'input' );
-	const choisi = formulaire.querySelector( '[name="p"]' );
 	const cles = joueurs.map( ( j ) => simple( `${ j.name } ${ j.club || '' }` ) );
 	const liste = document.createElement( 'ul' );
 	liste.className = 'lnb-liste-choix';
@@ -61,13 +51,14 @@ async function rechercher( formulaire ) {
 	};
 	const choisir = ( joueur ) => {
 		champ.value = joueur.name;
-		choisi.value = joueur.id;
-		choisi.disabled = ! joueur.id;
 		fermer();
+		formulaire.requestSubmit();
 	};
 	const ouvrir = () => {
 		const mots = simple( champ.value ).split( /\s+/ ).filter( Boolean );
-		trouves = mots.length ? joueurs.filter( ( j, i ) => mots.every( ( m ) => cles[ i ].includes( m ) ) ).slice( 0, 30 ) : [];
+		trouves = mots.length ? joueurs.filter( ( j, i ) => mots.every( ( m ) => cles[ i ].includes( m ) ) ) : [];
+		// Les noms qui commencent par ce qui est écrit viennent d'abord.
+		trouves = [ ...trouves.filter( ( j ) => simple( j.name ).startsWith( mots[ 0 ] ) ), ...trouves.filter( ( j ) => ! simple( j.name ).startsWith( mots[ 0 ] ) ) ].slice( 0, 30 );
 		if ( ! mots.length ) {
 			fermer();
 			return;
@@ -91,7 +82,7 @@ async function rechercher( formulaire ) {
 			li.className = 'lnb-liste-option';
 			li.setAttribute( 'role', 'option' );
 			li.setAttribute( 'aria-disabled', 'true' );
-			li.textContent = 'Aucun joueur à ce nom.';
+			li.textContent = 'Aucun nom ne correspond.';
 			liste.append( li );
 		}
 		actif = -1;
@@ -100,10 +91,8 @@ async function rechercher( formulaire ) {
 		champ.setAttribute( 'aria-expanded', 'true' );
 	};
 
-	champ.addEventListener( 'input', () => {
-		choisi.disabled = true;
-		ouvrir();
-	} );
+	champ.addEventListener( 'input', ouvrir );
+	champ.addEventListener( 'focus', () => champ.select() );
 	champ.addEventListener( 'blur', fermer );
 	champ.addEventListener( 'keydown', ( e ) => {
 		if ( e.key === 'Escape' ) {
@@ -121,6 +110,10 @@ async function rechercher( formulaire ) {
 			choisir( trouves[ Math.max( 0, actif ) ] );
 		}
 	} );
+	// Le nom était déjà écrit quand la liste est arrivée.
+	if ( document.activeElement === champ && champ.value !== champ.defaultValue ) {
+		ouvrir();
+	}
 }
 
 document.querySelectorAll( 'form[data-lnb-joueurs]' ).forEach( rechercher );

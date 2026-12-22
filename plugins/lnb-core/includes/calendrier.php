@@ -1,95 +1,242 @@
 <?php
 /**
- * Calendrier de la ligue : le calendrier public dans la page Calendrier, et ses prochaines dates sur les autres pages
- * (fichier calendar.json de l'outil).
+ * Dates du calendrier carambole : lignes prêtes à afficher, adresses, prochaines dates sur les autres pages du site.
  *
- * Le site ne garde aucune date : il lit le calendrier au plus une fois par heure. S'il ne répond pas, rien ne
- * s'affiche, et les liens vers le calendrier restent.
+ * Les données viennent de calendrier-donnees.php. La page Calendrier est dans calendrier-page.php, les agendas dans
+ * calendrier-agenda.php. Sans calendrier, rien ne s'affiche, et les liens mènent à la page.
  *
  * @package LNB_Core
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Page Calendrier du site quand le calendrier s'y affiche ; vide s'il ne répond pas : les liens mènent alors à
- * l'adresse de l'outil.
- */
-function lnb_core_page_calendrier(): string {
-	return 'publish' === get_post_status( 23 ) && lnb_core_lignes_calendrier() ? (string) get_permalink( 23 ) : '';
-}
+/* Adresses ------------------------------------------------------------------------------------------------------ */
 
 /**
- * Adresse du calendrier, avec une vue déjà choisie : dans la page du site (/calendrier/#v=club&h=club-rouen), sinon dans
- * l'outil (?v=club&h=club-rouen).
+ * Adresse de la page Calendrier, d'une de ses vues ou d'un agenda : /calendrier/, /calendrier/joueur/dupont-jean/,
+ * /calendrier/club/rouen/, /calendrier/date/libre-r1-tour-2/, /calendrier/agenda/saison.ics. Vide si la page n'est pas
+ * publiée.
  *
- * @param array<string, string> $vue Paramètres du calendrier.
+ * @param string $vue « joueur », « club », « date », « snooker », « agenda », ou rien.
+ * @param string $cle Joueur, club, date ou agenda, ou rien.
  */
-function lnb_core_adresse_calendrier( array $vue = array() ): string {
-	$page = lnb_core_page_calendrier();
-	if ( '' !== $page ) {
-		return $page . ( $vue ? '#' . http_build_query( $vue ) : '' );
+function lnb_core_adresse_calendrier( string $vue = '', string $cle = '' ): string {
+	if ( 'publish' !== get_post_status( 23 ) ) {
+		return '';
 	}
-	$adresse = lnb_core_info( 'adresse_calendrier' );
-	return '' === $adresse ? '' : add_query_arg( array_map( 'rawurlencode', $vue ), trailingslashit( $adresse ) );
+	$page = (string) get_permalink( 23 );
+	if ( '' === $vue ) {
+		return $page;
+	}
+	if ( str_contains( $page, '?' ) ) {
+		return add_query_arg( array_filter( array( 'lnb_vue' => $vue, 'lnb_cle' => $cle ) ), $page );
+	}
+	return trailingslashit( $page ) . $vue . '/' . ( '' === $cle ? '' : $cle . ( 'agenda' === $vue ? '.ics' : '/' ) );
 }
 
 /**
- * Lignes du calendrier, ou un tableau vide.
+ * Nom d'un joueur ou d'un club dans une adresse : « club-rouen » devient « rouen ».
+ *
+ * @param string $id Identifiant du calendrier.
+ */
+function lnb_core_cle_courte( string $id ): string {
+	return (string) preg_replace( '/^(club|joueur)-/', '', $id );
+}
+
+/**
+ * Les dates et leur adresse. Un tour est joué le même jour dans un ou plusieurs clubs : « libre-r1-tour-2 » est le tour,
+ * « libre-r1-tour-2-bernay » ce que reçoit Bernay. Le jour n'y est pas : un lien partagé suit un tour reporté.
+ *
+ * @return array{lignes: array<int, string>, tours: array<int, string>, officielles: array<int, string>, dates: array<string, array<string, mixed>>}
+ */
+function lnb_core_index_dates(): array {
+	static $index = null;
+	if ( null !== $index ) {
+		return $index;
+	}
+	$calendrier = lnb_core_calendrier();
+	$index      = array(
+		'lignes'      => array(),
+		'tours'       => array(),
+		'officielles' => array(),
+		'dates'       => array(),
+	);
+	$groupes    = array();
+	foreach ( $calendrier['fixtures'] ?? array() as $rang => $f ) {
+		$groupes[ sanitize_title( $f['mode'] . ' ' . $f['title'] ) ][ $f['start'] . '|' . $f['end'] ][] = $rang;
+	}
+	$libre = static function ( string $adresse ) use ( &$index ): string {
+		for ( $n = 2, $essai = $adresse; isset( $index['dates'][ $essai ] ); $n++ ) {
+			$essai = $adresse . '-' . $n;
+		}
+		return $essai;
+	};
+	foreach ( $groupes as $nom => $jours ) {
+		foreach ( $jours as $jour => $rangs ) {
+			// Deux dates du même nom : le jour les distingue.
+			$tour                    = $libre( count( $jours ) > 1 ? $nom . '-' . substr( $jour, 0, 10 ) : $nom );
+			$index['dates'][ $tour ] = array( 'rangs' => $rangs );
+			foreach ( $rangs as $rang ) {
+				$recu                    = $libre( $tour . '-' . sanitize_title( $calendrier['fixtures'][ $rang ]['host'] ) );
+				$index['dates'][ $recu ] = array( 'rangs' => array( $rang ) );
+				$index['tours'][ $rang ] = $tour;
+				// Un seul club : une seule adresse, celle du tour.
+				$index['lignes'][ $rang ] = count( $rangs ) > 1 ? $recu : $tour;
+			}
+		}
+	}
+	foreach ( $calendrier['official'] ?? array() as $rang => $o ) {
+		$nom                           = sanitize_title( $o['name'] );
+		$nom                           = $libre( isset( $index['dates'][ $nom ] ) ? $nom . '-' . $o['start'] : $nom );
+		$index['dates'][ $nom ]        = array( 'officielle' => $rang );
+		$index['officielles'][ $rang ] = $nom;
+	}
+	return $index;
+}
+
+/* Lignes -------------------------------------------------------------------------------------------------------- */
+
+/**
+ * Une ligne du calendrier : un tour dans un club, ou dans tous ses clubs.
+ *
+ * @param int[] $rangs Lignes des données, du même tour.
+ * @return array<string, mixed>
+ */
+function lnb_core_tour( array $rangs ): array {
+	static $debuts = null;
+	$dates = lnb_core_calendrier()['fixtures'];
+	$index = lnb_core_index_dates();
+	if ( null === $debuts ) {
+		// Les poules d'un même tour se suivent d'un club à l'autre : A à Bernay, B à La Saussaye.
+		$debuts = array();
+		$suite  = array();
+		foreach ( $dates as $rang => $f ) {
+			$tour            = $index['tours'][ $rang ];
+			$debuts[ $rang ] = $suite[ $tour ] ?? 0;
+			$suite[ $tour ]  = $debuts[ $rang ] + count( $f['pools'] );
+		}
+	}
+	$rangs  = array_values( $rangs );
+	$f      = $dates[ $rangs[0] ];
+	$clubs  = array_values( array_unique( array_filter( array_map( static fn( int $r ): string => $dates[ $r ]['host'], $rangs ) ) ) );
+	$poules = array_sum( array_map( static fn( int $r ): int => count( $dates[ $r ]['pools'] ), $rangs ) );
+	$niveau = '' !== $f['level'] ? $f['level'] : ( '' !== $f['committee'] ? 'Ligue' : 'FFB' );
+	return array(
+		'rangs'        => $rangs,
+		'start'        => $f['start'],
+		'end'          => $f['end'],
+		'kind'         => $f['kind'],
+		'mode'         => $f['mode'],
+		'category'     => $f['category'],
+		'phase'        => $f['phase'],
+		'title'        => $f['title'],
+		'committee'    => $f['committee'],
+		'niveau'       => $niveau,
+		'organisation' => 'Ligue' !== $niveau
+			? $niveau
+			/* translators: %s: comité départemental. */
+			: ( in_array( $f['committee'], array( '', 'Ligue' ), true ) ? '' : sprintf( __( 'Comité %s', 'lnb-core' ), $f['committee'] ) ),
+		'clubs'        => $clubs,
+		/* translators: %d: nombre de clubs. */
+		'host'         => count( $clubs ) > 1 ? sprintf( __( '%d clubs', 'lnb-core' ), count( $clubs ) ) : ( $clubs[0] ?? '' ),
+		'poules'       => $poules
+			? lnb_core_noms_des_poules( $poules, $debuts[ $rangs[0] ] )
+			/* translators: %d: nombre d'équipes. */
+			: ( $f['team_count'] ? sprintf( _n( '%d équipe', '%d équipes', $f['team_count'], 'lnb-core' ), $f['team_count'] ) : '' ),
+		'selon'        => ! $f['open'],
+		'adresse'      => count( $rangs ) > 1 ? $index['tours'][ $rangs[0] ] : $index['lignes'][ $rangs[0] ],
+	);
+}
+
+/**
+ * Une compétition de la fédération, de la CEB ou de l'UMB, hors du calendrier de la ligue.
+ *
+ * @param int $rang Rang dans les données.
+ * @return array<string, mixed>
+ */
+function lnb_core_date_officielle( int $rang ): array {
+	$o = lnb_core_calendrier()['official'][ $rang ];
+	return array(
+		'officielle'   => $rang,
+		'start'        => $o['start'],
+		'end'          => $o['end'],
+		'kind'         => '',
+		'mode'         => '' !== $o['mode'] ? $o['mode'] : __( 'Hors ligue', 'lnb-core' ),
+		'category'     => '',
+		'phase'        => $o['name'],
+		'title'        => $o['name'],
+		'committee'    => '',
+		'niveau'       => $o['level'],
+		'organisation' => $o['level'],
+		'clubs'        => array_values( array_filter( array( implode( ', ', array_filter( array( $o['host'], $o['place'] ) ) ) ) ) ),
+		'host'         => $o['place'],
+		'poules'       => '',
+		'selon'        => false,
+		'adresse'      => lnb_core_index_dates()['officielles'][ $rang ],
+	);
+}
+
+/**
+ * Toutes les lignes de la ligue, une par tour et par club.
  *
  * @return array<int, array<string, mixed>>
  */
 function lnb_core_lignes_calendrier(): array {
-	$adresse = lnb_core_info( 'adresse_calendrier' );
-	if ( '' === $adresse ) {
-		return array();
-	}
-	$lignes = get_transient( 'lnb_calendrier' );
-	if ( is_array( $lignes ) ) {
-		return $lignes;
-	}
-	$lignes  = array();
-	$reponse = wp_remote_get( trailingslashit( $adresse ) . 'calendar.json', array( 'timeout' => 4 ) );
-	if ( 200 === wp_remote_retrieve_response_code( $reponse ) ) {
-		$donnees = json_decode( wp_remote_retrieve_body( $reponse ), true );
-		foreach ( is_array( $donnees['fixtures'] ?? null ) ? $donnees['fixtures'] : array() as $rang => $ligne ) {
-			if ( is_array( $ligne ) && preg_match( '/^\d{4}-\d\d-\d\d$/', (string) ( $ligne['start'] ?? '' ) ) ) {
-				$lignes[] = array( 'rang' => (int) $rang ) + array_map(
-					static fn( $valeur ): string => is_scalar( $valeur ) ? (string) $valeur : '',
-					array_intersect_key( $ligne, array_flip( array( 'start', 'end', 'kind', 'mode', 'title', 'category', 'phase', 'committee', 'host' ) ) )
-				) + array( 'poules' => is_array( $ligne['pools'] ?? null ) ? count( $ligne['pools'] ) : 0 );
-			}
-		}
-		$recherche = static fn( string $cle, array $champs ): array => array_values(
-			array_filter(
-				array_map(
-					static fn( $r ): array => is_array( $r ) ? array_filter( array_map( static fn( $v ): string => is_string( $v ) ? $v : '', array_intersect_key( $r, array_flip( $champs ) ) ) ) : array(),
-					is_array( $donnees[ $cle ] ?? null ) ? $donnees[ $cle ] : array()
-				),
-				static fn( array $r ): bool => isset( $r['id'], $r['name'] )
-			)
-		);
-		set_transient( 'lnb_calendrier_clubs', $recherche( 'clubs', array( 'id', 'name' ) ), DAY_IN_SECONDS );
-		set_transient( 'lnb_calendrier_joueurs', $recherche( 'players', array( 'id', 'name', 'club' ) ), DAY_IN_SECONDS );
-	}
-	if ( $lignes ) {
-		lnb_core_noter_lecture( 'calendrier' );
-	}
-	// Un calendrier muet est redemandé plus vite, sans ralentir chaque page.
-	set_transient( 'lnb_calendrier', $lignes, $lignes ? HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
-	return $lignes;
+	static $lignes = null;
+	return $lignes ??= array_map( static fn( int $rang ): array => lnb_core_tour( array( $rang ) ), array_keys( lnb_core_calendrier()['fixtures'] ?? array() ) );
 }
 
 /**
- * Clubs ou joueurs du calendrier : id, name (et club pour un joueur).
+ * Titre d'une ligne : « Libre R1, Tour 2 », « 3 Bandes Équipes N2, Journée 3 ».
  *
- * @param string $quoi « clubs » ou « joueurs ».
- * @return array<int, array<string, string>>
+ * @param array<string, mixed> $tour Ligne.
  */
-function lnb_core_liste_calendrier( string $quoi ): array {
-	lnb_core_lignes_calendrier();
-	$liste = get_transient( 'lnb_calendrier_' . $quoi );
-	return is_array( $liste ) ? $liste : array();
+function lnb_core_titre_tour( array $tour ): string {
+	if ( isset( $tour['officielle'] ) || '' === $tour['category'] . $tour['phase'] ) {
+		return isset( $tour['officielle'] ) ? $tour['title'] : $tour['mode'] . ' ' . $tour['title'];
+	}
+	return $tour['mode'] . ' ' . implode( ', ', array_filter( array( trim( ( 'E' === $tour['kind'] ? __( 'Équipes', 'lnb-core' ) . ' ' : '' ) . $tour['category'] ), $tour['phase'] ) ) );
+}
+
+/**
+ * Un joueur ou un club du calendrier, par sa clé d'adresse (« rouen ») ; vide s'il n'y est pas.
+ *
+ * @param string $quoi « club » ou « joueur ».
+ * @param string $cle  Clé.
+ * @return array<string, mixed>
+ */
+function lnb_core_sujet( string $quoi, string $cle ): array {
+	foreach ( lnb_core_calendrier()[ 'club' === $quoi ? 'clubs' : 'players' ] ?? array() as $rang => $sujet ) {
+		if ( lnb_core_cle_courte( $sujet['id'] ) === $cle ) {
+			return array( 'rang' => $rang ) + $sujet;
+		}
+	}
+	return array();
+}
+
+/**
+ * Dates d'un joueur. Un tour réparti sur plusieurs clubs fait une seule date ; une fois les convocations parties, celle
+ * du club où le joueur est convoqué, ou aucune s'il ne l'est pas.
+ *
+ * @param array<string, mixed> $joueur Joueur (lnb_core_sujet()).
+ * @return array<int, array<string, mixed>>
+ */
+function lnb_core_dates_du_joueur( array $joueur ): array {
+	$dates = lnb_core_calendrier()['fixtures'];
+	$tours = array();
+	foreach ( $joueur['fixtures'] as $rang ) {
+		$tours[ lnb_core_index_dates()['tours'][ $rang ] ][] = $rang;
+	}
+	$lignes = array();
+	foreach ( $tours as $rangs ) {
+		$ici   = array_filter( $rangs, static fn( int $r ): bool => in_array( $joueur['rang'], $dates[ $r ]['convened'] ?? array(), true ) );
+		$parti = ! array_filter( $rangs, static fn( int $r ): bool => null === $dates[ $r ]['convened'] );
+		if ( $parti && ! $ici ) {
+			continue;
+		}
+		$lignes[] = array( 'convoque' => (bool) $ici ) + lnb_core_tour( $ici ? $ici : $rangs );
+	}
+	return array_merge( $lignes, array_map( 'lnb_core_date_officielle', $joueur['official'] ) );
 }
 
 /**
@@ -102,7 +249,7 @@ function lnb_core_club_calendrier( string $ville ): ?array {
 	$simple = static fn( string $nom ): string => (string) preg_replace( '/^st-/', 'saint-', sanitize_title( $nom ) );
 	// Le club de La Hague joue à Urville-Nacqueville.
 	$cherche = array( 'la-hague' => 'urville' )[ $simple( $ville ) ] ?? $simple( $ville );
-	foreach ( lnb_core_liste_calendrier( 'clubs' ) as $club ) {
+	foreach ( lnb_core_calendrier()['clubs'] ?? array() as $club ) {
 		$nom = $simple( $club['name'] );
 		if ( $nom === $cherche || str_starts_with( $cherche, $nom . '-' ) ) {
 			return $club;
@@ -121,19 +268,12 @@ function lnb_core_club_calendrier( string $ville ): ?array {
  */
 function lnb_core_prochaines_dates( int $nombre, string $mode = '', string $club = '' ): array {
 	$aujourdhui = wp_date( 'Y-m-d' );
-	$premiere   = array();
-	$lignes     = array();
-	foreach ( lnb_core_lignes_calendrier() as $l ) {
-		// Les poules d'un même tour se suivent d'un club à l'autre : A à Bernay, B à La Saussaye.
-		$tour              = implode( '|', array( $l['start'], $l['mode'] ?? '', $l['title'] ?? '' ) );
-		$l['poules']       = lnb_core_noms_des_poules( $l['poules'], $premiere[ $tour ] ?? 0, $rang );
-		$premiere[ $tour ] = $rang;
-		if ( ( empty( $l['end'] ) ? $l['start'] : $l['end'] ) >= $aujourdhui
-			&& ( '' === $mode || sanitize_title( $mode ) === sanitize_title( $l['mode'] ?? '' ) )
-			&& ( '' === $club || $club === ( $l['host'] ?? '' ) ) ) {
-			$lignes[] = $l;
-		}
-	}
+	$lignes     = array_filter(
+		lnb_core_lignes_calendrier(),
+		static fn( array $l ): bool => $l['end'] >= $aujourdhui
+			&& ( '' === $mode || sanitize_title( $mode ) === sanitize_title( $l['mode'] ) )
+			&& ( '' === $club || $club === $l['host'] )
+	);
 	usort( $lignes, static fn( array $a, array $b ): int => strcmp( $a['start'], $b['start'] ) );
 	return array_slice( $lignes, 0, $nombre );
 }
@@ -141,13 +281,11 @@ function lnb_core_prochaines_dates( int $nombre, string $mode = '', string $club
 /**
  * « 1 poule : B », « 2 poules : A et B », ou rien.
  *
- * @param int      $nombre  Nombre de poules.
- * @param int      $debut   Rang de la première (0 pour A).
- * @param int|null $suivant Rang de la suivante, pour le club d'après.
+ * @param int $nombre Nombre de poules.
+ * @param int $debut  Rang de la première (0 pour A).
  */
-function lnb_core_noms_des_poules( int $nombre, int $debut, ?int &$suivant = null ): string {
-	$suivant = $debut + $nombre;
-	$noms    = array_slice( range( 'A', 'Z' ), $debut, $nombre );
+function lnb_core_noms_des_poules( int $nombre, int $debut ): string {
+	$noms = array_slice( range( 'A', 'Z' ), $debut, $nombre );
 	if ( ! $nombre || count( $noms ) !== $nombre ) {
 		return '';
 	}
@@ -178,7 +316,8 @@ function lnb_core_dates_exemple(): array {
 			'mode'      => $e[2],
 			'category'  => $e[3],
 			'phase'     => $e[4],
-			'committee' => $e[5],
+			/* translators: %s: comité départemental. */
+			'organisation' => '' === $e[5] ? '' : sprintf( __( 'Comité %s', 'lnb-core' ), $e[5] ),
 			'host'      => $e[6],
 			'poules'    => $e[7],
 		),
@@ -187,35 +326,33 @@ function lnb_core_dates_exemple(): array {
 }
 
 /**
- * Joueurs du calendrier public, pour la recherche « Trouver mes dates » : /wp-json/lnb/v1/joueurs.
+ * Noms proposés par les champs de recherche : /wp-json/lnb/v1/calendrier/joueurs et /calendrier/clubs.
  */
-function lnb_core_route_joueurs(): void {
+function lnb_core_route_noms(): void {
 	register_rest_route(
 		'lnb/v1',
-		'/joueurs',
+		'/calendrier/(?P<quoi>joueurs|clubs)',
 		array(
 			'methods'             => 'GET',
 			'permission_callback' => '__return_true',
-			'callback'            => static function (): WP_REST_Response {
-				$joueurs = lnb_core_liste_calendrier( 'joueurs' );
-				if ( ! $joueurs && lnb_core_exemples() ) {
-					$joueurs = array_map(
-						static fn( string $n ): array => array(
-							'id'   => '',
-							'name' => 'Exemple ' . $n,
-							'club' => 'Ville ' . $n,
+			'callback'            => static function ( WP_REST_Request $demande ): WP_REST_Response {
+				$joueurs = 'joueurs' === $demande['quoi'];
+				$reponse = new WP_REST_Response(
+					array_map(
+						static fn( array $n ): array => array(
+							'name' => $n['name'],
+							'club' => $joueurs ? $n['club'] : '',
 						),
-						range( 'A', 'E' )
-					);
-				}
-				$reponse = new WP_REST_Response( $joueurs );
+						lnb_core_calendrier()[ $joueurs ? 'players' : 'clubs' ] ?? array()
+					)
+				);
 				$reponse->header( 'Cache-Control', 'public, max-age=3600' );
 				return $reponse;
 			},
 		)
 	);
 }
-add_action( 'rest_api_init', 'lnb_core_route_joueurs' );
+add_action( 'rest_api_init', 'lnb_core_route_noms' );
 
 /* Affichage --------------------------------------------------------------------------------------------------- */
 
@@ -226,13 +363,13 @@ add_action( 'rest_api_init', 'lnb_core_route_joueurs' );
  */
 function lnb_core_bloc_dates( array $attributs ): string {
 	$dates   = $attributs['exemple'] ? array() : lnb_core_prochaines_dates( max( 1, (int) $attributs['nombre'] ), (string) $attributs['mode'] );
-	$exemple = ! $dates && ( $attributs['exemple'] || lnb_core_exemples() );
-	$dates   = $exemple ? lnb_core_dates_exemple() : $dates;
+	$exemple = $attributs['exemple'] || ! empty( lnb_core_calendrier()['exemple'] );
+	$dates   = $attributs['exemple'] ? lnb_core_dates_exemple() : $dates;
 	if ( ! $dates ) {
 		return '';
 	}
 	$html       = lnb_core_jours_de_tours( $dates, array( __( 'Mode de jeu', 'lnb-core' ), __( 'Catégorie', 'lnb-core' ), __( 'Phase', 'lnb-core' ), __( 'Club recevant', 'lnb-core' ), __( 'Poules', 'lnb-core' ) ) );
-	$calendrier = is_page( 23 ) ? '' : lnb_core_adresse_calendrier();
+	$calendrier = lnb_core_adresse_calendrier();
 	return lnb_core_bande(
 		'wp-block-lnb-prochaines-dates',
 		'blanc',
@@ -261,38 +398,6 @@ function lnb_core_jours_de_tours( array $dates, array $colonnes ): string {
 		$tete  = '';
 	}
 	return $html;
-}
-
-/**
- * Bloc « Calendrier de la ligue » : le calendrier public dans la page (assets/js/calendrier.js du thème). S'il ne répond
- * pas, ou sans JavaScript : les prochaines dates connues et le lien vers l'outil. Au-dessus, le choix
- * « Carambole / Snooker » (includes/snooker.php).
- */
-function lnb_core_bloc_calendrier(): string {
-	$choix = lnb_core_choix_billard( lnb_core_vue_snooker() );
-	if ( lnb_core_vue_snooker() ) {
-		return $choix . lnb_core_bloc_snooker();
-	}
-	$adresse = lnb_core_info( 'adresse_calendrier' );
-	if ( '' === $adresse ) {
-		return $choix;
-	}
-	$repli = '<div class="lnb-calendrier-repli"><div class="lnb-colonne"><div class="wp-block-buttons">' . lnb_core_bouton( trailingslashit( $adresse ), __( 'Ouvrir le calendrier', 'lnb-core' ), true, 'calendrier' ) . '</div></div>'
-		. lnb_core_bloc_dates(
-			array(
-				'titre'   => __( 'Prochaines dates', 'lnb-core' ),
-				'nombre'  => 12,
-				'mode'    => '',
-				'exemple' => false,
-			)
-		) . '</div>';
-	if ( '' === lnb_core_page_calendrier() ) {
-		return $choix . '<div class="wp-block-lnb-calendrier">' . $repli . '</div>';
-	}
-	return $choix . '<div class="wp-block-lnb-calendrier" data-lnb-calendrier="' . esc_url( trailingslashit( $adresse ) ) . '">'
-		. '<p class="lnb-calendrier-attente lnb-colonne" role="status">' . esc_html__( 'Chargement du calendrier…', 'lnb-core' ) . '</p>'
-		. '<div class="lnb-barre-filtre" hidden><button type="button" class="wp-element-button">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . '<span></span></button></div>'
-		. $repli . '</div>';
 }
 
 /**
@@ -335,8 +440,8 @@ function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
 	if ( '' === $categorie . $phase ) {
 		$phase = $tour['title'] ?? '';
 	}
-	$comite = $tour['committee'] ?? '';
-	$jour   = '';
+	$organisation = $tour['organisation'] ?? '';
+	$jour         = '';
 	if ( $avec_jour ) {
 		$d    = (int) strtotime( $tour['start'] . ' 12:00 UTC' );
 		$jour = sprintf( '<time class="lnb-tour-jour" datetime="%1$s">%2$s <strong>%3$s</strong> %4$s</time>', esc_attr( $tour['start'] ), esc_html( array( 'dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.' )[ (int) gmdate( 'w', $d ) ] ), esc_html( gmdate( 'j', $d ) ), esc_html( lnb_core_mois_court( $d ) ) );
@@ -347,8 +452,7 @@ function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
 		esc_html( $tour['mode'] ?? '' ),
 		'<span class="lnb-tour-categorie">' . esc_html( $categorie ) . '</span>',
 		'<span class="lnb-tour-phase">' . esc_html( $phase ) . '</span>',
-		/* translators: %s: comité départemental. */
-		in_array( $comite, array( '', 'Ligue' ), true ) ? '' : '<span class="lnb-tour-comite">' . esc_html( sprintf( __( 'Comité %s', 'lnb-core' ), $comite ) ) . '</span>',
+		'' === $organisation ? '' : '<span class="lnb-tour-comite">' . esc_html( $organisation ) . '</span>',
 		esc_html( $tour['host'] ?? '' ),
 		esc_html( (string) ( $tour['poules'] ?? '' ) )
 	);
@@ -356,23 +460,42 @@ function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
 	if ( '' !== $url ) {
 		return '<li><a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'sortie', 22 ) . '</a></li>';
 	}
-	$url   = isset( $tour['rang'] ) ? lnb_core_adresse_calendrier( array( 'd' => 'f' . $tour['rang'] ) ) : '';
+	$url   = isset( $tour['adresse'] ) ? lnb_core_adresse_calendrier( 'date', $tour['adresse'] ) : '';
 	return '<li>' . ( $url ? '<a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'chevron', 22 ) . '</a>' : '<span class="lnb-tour">' . $corps . '</span>' ) . '</li>';
 }
 
 /**
- * Bloc « Trouver mes dates » : un nom, et le calendrier s'ouvre sur les dates de ce joueur. Sans JavaScript, il
- * s'ouvre sur sa propre recherche.
+ * Champ de recherche d'un joueur ou d'un club : il propose des noms (assets/js/joueurs.js du thème). Sans JavaScript, le
+ * nom écrit suffit : la page Calendrier ouvre ses dates, ou montre les noms qui y ressemblent.
+ *
+ * @param string $quoi   « joueur » ou « club ».
+ * @param string $valeur Nom déjà écrit.
+ * @param string $bouton Libellé du bouton ; sans lui, la loupe envoie.
+ */
+function lnb_core_recherche_nom( string $quoi, string $valeur, string $bouton = '' ): string {
+	$adresse = lnb_core_adresse_calendrier( $quoi );
+	$caches  = '';
+	parse_str( (string) wp_parse_url( $adresse, PHP_URL_QUERY ), $parametres );
+	foreach ( $parametres as $nom => $v ) {
+		$caches .= '<input type="hidden" name="' . esc_attr( (string) $nom ) . '" value="' . esc_attr( (string) $v ) . '">';
+	}
+	$libelle = 'club' === $quoi ? __( 'Nom du club', 'lnb-core' ) : __( 'Nom du joueur', 'lnb-core' );
+	return '<form class="lnb-recherche-nom" action="' . esc_url( $adresse ) . '" data-lnb-joueurs="' . esc_url( rest_url( 'lnb/v1/calendrier/' . $quoi . 's' ) ) . '">' . $caches
+		. '<div class="lnb-joueur"><label for="lnb-' . $quoi . '">' . esc_html( $libelle ) . '</label><input type="text" id="lnb-' . $quoi . '" name="nom" value="' . esc_attr( $valeur ) . '" autocomplete="off" required placeholder="' . esc_attr( 'club' === $quoi ? __( 'Rechercher un club', 'lnb-core' ) : __( 'Rechercher un joueur', 'lnb-core' ) ) . '">'
+		. ( '' === $bouton
+			? '<button type="submit"><span class="screen-reader-text">' . esc_html__( 'Voir les dates', 'lnb-core' ) . '</span>' . lnb_core_icone( 'loupe', 22 ) . '</button></div>'
+			: lnb_core_icone( 'loupe', 22 ) . '</div><button type="submit" class="wp-element-button">' . esc_html( $bouton ) . '</button>' ) . '</form>';
+}
+
+/**
+ * Bloc « Trouver mes dates » : un nom, et le calendrier s'ouvre sur les dates de ce joueur.
  *
  * @param array<string, mixed> $attributs Attributs du bloc.
  */
 function lnb_core_bloc_mes_dates( array $attributs ): string {
-	$adresse = lnb_core_info( 'adresse_calendrier' );
-	if ( '' === $adresse ) {
+	if ( ! lnb_core_calendrier() || '' === lnb_core_adresse_calendrier() ) {
 		return '';
 	}
 	return '<section class="wp-block-lnb-mes-dates lnb-bande lnb-bande-blanc"><div class="lnb-colonne"><div class="lnb-cadre"><div><h2>' . esc_html( (string) $attributs['titre'] ) . '</h2><p>' . esc_html__( 'Vos tours, vos poules et vos convocations.', 'lnb-core' ) . '</p></div>'
-		. '<form action="' . esc_url( trailingslashit( $adresse ) ) . '" data-lnb-joueurs="' . esc_url( rest_url( 'lnb/v1/joueurs' ) ) . '" data-lnb-page="' . esc_url( lnb_core_page_calendrier() ) . '"><input type="hidden" name="v" value="player"><input type="hidden" name="p" value="" disabled>'
-		. '<div class="lnb-joueur" hidden><label for="lnb-joueur">' . esc_html__( 'Nom du joueur', 'lnb-core' ) . '</label><input type="text" id="lnb-joueur" autocomplete="off" placeholder="' . esc_attr__( 'Rechercher un joueur', 'lnb-core' ) . '">' . lnb_core_icone( 'loupe', 22 ) . '</div>'
-		. '<button type="submit" class="wp-element-button">' . esc_html__( 'Voir mes dates', 'lnb-core' ) . '</button></form></div></div></section>';
+		. lnb_core_recherche_nom( 'joueur', '', __( 'Voir mes dates', 'lnb-core' ) ) . '</div></div></section>';
 }

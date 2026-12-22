@@ -45,8 +45,8 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   instances » : la FFB et les comités départementaux qui ont un site (ni CEB ni UMB, choix de Nathan).
 - Snooker (52) : copie à l'identique de la page actuelle (demande de Nathan), faite par `tools/export/snooker.mjs` dans
   `playground/snooker.html`, styles limités à `.lnb-copie`. En production, la page existante reste en place.
-- `clubs` (13) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles `page-13.html` et
-  `page-69.html`. `calendrier` (23) a aussi son modèle, `page-23.html`.
+- `clubs` (13), `calendrier` (23) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles
+  `page-13.html`, `page-23.html` et `page-69.html`.
 - Photo en arrière-plan : classe `lnb-sur-photo` (voile marine, texte blanc), première section de l'accueil, bande `'photo'`,
   bandeaux de Clubs, Formation et La ligue (`lnb_photo_bandeau()`). Photos prises en Normandie, sans visage reconnaissable,
   source notée dans `docs/photos.md`.
@@ -54,16 +54,18 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 
 ## Extension LNB Core
 
-- Clubs (type `lnb_club`), infos de la ligue (option `lnb_infos`), prochaines dates (lues dans le `calendar.json` du
-  calendrier public), redirections. Le contenu y vit, jamais dans le thème.
+- Clubs (type `lnb_club`), infos de la ligue (option `lnb_infos`), calendrier (page, agendas, prochaines dates),
+  redirections. Le contenu y vit, jamais dans le thème.
 - Documents : LNB Core lit chaque heure le Google Drive de la ligue (`LNB_DRIVE_CLE`) ; sans clé, la page montre les
   dossiers, qui s'ouvrent dans Drive. Un fichier de contacts n'est jamais montré (`lnb_core_document_prive()`).
 - Actualités (bloc `lnb/actualites`, `includes/actualites.php`) : une carte par publication Facebook et par article du
   site, mélangés par date, sur l'accueil et la page Actualités. Facebook est lu chaque heure (`LNB_FACEBOOK_JETON`), photos
   recopiées sur le site, anciennes publications gardées. Sans jeton : les articles et le bouton « Suivre » (l'aperçu ajoute
   deux publications d'exemple). Jamais le cadre officiel de Facebook (Nathan, 22 décembre 2026).
-- Calendrier : la page 23 affiche le calendrier public de l'outil dans la page (bloc `lnb/calendrier`), et tout lien vers
-  une date, un joueur ou un club y mène par `lnb_core_adresse_calendrier()`. Voir `docs/calendrier-dans-le-site.md`.
+- Calendrier : la page 23 est faite par LNB Core, bandeau compris (bloc `lnb/calendrier`, `includes/calendrier-*.php`), avec les
+  données que l'outil envoie quand la commission publie (`LNB_CALENDRIER_CLE`, option `lnb_calendrier`). Ni cadre ni appel à
+  l'outil. Tout lien vers une date, un joueur ou un club passe par `lnb_core_adresse_calendrier()`. Filtres à plusieurs
+  choix : `lnb_core_choix_multiple()` et `cases.js`. Voir `docs/calendrier-dans-le-site.md`.
 - Snooker dans le calendrier : choix « Carambole / Snooker » en haut de la page 23, toujours en vue ; la vue Snooker est à
   `/calendrier/snooker/` (`includes/snooker.php`), lue chaque heure sur la page CueScore de la ligue, une page à la fois. On
   n'en garde que nom, jours, club et adresse, jamais les joueurs. Avant la première lecture : `donnees/tournois-snooker.json`
@@ -88,7 +90,7 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   des places, liste d'attente, et un mail quand une place se libère. La page montre nom et club, jamais l'e-mail, reste hors des
   moteurs de recherche et n'affiche plus de noms une fois le stage fini ; tout est effacé 90 jours après. Aucun inscrit réel,
   ni le nom du responsable des stages, dans ce dépôt. Écrans : `includes/stages-administration.php`.
-- L'adresse du calendrier et celle de la commission sont des réglages. Calendrier injoignable ou sans date : le bloc
+- L'adresse du calendrier et celle de la commission sont des réglages. Aucun calendrier reçu ou aucune date à venir : le bloc
   « Prochaines dates » ne s'affiche pas.
 
 ## Interface

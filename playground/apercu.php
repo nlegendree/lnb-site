@@ -148,3 +148,176 @@ function lnb_apercu_stages(): void {
 		lnb_core_suivre_stage( $id );
 	}
 }
+
+/**
+ * Calendrier inventé de l'aperçu, autour d'aujourd'hui : clubs de la ligue, mais dates, tours et joueurs imaginés. Même
+ * format que les données envoyées par l'outil de la commission.
+ *
+ * @return array<string, mixed>
+ */
+function lnb_apercu_calendrier(): array {
+	$an      = (int) wp_date( 'Y' ) - ( (int) wp_date( 'n' ) < 8 ? 1 : 0 );
+	$clubs   = array();
+	$comites = array(
+		'Seine-Maritime'       => array( 'Dieppe', 'Le Havre', 'Rouen', 'Sotteville' ),
+		'Eure'                 => array( 'Bernay', 'Evreux', 'La Saussaye' ),
+		'Calvados-Manche-Orne' => array( 'Argences', 'Caen', 'Cherbourg' ),
+	);
+	foreach ( $comites as $comite => $villes ) {
+		foreach ( $villes as $ville ) {
+			$clubs[] = array(
+				'id'        => 'club-' . sanitize_title( $ville ),
+				'name'      => $ville,
+				'committee' => $comite,
+			);
+		}
+	}
+	$joueurs = array();
+	foreach ( array( 'BANDE', 'BILLE', 'BOULARD', 'CADRE', 'CARAMBOLE', 'COULÉ', 'CRAIE', 'FLÈCHE', 'MASSÉ', 'MOUCHE', 'PIQUÉ', 'PROCÉDÉ', 'QUEUE', 'QUILLE', 'RÉTRO', 'SÉRIE', 'TAPIS', 'TRIANGLE' ) as $rang => $nom ) {
+		$prenom    = array( 'Alix', 'Camille', 'Claude', 'Dominique', 'Maxence', 'Sacha' )[ $rang % 6 ];
+		$joueurs[] = array(
+			'id'       => 'joueur-' . sanitize_title( $nom . ' ' . $prenom ),
+			'name'     => $nom . ' ' . $prenom,
+			'club'     => $clubs[ $rang * 3 % count( $clubs ) ]['name'],
+			'fixtures' => array(),
+			'official' => array(),
+		);
+	}
+	// Mode, catégories, première semaine de la saison (à partir du premier dimanche d'octobre).
+	$competitions = array(
+		array( 'Libre', array( 'N3', 'R1', 'R2', 'R3' ), 0 ),
+		array( 'Cadre', array( 'N3', 'R1' ), 1 ),
+		array( 'Bande', array( 'N3', 'R1', 'R2' ), 2 ),
+		array( '3 Bandes', array( 'N2', 'N3', 'R1', 'R2' ), 3 ),
+		array( '4 Billes', array( 'R1', 'R2' ), 4 ),
+		array( '5 Quilles', array( 'R1' ), 1 ),
+	);
+	$dimanche = (int) strtotime( 'first sunday of october ' . $an . ' 12:00 UTC' );
+	$jour     = static fn( int $semaine, int $decalage = 0 ): string => gmdate( 'Y-m-d', $dimanche + ( $semaine * 7 + $decalage ) * DAY_IN_SECONDS );
+	$dates    = array();
+	$engages  = array();
+	$tirage   = 0;
+	$ajouter  = static function ( array $date ) use ( &$dates ): int {
+		$dates[] = $date + array(
+			'kind'        => 'I',
+			'title'       => implode( ', ', array_filter( array( $date['category'], $date['phase'], in_array( $date['committee'] ?? 'Ligue', array( '', 'Ligue' ), true ) ? '' : $date['committee'] ) ) ),
+			'level'       => 'Ligue',
+			'competition' => '',
+			'committee'   => 'Ligue',
+			'pools'       => array(),
+			'tables'      => 0,
+			'table_size'  => '',
+			'open'        => true,
+			'teams'       => array(),
+			'team_count'  => 0,
+		);
+		return count( $dates ) - 1;
+	};
+	foreach ( $competitions as [ $mode, $categories, $debut ] ) {
+		foreach ( $categories as $c => $categorie ) {
+			$nom             = strtoupper( $mode ) . ' ' . $categorie;
+			$engages[ $nom ] = array_values( array_filter( array_keys( $joueurs ), static fn( int $j ): bool => 0 === ( $j + $c + $debut ) % 3 ) );
+			foreach ( array( 'Tour 1', 'Tour 2', 'Tour 3', 'Finale de ligue' ) as $t => $phase ) {
+				$finale  = 3 === $t;
+				$semaine = $debut + $c + $t * 6;
+				$combien = $finale || $c > 1 ? 1 : 2;
+				for ( $n = 0; $n < $combien; $n++ ) {
+					$rang = $ajouter(
+						array(
+							'start'       => $jour( $semaine, $finale ? -1 : 0 ),
+							'end'         => $jour( $semaine ),
+							'mode'        => $mode,
+							'category'    => $categorie,
+							'phase'       => $phase,
+							'competition' => $nom,
+							'host'        => $clubs[ $tirage++ * 7 % count( $clubs ) ]['name'],
+							'pools'       => $finale ? array( 6 ) : array( 3 ),
+							'tables'      => 2,
+							'table_size'  => str_starts_with( $categorie, 'N' ) ? '3,10 m' : '2,80 m',
+							'open'        => ! $finale,
+						)
+					);
+					foreach ( $finale ? array() : $engages[ $nom ] as $j ) {
+						$joueurs[ $j ]['fixtures'][] = $rang;
+					}
+				}
+			}
+		}
+	}
+	foreach ( array( 'N1', 'N1', 'N1' ) as $n => $categorie ) {
+		$ajouter(
+			array(
+				'start'     => $jour( 5 + 7 * $n, -1 ),
+				'end'       => $jour( 5 + 7 * $n ),
+				'mode'      => array( 'Libre', 'Cadre', 'Bande' )[ $n ],
+				'category'  => $categorie,
+				'phase'     => 'Journée ' . ( $n + 1 ),
+				'host'      => $clubs[ $n * 3 ]['name'],
+				'pools'     => array( 4 ),
+				'level'     => 'Zone Nord-Ouest',
+				'committee' => '',
+			)
+		);
+	}
+	for ( $n = 0; $n < 6; $n++ ) {
+		$ajouter(
+			array(
+				'start'      => $jour( 1 + 4 * $n, -1 ),
+				'end'        => $jour( 1 + 4 * $n, -1 ),
+				'kind'       => 'E',
+				'mode'       => '3 Bandes',
+				'category'   => 'F3',
+				'phase'      => 'Journée ' . ( $n + 1 ),
+				'title'      => 'Équipes F3, Journée ' . ( $n + 1 ),
+				'host'       => $clubs[ $n ]['name'],
+				'teams'      => array_column( array_slice( $clubs, $n, 3 ), 'name' ),
+				'team_count' => 3,
+			)
+		);
+	}
+	$debuts = array_column( $dates, 'start' );
+	$ordre  = array_keys( $dates );
+	array_multisort( $debuts, $ordre, $dates );
+	$place = array_flip( $ordre );
+	foreach ( $joueurs as &$joueur ) {
+		$joueur['fixtures'] = array_map( static fn( int $r ): int => $place[ $r ], $joueur['fixtures'] );
+		sort( $joueur['fixtures'] );
+	}
+	unset( $joueur );
+	$officielles = array();
+	foreach ( array( array( 6, 'FFB', '3 Bandes', 'Tournoi national d’exemple', 'Paris' ), array( 15, 'CEB', 'Libre', 'Coupe d’Europe d’exemple', 'Bruxelles' ), array( 24, 'UMB', '3 Bandes', 'Coupe du monde d’exemple', 'Porto' ) ) as [ $semaine, $niveau, $mode, $nom, $lieu ] ) {
+		$officielles[] = array(
+			'name'  => $nom,
+			'place' => $lieu,
+			'start' => $jour( $semaine, -4 ),
+			'end'   => $jour( $semaine ),
+			'level' => $niveau,
+			'mode'  => $mode,
+		);
+	}
+	// Un tour déplacé cette semaine : le premier à venir.
+	$avenir = array_keys( array_filter( $dates, static fn( array $d ): bool => $d['start'] > wp_date( 'Y-m-d' ) ) );
+	$bouge  = $dates[ $avenir[0] ?? 0 ];
+	return array(
+		'season'       => $an . '-' . ( $an + 1 ),
+		'zone'         => 'Zone Nord-Ouest',
+		'published_at' => wp_date( 'c', time() - DAY_IN_SECONDS ),
+		'fixtures'     => $dates,
+		'official'     => $officielles,
+		'clubs'        => $clubs,
+		'players'      => $joueurs,
+		'entrants'     => $engages,
+		'changes'      => array(
+			array(
+				'title'    => $bouge['mode'] . ' ' . $bouge['title'],
+				'was'      => 'une semaine plus tôt',
+				'now'      => lnb_core_jour( $bouge['start'], $bouge['end'] ),
+				'place'    => $bouge['host'],
+				'on'       => wp_date( 'c', time() - DAY_IN_SECONDS ),
+				'fixtures' => array( $avenir[0] ?? 0 ),
+				'clubs'    => array( 'club-' . sanitize_title( $bouge['host'] ) ),
+			),
+		),
+	);
+}
+add_filter( 'lnb_core_calendrier_exemple', 'lnb_apercu_calendrier' );

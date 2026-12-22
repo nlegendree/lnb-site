@@ -26,7 +26,8 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    La liste « objet » du formulaire garde les libellés et les options `default:get first_as_label` de l'aperçu : les liens
    du site choisissent l'objet. Sur la page Snooker, remplacer les deux liens de courrier par
    `/contact/?objet=Snooker#formulaire`.
-6. **Régler** l'adresse du calendrier et de l'espace ligue, puis forcer le passage en `https`.
+6. **Relier le calendrier** : la même clé dans `wp-config.php` (`LNB_CALENDRIER_CLE`) et dans l'outil, puis « Publier »
+   (`docs/calendrier-dans-le-site.md`). Régler l'adresse de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
 8. **Essayer une inscription à un stage** : écrire l'« E-mail des stages » dans Infos de la ligue, s'inscrire, vérifier que les
    deux mails arrivent (et pas dans les indésirables), puis retirer l'inscription. Prévoir un compte « Éditeur » pour la

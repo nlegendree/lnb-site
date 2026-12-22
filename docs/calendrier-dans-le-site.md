@@ -1,22 +1,72 @@
 # Le calendrier dans la page du site
 
-La page `/calendrier/` (23) montre le calendrier public de l'outil, sans quitter le site. L'outil reste la seule source :
-rien n'est recopié ici.
+Le site fait lui-même la page `/calendrier/` (23), les agendas et les prochaines dates, avec les données que l'outil de la
+commission (`lnb-calendar`) lui envoie. Ni cadre, ni appel à l'outil pendant la visite : si l'outil est arrêté, le calendrier
+reste en ligne. Choix de Nathan, 22 décembre 2026.
 
-- **Bloc** `lnb/calendrier` (LNB Core), posé par le modèle `page-23.html`. Le contenu de la page ne s'affiche que
-  dans la vue Snooker.
-- **Affichage** : un cadre (`assets/js/calendrier.js`) aussi haut que son contenu, à l'adresse réglée dans « Infos de la
-  ligue », avec `?embed=1` : l'outil retire alors son en-tête, son titre et son pied de page.
-- **Adresses** : la vue est après le `#`, avec les paramètres de l'outil. `/calendrier/#v=player&p=…` (un joueur),
-  `#v=club&h=…` (un club), `#d=f12` (une date). Le `#` évite `?p=` et `?m=`, que WordPress garde pour lui, et le nom du
-  joueur n'est pas envoyé au serveur du site. `lnb_core_adresse_calendrier()` écrit ces liens.
-- **Si le calendrier ne répond pas**, ou sans JavaScript : les douze prochaines dates connues et le bouton « Ouvrir le
-  calendrier ». Les liens du site mènent alors à l'adresse de l'outil.
+## Le chemin des dates
+
+1. La commission clique sur « Publier le calendrier » dans l'outil.
+2. L'outil envoie les données au site : `POST /wp-json/lnb/v1/calendrier`.
+3. Le site vérifie la clé et le contenu, puis garde le tout (option `lnb_calendrier`). Un envoi refusé ou incomplet laisse le
+   calendrier précédent, et l'outil propose « Envoyer à nouveau ».
+
+Seules des données déjà publiques sont envoyées : dates, clubs, noms des joueurs et compétitions. Ni licence, ni mail, ni
+téléphone.
+
+## La clé
+
+Une même clé d'au moins 32 caractères, tirée au hasard, écrite aux deux endroits et nulle part ailleurs :
+
+- sur le site, dans `wp-config.php` : `define( 'LNB_CALENDRIER_CLE', '…' );` ;
+- là où tourne l'outil : `LNB_WP_PUBLISH_KEY`, avec l'adresse du site en https dans `LNB_WP_URL`.
+
+L'envoi porte l'heure (`X-LNB-Heure`, en secondes Unix) et une signature (`X-LNB-Signature`, HMAC-SHA256 de l'heure, d'un
+retour à la ligne et du contenu). Sont refusés : une autre clé (403), un envoi de plus de cinq minutes (403), des données
+incomplètes (422), un calendrier plus ancien que celui en ligne (409). Sans clé, le site ne reçoit rien (503).
+
+**Avant le premier envoi**, le site peut lire chaque heure le `calendar.json` d'une page publique de l'outil, si son adresse
+est réglée dans « Infos de la ligue ». Dès qu'un calendrier a été reçu, cette adresse ne sert plus.
+
+## Adresses
+
+| Adresse | Page |
+| --- | --- |
+| `/calendrier/` | Toute la saison |
+| `/calendrier/joueur/`, `/calendrier/joueur/<nom>/` | Chercher un joueur, ses dates |
+| `/calendrier/club/`, `/calendrier/club/<nom>/` | Chercher un club, ce qu'il reçoit |
+| `/calendrier/date/<date>/` | Une date : lieu, poules, joueurs, règle |
+| `/calendrier/agenda/<agenda>.ics` | Agenda à suivre : la saison, un joueur, un club, une date |
+| `/calendrier/snooker/` | La vue Snooker |
+
+`lnb_core_adresse_calendrier()` écrit ces liens, avec `?page_id=23&lnb_vue=…` si les permaliens sont simples. Les pages d'un
+joueur et d'une date ne sont pas proposées aux moteurs de recherche.
+
+## Les fichiers de LNB Core
+
+- `calendrier-donnees.php` : réception, signature, contrôle des champs.
+- `calendrier.php` : lecture (dates d'un joueur, d'un club, prochaines dates), adresses, recherche d'un nom.
+- `calendrier-page.php` : la page et ses vues, filtres, changements, fiche d'une date.
+- `calendrier-agenda.php` : les agendas `.ics`.
+
+La page est complète sans JavaScript. `cases.js` accorde les listes à cocher entre elles, `joueurs.js` propose les noms.
+
+Sont conservées de la page publique de l'outil : les trois vues, les filtres, les changements annoncés pendant une semaine, la
+prochaine date, la fiche d'une date et l'abonnement. La page publique de l'outil reste en place tant que celle-ci n'est pas
+validée.
+
+## Format des données
+
+C'est le `calendar.json` de l'outil (`src/lnb_calendar/site.py`). Le site ne garde que les champs qu'il connaît
+(`lnb_core_calendrier_nettoyer()`) : `season`, `zone`, `published_at`, `fixtures` (dates de la ligue), `official` (FFB, CEB,
+UMB), `clubs`, `players`, `changes`, `entrants`. Un nouveau champ de l'outil s'ajoute à cette fonction pour être montré.
+
+L'aperçu montre une saison et des joueurs inventés (`playground/apercu.php`).
 
 ## La vue Snooker
 
 En haut de la page, le choix « Carambole / Snooker » : `/calendrier/` et `/calendrier/snooker/`. Il reste sous l'en-tête quand
-la page défile, car le calendrier de carambole s'ouvre sur le mois en cours.
+la page défile.
 
 - **Source** : la page CueScore de la ligue (https://cuescore.com/normandie). L'agenda Google de la page Snooker porte une
   adresse d'agenda importé : il recopie sans doute lui-même CueScore.
@@ -25,15 +75,3 @@ la page défile, car le calendrier de carambole s'ouvre sur le mois en cours.
   nomme.
 - **Si CueScore ne répond pas** ou change sa page : la dernière liste reste, et le tableau de bord le signale après un jour.
   CueScore n'offre pas de fichier fait pour cela : c'est sa page qui est lue.
-
-## Messages échangés
-
-Le cadre dit (`lnb: 'calendar'`) : `height`, sa hauteur ; `view`, `detail` et `filters`, la vue affichée, si une date est
-ouverte et le nombre de filtres ; `scroll` et `opening`, où amener la page ; `panel`, si un panneau est ouvert ; `failed`,
-si les dates n'ont pas pu être lues.
-
-Le site dit (`lnb: 'site'`) : `top` et `height`, la partie du cadre visible sous l'en-tête ; `filter`, quand on appuie sur
-« Filtrer » (la barre, sur téléphone, appartient au site).
-
-L'outil n'a pas à autoriser le site : il accepte d'être affiché dans un cadre. S'il reçoit un jour un en-tête
-`X-Frame-Options` ou `frame-ancestors`, y ajouter l'adresse du site.

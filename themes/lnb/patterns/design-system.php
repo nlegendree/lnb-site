@@ -121,6 +121,32 @@ echo lnb_section(
 	lnb_titre( __( 'Choix entre deux vues', 'lnb' ) ),
 	'<!-- wp:html --><div class="lnb-choix"><a href="#carambole" aria-current="page">' . esc_html__( 'Carambole', 'lnb' ) . '</a><a href="#snooker">' . esc_html__( 'Snooker', 'lnb' ) . '</a></div><!-- /wp:html -->'
 );
+if ( function_exists( 'lnb_core_choix_multiple' ) ) {
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : onglets', 'lnb' ) ),
+		'<!-- wp:html -->' . lnb_core_calendrier_onglets( 'saison', false ) . '<!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Liste à cocher', 'lnb' ) ),
+		lnb_texte( __( 'Fermée, elle résume le choix. Rien ne change avant « Afficher ».', 'lnb' ) ),
+		'<!-- wp:html --><form class="lnb-filtres">' . lnb_core_choix_multiple(
+			'exemple',
+			__( 'Mode de jeu', 'lnb' ),
+			__( 'Tous les modes', 'lnb' ),
+			__( 'modes', 'lnb' ),
+			array(
+				'libre'    => 'Libre',
+				'cadre'    => 'Cadre',
+				'3-bandes' => '3 Bandes',
+			),
+			array( 'libre', 'cadre' )
+		) . '</form><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : prochaine date', 'lnb' ) ),
+		'<!-- wp:html --><section class="lnb-prochaine"><a href="#prochaine"><span class="lnb-prochaine-jour">' . esc_html__( 'Sam. 9 janvier', 'lnb' ) . '</span><span><strong>' . esc_html__( 'Libre R2, Tour 2', 'lnb' ) . '</strong><span>' . esc_html__( 'Ville du club, 2 poules de 4', 'lnb' ) . '</span></span></a></section><!-- /wp:html -->'
+	);
+}
 echo lnb_section(
 	lnb_titre( __( 'Documents', 'lnb' ) ),
 	lnb_bloc( 'lnb/documents', array( 'exemple' => true ) )
