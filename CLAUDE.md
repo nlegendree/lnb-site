@@ -65,6 +65,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Administration simplifiée (`includes/simplification.php`, `includes/tableau-de-bord.php`) pour tout compte sans
   `manage_options`, au strict minimum : articles, clubs, comité directeur, infos de la ligue. On masque, on ne supprime
   pas. Une page nouvelle s'ajoute à `lnb_core_pages_du_site()`. Mode d'emploi : `docs/guide-de-la-redaction.md`.
+- Mise en place du vrai site (`includes/reprise.php`, écran dans Outils, `wp lnb reprise`) : pose le contenu de
+  `donnees/reprise.json`, écrit par `tools/export/reprise.mjs` à partir de `content.xml`. À relancer après `to-wxr.mjs`.
+  Toujours réversible. Le formulaire de contact est `donnees/formulaire.txt`, pour l'aperçu comme pour le vrai site.
 - L'adresse du calendrier et celle de la commission sont des réglages. Calendrier injoignable ou sans date : le bloc
   « Prochaines dates » ne s'affiche pas.
 

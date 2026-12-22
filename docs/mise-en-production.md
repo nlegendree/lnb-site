@@ -17,8 +17,12 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    WordPress 7.1 et PHP 8.1. Désactiver d'abord les extensions qui ne servent plus.
 4. **Installer** Twenty Twenty-Five, puis les deux ZIP de `tools/paquets.sh` (thème LNB, extension LNB Core), et
    Contact Form 7.
-5. **Mettre en place les pages** : compositions `lnb/...-contenu` dans les pages existantes, pages nouvelles, clubs,
-   formulaire de contact. Le script de reprise reste à écrire ; l'aperçu le fait aujourd'hui dans le blueprint.
+5. **Mettre en place le contenu** : Outils > Mise en place du site (ou `wp lnb reprise --essai`, puis `wp lnb reprise`).
+   L'écran liste d'abord ce qui va changer, puis pose les pages, les articles mis en forme, les 22 clubs, le formulaire
+   et les réglages. Rien n'est supprimé, et « Remettre le site comme avant » annule tout. Essayé le 22 décembre 2026
+   sur une copie du contenu public du site actuel (28 pages, 81 articles), aller et retour. Juste avant, refaire le
+   relevé (`export.mjs`, `to-wxr.mjs`, `reprise.mjs`) : un article modifié depuis le relevé est laissé tel quel.
+   Ensuite, vérifier le destinataire du formulaire (par défaut, l'adresse de l'administrateur du site).
    La liste « objet » du formulaire garde les libellés et les options `default:get first_as_label` de l'aperçu : les liens
    du site choisissent l'objet. Sur la page Snooker, remplacer les deux liens de courrier par
    `/contact/?objet=Snooker#formulaire`.
