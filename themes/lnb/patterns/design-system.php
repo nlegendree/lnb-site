@@ -127,3 +127,12 @@ echo lnb_bande(
 	lnb_titre( __( 'Texte sur une photo', 'lnb' ) ),
 	lnb_texte( __( 'Un voile marine garde le texte lisible.', 'lnb' ) )
 );
+echo lnb_section(
+	lnb_titre( __( 'Fenêtre de cookies', 'lnb' ) ),
+	lnb_texte( __( 'Elle s’ouvre à la première visite. Refuser et accepter ont le même poids.', 'lnb' ) ),
+	'<!-- wp:html --><div class="wp-block-button"><a class="lnb-gerer-cookies wp-block-button__link wp-element-button" href="#cookies" role="button">' . esc_html__( 'Ouvrir la fenêtre', 'lnb' ) . '</a></div><ul class="lnb-cookies-etat" hidden></ul><!-- /wp:html -->'
+);
+echo lnb_section(
+	lnb_titre( __( 'Contenu d’un autre site, avant accord', 'lnb' ) ),
+	lnb_service( 'google-plans', 'https://maps.google.com/maps?q=Billard%20Club%20Maromme&output=embed', __( 'Plan : Maromme', 'lnb' ) )
+);

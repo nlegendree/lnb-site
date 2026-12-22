@@ -243,26 +243,34 @@ function lnb_instances(): string {
 }
 
 /**
- * Contenu d'un autre site (agenda Google) : rien n'est demandé à ce site avant l'accord de l'internaute
- * (assets/js/service.js). Le lien reste toujours là, et suffit sans JavaScript.
+ * Contenu d'un autre site, affiché seulement après accord (assets/js/cookies.js) ; à côté, un lien pour l'ouvrir chez lui.
  *
- * @param string $service Nom court du service, gardé avec le choix.
+ * @param string $service Clé de lnb_services().
  * @param string $url     Adresse du contenu.
  * @param string $titre   Titre du cadre, pour les lecteurs d'écran.
- * @param string $phrase  Ce que l'accord change.
- * @param string $afficher Libellé du bouton d'accord.
- * @param string $ouvrir  Libellé du lien.
  */
-function lnb_service( string $service, string $url, string $titre, string $phrase, string $afficher, string $ouvrir ): string {
-	return "<!-- wp:html -->\n" . sprintf(
-		'<div class="lnb-service" data-lnb-service="%1$s" data-lnb-src="%2$s" data-lnb-titre="%3$s"><div class="lnb-service-cadre" hidden><p>%4$s</p><button type="button" class="wp-element-button">%5$s</button></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button lnb-ico lnb-ico-calendrier" href="%2$s">%6$s</a></div></div>',
+function lnb_service( string $service, string $url, string $titre ): string {
+	return "<!-- wp:html -->\n" . lnb_cadre_service( $service, $url, $titre ) . "\n<!-- /wp:html -->\n";
+}
+
+/**
+ * Le même, sans bloc autour.
+ *
+ * @param string $service Clé de lnb_services().
+ * @param string $url     Adresse du contenu.
+ * @param string $titre   Titre du cadre.
+ */
+function lnb_cadre_service( string $service, string $url, string $titre ): string {
+	$textes = lnb_services()[ $service ];
+	return sprintf(
+		'<div class="lnb-service" data-lnb-service="%1$s" data-lnb-src="%2$s" data-lnb-titre="%3$s"><div class="lnb-service-cadre" hidden><p>%4$s</p><button type="button" class="wp-element-button">%5$s</button></div><p class="lnb-lien-fort"><a href="%2$s">%6$s</a></p></div>',
 		esc_attr( $service ),
 		esc_url( $url ),
 		esc_attr( $titre ),
-		esc_html( $phrase ),
-		esc_html( $afficher ),
-		esc_html( $ouvrir )
-	) . "\n<!-- /wp:html -->\n";
+		esc_html( $textes['phrase'] ),
+		esc_html( $textes['afficher'] ),
+		esc_html( $textes['ouvrir'] )
+	);
 }
 
 /**

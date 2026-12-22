@@ -20,6 +20,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Réglages visuels **d'abord dans `theme.json`**, CSS ensuite. Couleurs, polices et espacements sont ceux du design
   system de `lnb-calendar` (`DESIGN.md`) : le site et le calendrier doivent se ressembler.
 - Polices hébergées dans `assets/fonts`, aucun appel à un service tiers sans accord de l'internaute.
+- Cookies : la fenêtre (`assets/js/cookies.js`, services dans `lnb_services()`) s'ouvre à la première visite, choix gardé six
+  mois, rouvert par tout lien de classe `lnb-gerer-cookies`. Un cadre d'un autre site passe par `lnb_service()` ;
+  `lnb_proteger_cadres()` retient ceux des articles et d'Elementor. Un nouveau service s'ajoute à `lnb_services()`.
 - Tout nouvel élément est ajouté à la page `/design-system/` (composition `lnb/design-system`).
 - Noms en français dans le code, comme au BCS. Préfixes : `lnb_` (PHP), `lnb/` (compositions et blocs), `lnb-` (CSS).
   Domaines de traduction : `lnb` et `lnb-core`.

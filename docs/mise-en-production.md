@@ -55,6 +55,8 @@ réponses simulées seulement.
 
 - **Page Snooker** : ne pas la remplacer. La page actuelle, faite avec Elementor, reste en place et son responsable la
   modifie comme avant. L'aperçu en montre une copie. Garder l'extension Elementor active.
+- **Cookies** : la fenêtre du thème retient l'agenda, les plans et les vidéos jusqu'à l'accord. Vérifier, une fois en ligne,
+  qu'aucune demande ne part vers Google avant ce choix, et ne pas installer une autre extension de cookies.
 - **Documents d'archives** : les 68 fichiers restent dans la médiathèque de WordPress. Ne pas les supprimer.
 - **Articles** : 77 articles sur 81 sont repris (les 4 autres sont vides). Les coordonnées personnelles sont retirées des
   textes, et deux affiches qui en portent ne sont pas affichées (`tools/export/tri.json`). Toutes les autres photos sont

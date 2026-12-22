@@ -32,7 +32,7 @@ $lnb_colonnes = array(
 $lnb_mentions = array(
 	lnb_url( 'mentions' )            => __( 'Mentions légales', 'lnb' ),
 	lnb_url( 'mentions' ) . '#donnees' => __( 'Données personnelles', 'lnb' ),
-	lnb_url( 'cookies' )             => __( 'Cookies', 'lnb' ),
+	lnb_url( 'cookies' )             => __( 'Politique de cookies', 'lnb' ),
 	lnb_url( 'plan' )                => __( 'Plan du site', 'lnb' ),
 );
 // Une adresse qui n'est pas renseignée (Facebook, espace ligue) ne s'affiche pas.
@@ -72,6 +72,7 @@ $lnb_espace   = lnb_adresse_espace();
 			<?php foreach ( $lnb_mentions as $lnb_adresse => $lnb_libelle ) : ?>
 			<li><a href="<?php echo esc_url( $lnb_adresse ); ?>"><?php echo esc_html( $lnb_libelle ); ?></a></li>
 			<?php endforeach; ?>
+			<li><a class="lnb-gerer-cookies" href="<?php echo esc_url( lnb_url( 'cookies' ) ); ?>"><?php esc_html_e( 'Gérer les cookies', 'lnb' ); ?></a></li>
 			<?php if ( '' !== $lnb_espace ) : ?>
 			<li><a class="lnb-pied-espace lnb-ico lnb-ico-cadenas" href="<?php echo esc_url( $lnb_espace ); ?>"><?php esc_html_e( 'Espace ligue', 'lnb' ); ?></a></li>
 			<?php endif; ?>
