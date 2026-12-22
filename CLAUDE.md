@@ -44,6 +44,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   `playground/snooker.html`, styles limités à `.lnb-copie`. En production, la page existante reste en place.
 - `clubs` (13) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles `page-13.html` et
   `page-69.html`. `calendrier` (23) a aussi son modèle, `page-23.html`.
+- Photo en arrière-plan : classe `lnb-sur-photo` (voile marine, texte blanc), première section de l'accueil, bande `'photo'`,
+  bandeaux de Clubs, Formation et La ligue (`lnb_photo_bandeau()`). Photos prises en Normandie, sans visage reconnaissable,
+  source notée dans `docs/photos.md`.
 - Une rangée de cartes (publications, étapes) défile sur téléphone : classe `lnb-carrousel`, module `carrousel.js`.
 
 ## Extension LNB Core
@@ -90,4 +93,5 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Sur une nouvelle branche ou après une modification du blueprint : `node tools/playground/set-branch.mjs`. Ce script
   écrit `playground/apercu-visiteur.json`, `playground/apercu-redaction.json` et les liens du README : ne pas les modifier à la main.
 - Vérifier avant chaque envoi avec `node tools/playground/local.mjs`, à 1 440 px et 390 px.
-- Les images restent à leur adresse d'origine sur billardnormandie.fr ; `playground/apercu.php` ne sert qu'à l'aperçu.
+- Les images du contenu restent à leur adresse d'origine sur billardnormandie.fr (seules les photos des bandeaux sont dans le
+  thème) ; `playground/apercu.php` ne sert qu'à l'aperçu.

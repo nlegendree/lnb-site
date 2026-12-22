@@ -139,6 +139,55 @@ function lnb_pages(): array {
 }
 
 /**
+ * Adresse d'une photo du thème (assets/images/photos, sources dans docs/photos.md).
+ *
+ * @param string $nom Nom du fichier, sans l'extension.
+ */
+function lnb_photo( string $nom ): string {
+	return get_theme_file_uri( "assets/images/photos/$nom.webp" );
+}
+
+/**
+ * Photo en arrière-plan du bandeau d'une page : son image mise en avant si elle est assez grande, sinon celle du thème.
+ *
+ * @param int $id Page.
+ * @return string Balise de l'image, ou rien.
+ */
+function lnb_photo_bandeau( int $id ): string {
+	$image = (int) get_post_thumbnail_id( $id );
+	$large = $image ? wp_get_attachment_image_src( $image, 'full' ) : false;
+	if ( $large && $large[1] >= 1600 ) {
+		return wp_get_attachment_image( $image, '2048x2048', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '100vw' ) );
+	}
+	$photos = array(
+		13  => 'salle-saint-marcel',
+		38  => 'table-bernay',
+		546 => 'stage-cany',
+	);
+	return isset( $photos[ $id ] ) ? '<img src="' . esc_url( lnb_photo( $photos[ $id ] ) ) . '" alt="" fetchpriority="high">' : '';
+}
+
+/**
+ * Pose cette photo derrière le bandeau d'une page (celui du thème, ou celui de la page Clubs).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function lnb_bandeau_sur_photo( $html ) {
+	if ( ! is_string( $html ) || ! is_page() || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
+		return $html;
+	}
+	$photo = lnb_photo_bandeau( (int) get_queried_object_id() );
+	return '' === $photo ? $html : (string) preg_replace_callback(
+		'/<section class="([^"]*\blnb-bandeau\b[^"]*)"([^>]*)>/',
+		static fn( array $m ): string => '<section class="' . $m[1] . ' lnb-sur-photo"' . $m[2] . '><figure class="lnb-bandeau-photo">' . $photo . '</figure>',
+		$html,
+		1
+	);
+}
+add_filter( 'render_block_core/group', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/clubs', 'lnb_bandeau_sur_photo' );
+
+/**
  * ID d'une page publiée, ou 0.
  *
  * @param string $cle Clé de lnb_pages().

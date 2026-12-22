@@ -124,11 +124,12 @@ function lnb_a_confirmer( string $quoi ): string {
 /**
  * Bande de l'accueil : fond sur toute la largeur, contenu dans la colonne. Ses textes se modifient.
  *
- * @param string $fond     « page », « blanc » ou « teinte ».
+ * @param string $fond     « page », « blanc », « teinte » ou « photo » (le premier bloc est alors l'image, classe
+ *                         lnb-bandeau-photo).
  * @param string ...$blocs Blocs.
  */
 function lnb_bande( string $fond, string ...$blocs ): string {
-	$classe = 'lnb-bande lnb-bande-' . $fond;
+	$classe = 'lnb-bande lnb-bande-' . $fond . ( 'photo' === $fond ? ' lnb-sur-photo' : '' );
 	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"$classe\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group $classe\"><!-- wp:group {\"className\":\"lnb-colonne\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-colonne\">"
 		. trim( implode( '', $blocs ) ) . "</div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n";
 }

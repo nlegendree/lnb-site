@@ -117,3 +117,9 @@ echo lnb_section(
 	lnb_titre( __( 'Documents', 'lnb' ) ),
 	lnb_bloc( 'lnb/documents', array( 'exemple' => true ) )
 );
+echo lnb_bande(
+	'photo',
+	lnb_image( lnb_photo( 'eleve-saint-marcel' ), '', 'lnb-bandeau-photo' ),
+	lnb_titre( __( 'Texte sur une photo', 'lnb' ) ),
+	lnb_texte( __( 'Un voile marine garde le texte lisible.', 'lnb' ) )
+);
