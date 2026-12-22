@@ -37,6 +37,9 @@ function lnb_core_a_completer(): array {
 	if ( '' === lnb_core_info( 'email' ) && current_user_can( 'edit_others_pages' ) ) {
 		$lignes[] = array( __( 'Infos de la ligue', 'lnb-core' ), __( 'e-mail de la ligue', 'lnb-core' ), admin_url( 'admin.php?page=lnb-infos' ) );
 	}
+	if ( '' === lnb_core_email_stages() && lnb_core_stages_a_venir() && current_user_can( 'edit_others_pages' ) ) {
+		$lignes[] = array( __( 'Stages', 'lnb-core' ), __( 'e-mail où écrire pour annuler', 'lnb-core' ), admin_url( 'admin.php?page=lnb-infos' ) );
+	}
 	foreach ( lnb_core_clubs() as $club ) {
 		$manque = lnb_core_manques_club( $club );
 		if ( $manque && current_user_can( 'edit_post', $club['id'] ) ) {
@@ -118,7 +121,7 @@ add_action( 'wp_dashboard_setup', 'lnb_core_poser_tableau_de_bord', 999 );
  */
 function lnb_core_styles_admin( string $page ): void {
 	$ecran = get_current_screen();
-	if ( 'index.php' !== $page && 'toplevel_page_lnb-infos' !== $page && ! in_array( $ecran->post_type ?? '', array( 'lnb_club', 'page' ), true ) ) {
+	if ( 'index.php' !== $page && 'toplevel_page_lnb-infos' !== $page && ! in_array( $ecran->post_type ?? '', array( 'lnb_club', 'lnb_stage', 'lnb_formateur', 'page' ), true ) ) {
 		return;
 	}
 	wp_enqueue_style( 'lnb-core-admin', LNB_CORE_URL . 'assets/admin.css', array(), LNB_CORE_VERSION );
@@ -187,7 +190,7 @@ function lnb_core_lignes_admin( array $lignes ): void {
  */
 function lnb_core_pages_a_changer(): array {
 	return array(
-		546  => array( 'welcome-learn-more', __( 'Chaque saison : les stages, les formations et l’arbitrage.', 'lnb-core' ) ),
+		546  => array( 'welcome-learn-more', __( 'Chaque saison : les formations et l’arbitrage. Les stages s’y affichent tout seuls.', 'lnb-core' ) ),
 		7    => array( 'admin-home', __( 'De temps en temps : la photo et les textes. Le reste se met à jour tout seul.', 'lnb-core' ) ),
 		11   => array( 'groups', __( 'Après une élection : les noms, les fonctions et les photos.', 'lnb-core' ) ),
 		2298 => array( 'awards', __( 'Chaque saison : les liens vers les classements.', 'lnb-core' ) ),
@@ -232,6 +235,7 @@ function lnb_core_tableau_de_bord(): void {
 	echo '<p class="lnb-voir-site"><a class="button" href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Voir le site', 'lnb-core' ) . '</a></p><div class="lnb-tuiles">';
 	lnb_core_tuile( admin_url( 'post-new.php' ), 'edit', __( 'Écrire un article', 'lnb-core' ), __( 'Une actualité, avec une photo', 'lnb-core' ), true );
 	if ( current_user_can( 'edit_others_posts' ) ) {
+		lnb_core_tuile( admin_url( 'post-new.php?post_type=lnb_stage' ), 'welcome-learn-more', __( 'Ajouter un stage', 'lnb-core' ), __( 'Date, places, formateur', 'lnb-core' ) );
 		lnb_core_tuile( admin_url( 'edit.php?post_type=lnb_club' ), 'location', __( 'Mettre à jour un club', 'lnb-core' ), __( 'Salle, billards, contact du club', 'lnb-core' ) );
 	}
 	if ( current_user_can( 'edit_others_pages' ) ) {
@@ -239,6 +243,13 @@ function lnb_core_tableau_de_bord(): void {
 		lnb_core_tuile( admin_url( 'admin.php?page=lnb-infos' ), 'email', __( 'Infos de la ligue', 'lnb-core' ), __( 'E-mail, Facebook, adresse du calendrier', 'lnb-core' ) );
 	}
 	echo '</div>';
+
+	$stages = current_user_can( 'edit_others_posts' ) ? lnb_core_lignes_stages() : array();
+	if ( $stages ) {
+		echo '<h3>' . esc_html__( 'Les prochains stages', 'lnb-core' ) . '</h3>';
+		lnb_core_lignes_admin( $stages );
+		echo '<p class="lnb-suite"><a class="button" href="' . esc_url( admin_url( 'edit.php?post_type=lnb_stage' ) ) . '">' . esc_html__( 'Tous les stages', 'lnb-core' ) . '</a></p>';
+	}
 
 	$manques = lnb_core_a_completer();
 	if ( $manques ) {

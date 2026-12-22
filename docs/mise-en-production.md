@@ -28,8 +28,11 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    `/contact/?objet=Snooker#formulaire`.
 6. **Régler** l'adresse du calendrier et de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
-8. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.
-9. **Mettre en ligne**, en gardant l'ancienne version prête à être remise.
+8. **Essayer une inscription à un stage** : écrire l'« E-mail des stages » dans Infos de la ligue, s'inscrire, vérifier que les
+   deux mails arrivent (et pas dans les indésirables), puis retirer l'inscription. Prévoir un compte « Éditeur » pour la
+   personne qui tient les stages : les autres rôles n'y ont pas accès.
+9. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.
+10. **Mettre en ligne**, en gardant l'ancienne version prête à être remise.
 
 ## Facebook et Google Drive
 

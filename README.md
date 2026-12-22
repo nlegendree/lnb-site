@@ -11,19 +11,19 @@ enregistré.
 **Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
 
 <!-- apercu-visiteur -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/apercu-visiteur.json&mode=seamless&storage=temp
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/apercu-visiteur.json&mode=seamless&storage=temp
 <!-- /apercu-visiteur -->
 
 **Pour la personne qui met le site à jour** : l'administration simplifiée ([mode d'emploi](docs/guide-de-la-redaction.md)).
 
 <!-- apercu-redaction -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/apercu-redaction.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/apercu-redaction.json
 <!-- /apercu-redaction -->
 
 **Pour le webmestre** : le même site, avec l'administration de WordPress.
 
 <!-- apercu -->
-https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/blueprint.json
+https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/blueprint.json
 <!-- /apercu -->
 
 Le **design system** (couleurs, boutons, cartes, listes) se voit à l'adresse `/design-system/` de l'aperçu.
@@ -45,7 +45,7 @@ modification, l'ancienne version peut rester cinq minutes.
 
 ```
 themes/lnb/          Thème enfant de Twenty Twenty-Five (thème à blocs, sans étape de build)
-plugins/lnb-core/    Extension : clubs, prochaines dates du calendrier, infos de la ligue, redirections
+plugins/lnb-core/    Extension : clubs, stages et inscriptions, prochaines dates du calendrier, infos de la ligue, redirections
 playground/          Aperçu : blueprints, contenu trié (content.xml, généré), clubs, images à la une
 tools/               Export et tri du site actuel, relevé des clubs, aperçu local, fichiers ZIP
 docs/                Documentation

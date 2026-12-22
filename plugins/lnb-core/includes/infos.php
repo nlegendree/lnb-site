@@ -18,6 +18,7 @@ defined( 'ABSPATH' ) || exit;
 function lnb_core_champs_infos(): array {
 	return array(
 		'email'              => array( __( 'E-mail de la ligue', 'lnb-core' ), 'email', __( 'Une adresse de la ligue, jamais celle d’une personne.', 'lnb-core' ) ),
+		'email_stages'       => array( __( 'E-mail des stages', 'lnb-core' ), 'email', __( 'Affiché sur la page de chaque stage, pour annuler. Il reçoit aussi un mail à chaque inscription. Vide : l’e-mail de la ligue, ou la page Contact.', 'lnb-core' ) ),
 		'facebook'           => array( __( 'Page Facebook', 'lnb-core' ), 'url', __( 'Adresse complète de la page.', 'lnb-core' ) ),
 		'adresse_calendrier' => array( __( 'Adresse du calendrier', 'lnb-core' ), 'url', __( 'Le calendrier public de la ligue. Le site y lit les prochaines dates.', 'lnb-core' ) ),
 		'adresse_commission' => array( __( 'Adresse de l’espace ligue', 'lnb-core' ), 'url', __( 'L’outil de la commission sportive. Vide : le lien « Espace ligue » ne s’affiche pas.', 'lnb-core' ) ),

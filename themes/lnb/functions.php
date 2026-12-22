@@ -272,7 +272,8 @@ function lnb_lien_menu( string $cle, string $libelle, array $enfants = array(), 
 }
 
 /**
- * Marque la rubrique de la page affichée : un article sous « Actualités », une fiche de club sous « Clubs ».
+ * Marque la rubrique de la page affichée : un article sous « Actualités », une fiche de club sous « Clubs »,
+ * un stage sous « Formation ».
  * Les pages et leurs sous-menus sont déjà marqués par WordPress.
  *
  * @param string $html  Rendu du bloc.
@@ -283,6 +284,7 @@ function lnb_rubrique_active( string $html, array $block ): string {
 	$rubriques = array(
 		lnb_page_id( 'actualites' ) => is_singular( 'post' ) || is_category() || is_home(),
 		lnb_page_id( 'clubs' )      => is_singular( 'lnb_club' ),
+		lnb_page_id( 'formation' )  => is_singular( 'lnb_stage' ),
 	);
 	if ( ! $id || empty( $rubriques[ $id ] ) ) {
 		return $html;
@@ -321,7 +323,8 @@ unset( $lnb_bloc );
 /* Bandeau des pages ------------------------------------------------------------------------------------------ */
 
 /**
- * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit ; pour un club, sa ville et son département.
+ * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit ; pour un club, sa ville et son département ; pour un
+ * stage, sa date.
  *
  * @param array    $args Arguments de la liaison.
  * @param WP_Block $bloc Bloc lié.
@@ -334,6 +337,10 @@ function lnb_chapeau( array $args, WP_Block $bloc ): ?string {
 	if ( 'lnb_club' === get_post_type( $id ) && function_exists( 'lnb_core_club' ) ) {
 		$club = lnb_core_club( $id );
 		return esc_html( implode( ', ', array_filter( array( $club['ville'], $club['departements'][0] ?? '' ) ) ) );
+	}
+	if ( 'lnb_stage' === get_post_type( $id ) && function_exists( 'lnb_core_stage' ) ) {
+		$stage = lnb_core_stage( $id );
+		return esc_html( ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ) );
 	}
 	$page = get_post( $id );
 	return $page && '' !== $page->post_excerpt ? esc_html( $page->post_excerpt ) : '';
