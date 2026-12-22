@@ -180,53 +180,7 @@ function lnb_core_snooker_prochains(): array {
 	return $lignes;
 }
 
-/* Page Calendrier : deux vues, chacune à son adresse ----------------------------------------------------------- */
-
-/**
- * Adresse de la vue « Snooker » : /calendrier/snooker/, ou un paramètre quand les adresses ne sont pas réécrites.
- */
-function lnb_core_adresse_snooker(): string {
-	$page = (string) get_permalink( 23 );
-	return str_contains( $page, '?' ) ? add_query_arg( 'lnb_vue', 'snooker', $page ) : trailingslashit( $page ) . 'snooker/';
-}
-
-/**
- * Reconnaît cette adresse, sans page à créer dans WordPress.
- *
- * @param WP $wp Demande en cours.
- */
-function lnb_core_snooker_demande( WP $wp ): void {
-	if ( 'publish' === get_post_status( 23 ) && get_page_uri( 23 ) . '/snooker' === trim( (string) $wp->request, '/' ) ) {
-		$wp->query_vars = array(
-			'page_id' => 23,
-			'lnb_vue' => 'snooker',
-		);
-	}
-}
-add_action( 'parse_request', 'lnb_core_snooker_demande' );
-add_filter( 'query_vars', static fn( array $vars ): array => array_merge( $vars, array( 'lnb_vue' ) ) );
-
-/**
- * La vue « Snooker » est-elle demandée ?
- */
-function lnb_core_vue_snooker(): bool {
-	return is_page( 23 ) && 'snooker' === get_query_var( 'lnb_vue' );
-}
-
-// Sans cela, WordPress ramène /calendrier/snooker/ à /calendrier/, et les moteurs de recherche ne voient qu'une page.
-add_filter( 'redirect_canonical', static fn( $adresse ) => lnb_core_vue_snooker() ? false : $adresse );
-add_filter( 'get_canonical_url', static fn( $adresse ) => lnb_core_vue_snooker() ? lnb_core_adresse_snooker() : $adresse );
-add_filter(
-	'document_title_parts',
-	static function ( array $titre ): array {
-		if ( lnb_core_vue_snooker() ) {
-			$titre['title'] = __( 'Calendrier du snooker', 'lnb-core' );
-		}
-		return $titre;
-	}
-);
-// Le texte de la page suit les tournois de snooker ; sous les dates de carambole, il ne serait pas vu.
-add_filter( 'render_block_core/post-content', static fn( $html ) => is_page( 23 ) && ! lnb_core_vue_snooker() ? '' : $html );
+/* Affichage ----------------------------------------------------------------------------------------------------- */
 
 /**
  * Choix « Carambole / Snooker », en haut de la page : deux liens, sans JavaScript.
@@ -236,13 +190,13 @@ add_filter( 'render_block_core/post-content', static fn( $html ) => is_page( 23 
 function lnb_core_choix_billard( bool $snooker ): string {
 	$vues = array(
 		array( (string) get_permalink( 23 ), __( 'Carambole', 'lnb-core' ), ! $snooker ),
-		array( lnb_core_adresse_snooker(), __( 'Snooker', 'lnb-core' ), $snooker ),
+		array( lnb_core_adresse_calendrier( 'snooker' ), __( 'Snooker', 'lnb-core' ), $snooker ),
 	);
 	$html = '';
 	foreach ( $vues as [ $url, $libelle, $actif ] ) {
 		$html .= '<a href="' . esc_url( $url ) . '"' . ( $actif ? ' aria-current="page"' : '' ) . '>' . esc_html( $libelle ) . '</a>';
 	}
-	return '<div class="lnb-choix-bande"><nav class="lnb-colonne" aria-label="' . esc_attr__( 'Type de billard', 'lnb-core' ) . '"><div class="lnb-choix">' . $html . '</div></nav></div>';
+	return '<div class="lnb-choix-bande"><nav aria-label="' . esc_attr__( 'Type de billard', 'lnb-core' ) . '"><div class="lnb-choix">' . $html . '</div></nav></div>';
 }
 
 /**

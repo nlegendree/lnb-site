@@ -72,7 +72,7 @@ function lnb_core_manques_club( array $club ): array {
 function lnb_core_etat_sources(): array {
 	$lectures = (array) get_option( 'lnb_lectures', array() );
 	$sources  = array(
-		'calendrier' => array( '' !== lnb_core_info( 'adresse_calendrier' ), __( 'L’adresse du calendrier manque dans « Infos de la ligue ».', 'lnb-core' ) ),
+		'calendrier' => array( '' !== lnb_core_info( 'adresse_calendrier' ), __( 'Pas encore reçu. Il arrive quand la commission clique sur « Publier » dans son outil.', 'lnb-core' ) ),
 		'snooker'    => array( true, '' ),
 		'drive'      => array( lnb_core_drive_regle(), __( 'Pas encore relié : les dossiers s’ouvrent dans Google Drive.', 'lnb-core' ) ),
 		'facebook'   => array( lnb_core_facebook_regle(), __( 'Facebook n’est pas encore relié : seuls les articles s’affichent.', 'lnb-core' ) ),
@@ -89,6 +89,11 @@ function lnb_core_etat_sources(): array {
 			$etats[ $cle ] = sprintf( __( 'Lu il y a %s.', 'lnb-core' ), human_time_diff( $heure ) )
 				. ( $heure < time() - DAY_IN_SECONDS ? ' ' . __( 'La source ne répond plus, prévenez l’administrateur du site.', 'lnb-core' ) : '' );
 		}
+	}
+	$recu = get_option( 'lnb_calendrier' );
+	if ( is_array( $recu ) && ! empty( $recu['heure'] ) ) {
+		/* translators: %s: durée, comme « 20 minutes ». */
+		$etats['calendrier'] = sprintf( __( 'Reçu il y a %s.', 'lnb-core' ), human_time_diff( (int) $recu['heure'] ) );
 	}
 	/* translators: %s: « Lu il y a 20 minutes. » */
 	$etats['calendrier'] .= ' ' . sprintf( __( 'Snooker : %s', 'lnb-core' ), lcfirst( $etats['snooker'] ) );

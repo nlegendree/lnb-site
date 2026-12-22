@@ -352,12 +352,7 @@ function lnb_core_bloc_club( array $attributs, string $contenu, WP_Block $bloc )
 		$dates = '<section class="lnb-club-dates"><h2>' . esc_html__( 'Prochaines dates reçues', 'lnb-core' ) . '</h2><ul class="lnb-tours lnb-tours-club">'
 			. implode( '', array_map( static fn( array $t ): string => lnb_core_ligne_tour( $t, true ), $tours ) ) . '</ul><div class="wp-block-buttons lnb-apres">'
 			. lnb_core_bouton(
-				lnb_core_adresse_calendrier(
-					array(
-						'v' => 'club',
-						'h' => $connu['id'],
-					)
-				),
+				lnb_core_adresse_calendrier( 'club', lnb_core_cle_courte( $connu['id'] ) ),
 				__( 'Toutes les dates du club', 'lnb-core' ),
 				false,
 				'calendrier'
