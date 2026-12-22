@@ -231,17 +231,7 @@ function lnb_core_bloc_dates( array $attributs ): string {
 	if ( ! $dates ) {
 		return '';
 	}
-	$jours = array();
-	foreach ( $dates as $date ) {
-		$jours[ $date['start'] . '|' . ( $date['end'] ?? '' ) ][] = $date;
-	}
-	$tete = '<div class="lnb-tours-tete" aria-hidden="true"><span>' . implode( '</span><span>', array_map( 'esc_html', array( __( 'Mode de jeu', 'lnb-core' ), __( 'Catégorie', 'lnb-core' ), __( 'Phase', 'lnb-core' ), __( 'Club recevant', 'lnb-core' ), __( 'Poules', 'lnb-core' ) ) ) ) . '</span></div>';
-	$html = '';
-	foreach ( $jours as $tours ) {
-		$html .= '<h3 class="lnb-jour">' . esc_html( lnb_core_jour( $tours[0]['start'], $tours[0]['end'] ?? '' ) ) . '</h3>' . $tete
-			. '<ul class="lnb-tours">' . implode( '', array_map( 'lnb_core_ligne_tour', $tours ) ) . '</ul>';
-		$tete  = '';
-	}
+	$html       = lnb_core_jours_de_tours( $dates, array( __( 'Mode de jeu', 'lnb-core' ), __( 'Catégorie', 'lnb-core' ), __( 'Phase', 'lnb-core' ), __( 'Club recevant', 'lnb-core' ), __( 'Poules', 'lnb-core' ) ) );
 	$calendrier = is_page( 23 ) ? '' : lnb_core_adresse_calendrier();
 	return lnb_core_bande(
 		'wp-block-lnb-prochaines-dates',
@@ -253,13 +243,39 @@ function lnb_core_bloc_dates( array $attributs ): string {
 }
 
 /**
+ * Tours rangés sous une barre par jour, avec les titres des colonnes sous la première.
+ *
+ * @param array<int, array<string, mixed>> $dates    Tours, dans l'ordre.
+ * @param string[]                         $colonnes Titres des colonnes.
+ */
+function lnb_core_jours_de_tours( array $dates, array $colonnes ): string {
+	$jours = array();
+	foreach ( $dates as $date ) {
+		$jours[ $date['start'] . '|' . ( $date['end'] ?? '' ) ][] = $date;
+	}
+	$tete = '<div class="lnb-tours-tete" aria-hidden="true"><span>' . implode( '</span><span>', array_map( 'esc_html', $colonnes ) ) . '</span></div>';
+	$html = '';
+	foreach ( $jours as $tours ) {
+		$html .= '<h3 class="lnb-jour">' . esc_html( lnb_core_jour( $tours[0]['start'], $tours[0]['end'] ?? '' ) ) . '</h3>' . $tete
+			. '<ul class="lnb-tours">' . implode( '', array_map( 'lnb_core_ligne_tour', $tours ) ) . '</ul>';
+		$tete  = '';
+	}
+	return $html;
+}
+
+/**
  * Bloc « Calendrier de la ligue » : le calendrier public dans la page (assets/js/calendrier.js du thème). S'il ne répond
- * pas, ou sans JavaScript : les prochaines dates connues et le lien vers l'outil.
+ * pas, ou sans JavaScript : les prochaines dates connues et le lien vers l'outil. Au-dessus, le choix
+ * « Carambole / Snooker » (includes/snooker.php).
  */
 function lnb_core_bloc_calendrier(): string {
+	$choix = lnb_core_choix_billard( lnb_core_vue_snooker() );
+	if ( lnb_core_vue_snooker() ) {
+		return $choix . lnb_core_bloc_snooker();
+	}
 	$adresse = lnb_core_info( 'adresse_calendrier' );
 	if ( '' === $adresse ) {
-		return '';
+		return $choix;
 	}
 	$repli = '<div class="lnb-calendrier-repli"><div class="lnb-colonne"><div class="wp-block-buttons">' . lnb_core_bouton( trailingslashit( $adresse ), __( 'Ouvrir le calendrier', 'lnb-core' ), true, 'calendrier' ) . '</div></div>'
 		. lnb_core_bloc_dates(
@@ -271,9 +287,9 @@ function lnb_core_bloc_calendrier(): string {
 			)
 		) . '</div>';
 	if ( '' === lnb_core_page_calendrier() ) {
-		return '<div class="wp-block-lnb-calendrier">' . $repli . '</div>';
+		return $choix . '<div class="wp-block-lnb-calendrier">' . $repli . '</div>';
 	}
-	return '<div class="wp-block-lnb-calendrier" data-lnb-calendrier="' . esc_url( trailingslashit( $adresse ) ) . '">'
+	return $choix . '<div class="wp-block-lnb-calendrier" data-lnb-calendrier="' . esc_url( trailingslashit( $adresse ) ) . '">'
 		. '<p class="lnb-calendrier-attente lnb-colonne" role="status">' . esc_html__( 'Chargement du calendrier…', 'lnb-core' ) . '</p>'
 		. '<div class="lnb-barre-filtre" hidden><button type="button" class="wp-element-button">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . '<span></span></button></div>'
 		. $repli . '</div>';
@@ -307,7 +323,7 @@ function lnb_core_mois_court( int $jour ): string {
 }
 
 /**
- * Ligne d'un tour : toute la ligne mène à sa fiche dans le calendrier.
+ * Ligne d'un tour : toute la ligne mène à sa fiche dans le calendrier, ou à une adresse à elle (« url »).
  *
  * @param array<string, mixed> $tour      Tour.
  * @param bool                 $avec_jour Avec le jour à gauche (fiche d'un club) plutôt que sous une barre de jour.
@@ -336,6 +352,10 @@ function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
 		esc_html( $tour['host'] ?? '' ),
 		esc_html( (string) ( $tour['poules'] ?? '' ) )
 	);
+	$url   = $tour['url'] ?? '';
+	if ( '' !== $url ) {
+		return '<li><a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'sortie', 22 ) . '</a></li>';
+	}
 	$url   = isset( $tour['rang'] ) ? lnb_core_adresse_calendrier( array( 'd' => 'f' . $tour['rang'] ) ) : '';
 	return '<li>' . ( $url ? '<a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'chevron', 22 ) . '</a>' : '<span class="lnb-tour">' . $corps . '</span>' ) . '</li>';
 }

@@ -114,6 +114,10 @@ echo lnb_section(
 	)
 );
 echo lnb_section(
+	lnb_titre( __( 'Choix entre deux vues', 'lnb' ) ),
+	'<!-- wp:html --><div class="lnb-choix"><a href="#carambole" aria-current="page">' . esc_html__( 'Carambole', 'lnb' ) . '</a><a href="#snooker">' . esc_html__( 'Snooker', 'lnb' ) . '</a></div><!-- /wp:html -->'
+);
+echo lnb_section(
 	lnb_titre( __( 'Documents', 'lnb' ) ),
 	lnb_bloc( 'lnb/documents', array( 'exemple' => true ) )
 );

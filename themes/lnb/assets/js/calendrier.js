@@ -14,6 +14,7 @@ function integrer( bloc ) {
 	const bouton = barre.querySelector( 'button' );
 	const lien = bloc.querySelector( '.lnb-calendrier-repli a' );
 	const entete = document.querySelector( '.lnb-entete-site' );
+	const choix = document.querySelector( '.lnb-choix-bande' );
 	const racine = document.documentElement;
 	const cadre = document.createElement( 'iframe' );
 	let vue = window.location.hash.slice( 1 );
@@ -29,7 +30,8 @@ function integrer( bloc ) {
 		url.searchParams.set( 'embed', '1' );
 		return url.href;
 	};
-	const bas = () => ( entete ? entete.getBoundingClientRect().bottom : 0 );
+	// Bas de ce qui reste collé en haut : l'en-tête, et le choix « Carambole / Snooker » sauf sur la fiche d'une date.
+	const bas = () => ( entete ? entete.getBoundingClientRect().bottom : 0 ) + ( choix?.offsetHeight ?? 0 );
 	const dire = ( message ) => cadre.contentWindow?.postMessage( { lnb: 'site', ...message }, base.origin );
 	const situer = () => dire( { top: bas() - cadre.getBoundingClientRect().top, height: window.innerHeight - bas() } );
 	const aller = ( y ) => {

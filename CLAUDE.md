@@ -61,6 +61,10 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   deux publications d'exemple). Jamais le cadre officiel de Facebook (Nathan, 22 décembre 2026).
 - Calendrier : la page 23 affiche le calendrier public de l'outil dans la page (bloc `lnb/calendrier`), et tout lien vers
   une date, un joueur ou un club y mène par `lnb_core_adresse_calendrier()`. Voir `docs/calendrier-dans-le-site.md`.
+- Snooker dans le calendrier : choix « Carambole / Snooker » en haut de la page 23, toujours en vue ; la vue Snooker est à
+  `/calendrier/snooker/` (`includes/snooker.php`), lue chaque heure sur la page CueScore de la ligue, une page à la fois. On
+  n'en garde que nom, jours, club et adresse, jamais les joueurs. Avant la première lecture : `donnees/tournois-snooker.json`
+  (`php tools/export/tournois.php`).
 - Archives : les fichiers de l'ancien site (`donnees/archives.json`, écrit par `tools/export/archives.mjs`) forment le
   groupe « Archives du site » de la page Documents. `assets/js/documents.js` change de dossier sans recharger la page ;
   sur ordinateur, ouvrir un groupe ferme les autres.

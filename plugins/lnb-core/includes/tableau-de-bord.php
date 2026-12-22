@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Retient l'heure de la dernière lecture réussie d'une source.
  *
- * @param string $source « calendrier », « drive » ou « facebook ».
+ * @param string $source « calendrier », « snooker », « drive » ou « facebook ».
  */
 function lnb_core_noter_lecture( string $source ): void {
 	update_option( 'lnb_lectures', array( $source => time() ) + (array) get_option( 'lnb_lectures', array() ), false );
@@ -65,7 +65,7 @@ function lnb_core_manques_club( array $club ): array {
 }
 
 /**
- * État des sources que le site relit seul (calendrier, Drive, Facebook), en clair.
+ * État des sources que le site relit seul (calendrier, snooker, Drive, Facebook), en clair.
  *
  * @return array<string, string>
  */
@@ -73,6 +73,7 @@ function lnb_core_etat_sources(): array {
 	$lectures = (array) get_option( 'lnb_lectures', array() );
 	$sources  = array(
 		'calendrier' => array( '' !== lnb_core_info( 'adresse_calendrier' ), __( 'L’adresse du calendrier manque dans « Infos de la ligue ».', 'lnb-core' ) ),
+		'snooker'    => array( true, '' ),
 		'drive'      => array( lnb_core_drive_regle(), __( 'Pas encore relié : les dossiers s’ouvrent dans Google Drive.', 'lnb-core' ) ),
 		'facebook'   => array( lnb_core_facebook_regle(), __( 'Facebook n’est pas encore relié : seuls les articles s’affichent.', 'lnb-core' ) ),
 	);
@@ -89,6 +90,8 @@ function lnb_core_etat_sources(): array {
 				. ( $heure < time() - DAY_IN_SECONDS ? ' ' . __( 'La source ne répond plus, prévenez l’administrateur du site.', 'lnb-core' ) : '' );
 		}
 	}
+	/* translators: %s: « Lu il y a 20 minutes. » */
+	$etats['calendrier'] .= ' ' . sprintf( __( 'Snooker : %s', 'lnb-core' ), lcfirst( $etats['snooker'] ) );
 	return $etats;
 }
 
@@ -202,7 +205,7 @@ function lnb_core_pages_a_changer(): array {
 function lnb_core_pages_automatiques(): array {
 	$etats = lnb_core_etat_sources();
 	$pages = array(
-		23 => array( 'calendar-alt', __( 'Calendrier', 'lnb-core' ), __( 'Vient de l’outil du calendrier.', 'lnb-core' ), 'calendrier', lnb_core_info( 'adresse_commission' ), __( 'Ouvrir l’outil', 'lnb-core' ) ),
+		23 => array( 'calendar-alt', __( 'Calendrier', 'lnb-core' ), __( 'Vient de l’outil du calendrier et, pour le snooker, de CueScore.', 'lnb-core' ), 'calendrier', lnb_core_info( 'adresse_commission' ), __( 'Ouvrir l’outil', 'lnb-core' ) ),
 		71 => array( 'megaphone', __( 'Actualités', 'lnb-core' ), __( 'Vos articles et les publications Facebook.', 'lnb-core' ), 'facebook', admin_url( 'edit.php' ), __( 'Gérer les articles', 'lnb-core' ) ),
 		69 => array( 'media-document', __( 'Documents', 'lnb-core' ), __( 'Vient du Google Drive de la ligue.', 'lnb-core' ), 'drive', '', '' ),
 		13 => array( 'location', __( 'Clubs', 'lnb-core' ), __( 'Vient des fiches des clubs.', 'lnb-core' ), '', current_user_can( 'edit_others_posts' ) ? admin_url( 'edit.php?post_type=lnb_club' ) : '', __( 'Gérer les clubs', 'lnb-core' ) ),

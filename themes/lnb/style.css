@@ -2562,6 +2562,92 @@ ul.lnb-dossiers > li + li,
 
 /* Page Calendrier : le calendrier de l'outil, dans un cadre aussi haut que son contenu ------------------------------- */
 
+.lnb-choix-bande {
+	padding-block-end: 20px;
+	background: var(--wp--preset--color--bandeau);
+}
+
+/* Le calendrier s'ouvre sur le mois en cours : le choix reste en vue, sous l'en-tête. */
+.lnb-choix-bande:has(+ [data-lnb-calendrier]) {
+	position: sticky;
+	z-index: 9;
+	top: calc(var(--lnb-entete) + var(--wp-admin--admin-bar--height, 0px));
+	padding-block: 8px;
+}
+
+/* Choix entre deux vues : des liens côte à côte, celle affichée est pleine. */
+.lnb-choix {
+	display: inline-flex;
+}
+
+.lnb-choix a {
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	min-height: 52px;
+	padding: 8px 20px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lnb-choix a:first-child {
+	border-radius: var(--wp--custom--rayon--base) 0 0 var(--wp--custom--rayon--base);
+}
+
+.lnb-choix a:last-child {
+	margin-inline-start: -1.5px;
+	border-radius: 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0;
+}
+
+.lnb-choix a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-choix a[aria-current] {
+	position: relative;
+	border-color: var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+@media (max-width: 767.98px) {
+	.lnb-choix {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.lnb-choix a {
+		min-height: 46px;
+	}
+}
+
+/* Tournois de snooker : pas de mode de jeu, et des noms de compétition plus longs. */
+.lnb-snooker .lnb-mode {
+	display: none !important;
+}
+
+@media (min-width: 1000px) {
+	.lnb-snooker .lnb-tours-tete,
+	.lnb-snooker .lnb-tours:not(.lnb-tours-club) .lnb-tour-corps {
+		grid-template-columns: minmax(280px, 1.4fr) minmax(130px, 1fr) minmax(200px, 1fr) 70px;
+	}
+
+	.lnb-snooker .lnb-tours:not(.lnb-tours-club) {
+		.lnb-tour-categorie { grid-column: 1; }
+		.lnb-tour-phase { grid-column: 2; }
+		.lnb-tour-lieu > strong { grid-column: 3; }
+		.lnb-tour-lieu > span { grid-column: 4; }
+	}
+}
+
+/* Une date ouverte dans le calendrier a son propre titre. */
+.lnb-calendrier-fiche .lnb-choix-bande {
+	display: none;
+}
+
 .wp-block-lnb-calendrier iframe {
 	display: block;
 	width: 100%;
