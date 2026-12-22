@@ -1,0 +1,20 @@
+/* Ajouts à la copie : polices hébergées ici, largeur du site actuel, services Google et photos des champions. */
+@font-face{font-family:"Roboto";font-weight:100 900;font-display:swap;src:url("../wp-content/uploads/lnb-snooker/roboto-latin.woff2") format("woff2")}
+@font-face{font-family:"Oswald";font-weight:200 700;font-display:swap;src:url("../wp-content/uploads/lnb-snooker/oswald-latin.woff2") format("woff2")}
+@font-face{font-family:"FontAwesome";font-display:block;src:url("../wp-content/uploads/lnb-snooker/fontawesome.woff2") format("woff2")}
+.lnb-copie{max-width:1080px;margin-inline:auto;overflow-wrap:break-word;background:#fff}
+@media (max-width:767px){.lnb-copie{margin-inline:-6px}}
+.lnb-copie .lnb-copie-banniere{display:block;box-sizing:border-box;width:100%;padding-inline:2.6%;background:#111}
+.lnb-copie .lnb-service{display:block;margin:0;max-width:none}
+.lnb-copie .lnb-service-cadre,.lnb-copie .lnb-service iframe{box-sizing:border-box;width:100%;height:300px;min-height:0;margin:0;border:1px solid #777}
+.lnb-copie .lnb-service-cadre{display:grid;place-content:center;justify-items:center;gap:12px;padding:16px;background:#fff;text-align:center}
+.lnb-copie .lnb-service-cadre[hidden]{display:none}
+.lnb-copie .lnb-service-cadre p{margin:0;color:#222}
+.lnb-copie .lnb-service-cadre button{min-height:48px;padding:0 20px;font-weight:700}
+.lnb-copie .elementor-image-carousel-wrapper.elementor-slick-slider .lnb-copie-carrousel{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lnb-copie .lnb-copie-carrousel>.slick-slide{display:block!important;flex:none;scroll-snap-align:start}
+.lnb-copie .lnb-carrousel__points{justify-content:center}
+.lnb-copie .lnb-carrousel__points button,.lnb-copie .lnb-carrousel__points button:is(:hover,:focus,:active){background:none}
+.lnb-copie :focus-visible{outline:3px solid #0b2350;outline-offset:2px}
+.lnb-copie .lnb-contenu p,.lnb-copie .elementor-widget-text-editor p{max-width:none!important}
+.lnb-copie .lnb-service,.lnb-copie .lnb-service *{line-height:1.5}

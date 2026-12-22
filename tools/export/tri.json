@@ -1,20 +1,42 @@
 {
-	"a_savoir": "Articles et images laissés hors de l'aperçu public. Rien n'est supprimé du site actuel : la ligue décidera article par article avant la mise en ligne.",
+	"a_savoir": "Nathan a demandé de reprendre tout le site, photos comprises (21 décembre 2026). Restent à part : les articles vides et les coordonnées personnelles.",
 	"articles_ecartes": {
-		"personnes": [116, 440, 474, 755, 878, 890, 925, 955, 996, 1005, 1039, 1044, 1058, 1074, 1105, 1111, 1122, 1174, 1324, 1341, 1365, 1382, 1409, 715],
-		"annonce_passee_avec_coordonnees": [633, 750, 906, 1171],
-		"reproduction_de_presse": [1118],
-		"vide": [1, 125, 128, 133]
+		"vide": [
+			1,
+			125,
+			128,
+			133
+		]
 	},
 	"images_ecartees": {
 		"une": {
-			"personnes": [491, 569, 662, 850, 1377],
-			"coordonnees": [765],
-			"photo_de_banque_d_images": [578, 927, 950],
-			"capture_de_carte": [651]
+			"coordonnees": [
+				750,
+				765
+			]
 		},
-		"contenu": {
-			"feuille_de_resultats_ou_texte_en_image": { "1089": [1], "1095": [1], "1099": [1], "1358": [1] }
-		}
+		"contenu": {}
+	},
+	"textes_retires": {
+		"633": [
+			"Le tout à adresser[^<]*",
+			"<a [^>]*Fiche_inscription[^>]*>[^<]*</a>"
+		],
+		"750": [
+			" au(?= auprès)",
+			" ou (par mail[^<.]*)?(?=\\.)"
+		],
+		"1074": [
+			"Il a 11 ans\\."
+		],
+		"906": [
+			" par retour de mail à :"
+		],
+		"1171": [
+			"<!-- wp:paragraph -->\\s*<p>(E-mail|Tél\\.?)\\s*:?</p>\\s*<!-- /wp:paragraph -->"
+		],
+		"1105": [
+			"<!-- wp:paragraph -->\\s*<p><a href=\"https://www\\.sfr\\.fr/mentions-legales\\.html\">I</a></p>\\s*<!-- /wp:paragraph -->"
+		]
 	}
 }

@@ -19,6 +19,9 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    Contact Form 7.
 5. **Mettre en place les pages** : compositions `lnb/...-contenu` dans les pages existantes, pages nouvelles, clubs,
    formulaire de contact. Le script de reprise reste à écrire ; l'aperçu le fait aujourd'hui dans le blueprint.
+   La liste « objet » du formulaire garde les libellés et les options `default:get first_as_label` de l'aperçu : les liens
+   du site choisissent l'objet. Sur la page Snooker, remplacer les deux liens de courrier par
+   `/contact/?objet=Snooker#formulaire`.
 6. **Régler** l'adresse du calendrier et de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
 8. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.
@@ -26,7 +29,7 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
 
 ## Facebook et Google Drive
 
-Sans ces réglages, le site marche : un bouton mène à la page Facebook, et les dossiers s'ouvrent dans Google Drive.
+Sans ces réglages, le site marche : le cadre officiel de Facebook montre les publications, après accord, et les dossiers s'ouvrent dans Google Drive.
 Avec eux, le site se met à jour seul, une fois par heure, sans rien demander aux internautes. Lecture essayée avec des
 réponses simulées seulement.
 
@@ -37,9 +40,21 @@ réponses simulées seulement.
 - Retirer du Drive public le fichier « liste des contacts » (Compétitions, Documents divers). Le site ne le montre pas,
   mais il reste lisible par toute personne qui a le lien du dossier. Le dossier « Documents divers » n'est pas proposé
   par le site tant que le Drive n'est pas relié.
-- Demander à la CEB un logo plus grand (celui du thème fait 90 px).
+- Demander son logo au comité de l'Eure (le thème écrit « CDBE 27 » à la place) et l'accord des deux comités.
 
 ## À décider avant
 
 - L'hébergement : l'outil du calendrier est en Python, que l'hébergement OVH actuel ne fait pas tourner.
 - La connexion unique entre WordPress et l'espace ligue : essayée en local, voir `docs/connexion-unique.md`.
+
+## Contenu de l'ancien site
+
+- **Page Snooker** : ne pas la remplacer. La page actuelle, faite avec Elementor, reste en place et son responsable la
+  modifie comme avant. L'aperçu en montre une copie. Garder l'extension Elementor active.
+- **Documents d'archives** : les 68 fichiers restent dans la médiathèque de WordPress. Ne pas les supprimer.
+- **Articles** : 77 articles sur 81 sont repris (les 4 autres sont vides). Les coordonnées personnelles sont retirées des
+  textes, et deux affiches qui en portent ne sont pas affichées (`tools/export/tri.json`). Toutes les autres photos sont
+  reprises, comme sur le site actuel (choix de Nathan). La ligue doit avoir l'accord des familles pour les photos
+  d'enfants.
+- **Photos d'illustration** : les articles 578, 906, 927 et 950 montrent des images de banques de photos avec leur
+  filigrane. La ligue doit vérifier qu'elle en a la licence, ou les remplacer.

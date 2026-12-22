@@ -34,8 +34,14 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Les identifiants des pages existantes sont gardés. Adresses, pages retirées et redirections : `tools/export/adresses.json`
   (voir `docs/adresses-des-pages.md`), à garder identique à `plugins/lnb-core/includes/redirections.php`.
   Un lien du thème part toujours de `lnb_url( 'clubs' )`, jamais d'une adresse écrite en dur.
+- Un lien vers le formulaire de contact donne son objet : `lnb_url_contact( 'Stage' )`, avec le libellé exact de la liste
+  « objet » du formulaire. Seuls le menu, le pied de page et les plans mènent à Contact sans objet choisi.
+- Deux boutons dans une page restent côte à côte sur téléphone : libellés courts.
 - Les maquettes S01 à S09 (page « Site » du canvas Claude Design) sont validées par Nathan (21 décembre 2026) et font
-  foi. Téléphone d'abord ; carambole d'abord, snooker ensuite. Toujours montrer les logos (Facebook, FFB, CEB, UMB).
+  foi. Téléphone d'abord ; carambole d'abord, snooker ensuite. Toujours montrer les logos (Facebook, FFB, comités). « La ligue et ses
+  instances » : la FFB et les comités départementaux qui ont un site (ni CEB ni UMB, choix de Nathan).
+- Snooker (52) : copie à l'identique de la page actuelle (demande de Nathan), faite par `tools/export/snooker.mjs` dans
+  `playground/snooker.html`, styles limités à `.lnb-copie`. En production, la page existante reste en place.
 - `clubs` (13) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles `page-13.html` et
   `page-69.html`.
 - Une rangée de cartes (publications, étapes) défile sur téléphone : classe `lnb-carrousel`, module `carrousel.js`.
@@ -46,8 +52,13 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   calendrier public), redirections. Le contenu y vit, jamais dans le thème.
 - Documents : LNB Core lit chaque heure le Google Drive de la ligue (`LNB_DRIVE_CLE`) ; sans clé, la page montre les
   dossiers, qui s'ouvrent dans Drive. Un fichier de contacts n'est jamais montré (`lnb_core_document_prive()`).
-- Actualités : dernières publications Facebook, lues chaque heure (`LNB_FACEBOOK_JETON`), photos recopiées sur le site ;
-  sans jeton, le bouton « Suivre la ligue sur Facebook » reste seul.
+- Actualités (bloc `lnb/actualites`, `includes/actualites.php`) : publications Facebook et articles du site mélangés par
+  date, sur l'accueil et la page Actualités. Facebook est lu chaque heure (`LNB_FACEBOOK_JETON`), photos recopiées sur le
+  site, anciennes publications gardées ; sans jeton (aperçu compris), le cadre officiel de Facebook (Page Plugin, comme au
+  BCS) montre les vraies publications à côté des articles, après accord (`assets/js/service.js`).
+- Archives : les fichiers de l'ancien site (`donnees/archives.json`, écrit par `tools/export/archives.mjs`) forment le
+  groupe « Archives du site » de la page Documents. `assets/js/documents.js` change de dossier sans recharger la page ;
+  sur ordinateur, ouvrir un groupe ferme les autres.
 - Clés et jetons vivent dans `wp-config.php`, jamais dans le dépôt. L'aperçu montre des exemples marqués comme inventés
   (`LNB_EXEMPLES`, posée par `playground/apercu.php`, jamais en production).
 - Espace ligue : `/espace-ligue/` (`includes/espace.php`), en service seulement avec la connexion unique.

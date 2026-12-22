@@ -20,8 +20,8 @@ echo lnb_section(
 	lnb_texte( lnb_a_confirmer( __( 'stages de la saison 2026-2027', 'lnb' ) ) ),
 	lnb_boutons(
 		array(
-			lnb_url( 'contact' ) => __( 'Demander un stage', 'lnb' ),
-			lnb_url( 'clubs' ) => __( 'Débuter dans un club', 'lnb' ),
+			lnb_url_contact( 'Stage' ) => __( 'Demander un stage', 'lnb' ),
+			lnb_url( 'clubs' ) => __( 'Trouver un club', 'lnb' ),
 		)
 	)
 );

@@ -76,7 +76,7 @@ echo lnb_section(
 			'https://sites.google.com/view/arbitrebillard/arbitre-snooker/cursus' => __( 'Devenir arbitre de snooker', 'lnb' ),
 			'https://sites.google.com/view/portail-billard-feminin/accueil' => __( 'Le billard au féminin', 'lnb' ),
 			'https://docs.google.com/forms/d/e/1FAIpQLScTzDfG_GwcpF7OKEZYgVU3lTybqVy6KHRO0RB20vPMPrfXaQ/viewform?usp=pp_url' => __( 'Former une équipe féminine : le formulaire', 'lnb' ),
-			lnb_url( 'contact' ) => __( 'Poser une question', 'lnb' ),
+			lnb_url_contact( 'Snooker' ) => __( 'Poser une question', 'lnb' ),
 		)
 	)
 );

@@ -32,6 +32,8 @@ function lnb_modules(): array {
 		'feuille'    => array(),
 		'joueurs'    => array(),
 		'service'    => array(),
+		'documents'  => array(),
+		'menu'       => array(),
 	);
 }
 
@@ -42,11 +44,13 @@ function lnb_modules(): array {
  */
 function lnb_modules_utiles( $html ) {
 	$reperes = array(
-		'lnb-carrousel'    => 'carrousel',
-		'data-lnb-liste'   => 'liste',
-		'lnb-panneau'      => 'feuille',
-		'data-lnb-joueurs' => 'joueurs',
-		'data-lnb-service' => 'service',
+		'lnb-carrousel'       => 'carrousel',
+		'data-lnb-liste'      => 'liste',
+		'lnb-panneau'         => 'feuille',
+		'data-lnb-joueurs'    => 'joueurs',
+		'data-lnb-service'    => 'service',
+		'lnb-documents-corps' => 'documents',
+		'wp-block-navigation__responsive-container-close' => 'menu',
 	);
 	foreach ( $reperes as $repere => $module ) {
 		if ( is_string( $html ) && str_contains( $html, $repere ) ) {
@@ -152,6 +156,19 @@ function lnb_page_id( string $cle ): int {
 function lnb_url( string $cle ): string {
 	$id = lnb_page_id( $cle );
 	return $id ? (string) get_permalink( $id ) : home_url( lnb_pages()[ $cle ][1] ?? '/' );
+}
+
+/**
+ * Adresse du formulaire de contact, avec l'objet déjà choisi : même libellé que dans la liste du formulaire.
+ *
+ * @param string $objet Objet ; vide, l'internaute le choisit.
+ */
+function lnb_url_contact( string $objet = '' ): string {
+	$url = lnb_url( 'contact' );
+	if ( '' !== $objet ) {
+		$url = add_query_arg( 'objet', rawurlencode( $objet ), $url );
+	}
+	return $url . '#formulaire';
 }
 
 /**
@@ -327,6 +344,21 @@ function lnb_bouton_sans_adresse( string $html, array $block ): string {
 	return 'lnb/infos' === ( $source['source'] ?? '' ) && '' === lnb_info( (string) ( $source['args']['cle'] ?? '' ) ) ? '' : $html;
 }
 add_filter( 'render_block_core/button', 'lnb_bouton_sans_adresse', 10, 2 );
+
+/**
+ * La photo principale s'affiche en tête d'un article, sauf si le texte la montre déjà.
+ *
+ * @param string $html Rendu du bloc.
+ */
+function lnb_photo_article( string $html ): string {
+	if ( '' === $html || ! is_singular( 'post' ) ) {
+		return $html;
+	}
+	$fichier = pathinfo( (string) get_post_meta( (int) get_post_thumbnail_id(), '_wp_attached_file', true ), PATHINFO_FILENAME );
+	$racine  = (string) preg_replace( '/-(?:scaled|\d)$/', '', $fichier );
+	return '' !== $racine && preg_match( '#/' . preg_quote( $racine, '#' ) . '(?:-\d)?(?:-\d+x\d+)?\.\w{3,4}#', (string) get_post_field( 'post_content', get_the_ID() ) ) ? '' : $html;
+}
+add_filter( 'render_block_core/post-featured-image', 'lnb_photo_article' );
 
 /**
  * Les liaisons du thème dans l'éditeur.

@@ -1,11 +1,11 @@
 <?php
 /**
- * Actualités : les dernières publications de la page Facebook de la ligue.
+ * Publications de la page Facebook de la ligue, montrées parmi les actualités (actualites.php).
  *
  * Le site lit la page toutes les heures, avec un jeton de la page posé dans wp-config.php :
  * define( 'LNB_FACEBOOK_JETON', '…' ), créé par un administrateur de la page. Les photos sont recopiées sur le
- * site : le navigateur d'un internaute ne demande jamais rien à Facebook. Sans jeton, il reste le bouton « Suivre
- * la ligue sur Facebook ».
+ * site : le navigateur d'un internaute ne demande jamais rien à Facebook. Sans jeton, le
+ * cadre officiel de Facebook montre les publications, après accord (comme sur le site du BCS).
  *
  * @package LNB_Core
  */
@@ -29,7 +29,7 @@ function lnb_core_facebook_relever(): void {
 		return;
 	}
 	$reponse = wp_remote_get(
-		LNB_CORE_FACEBOOK_API . '?fields=id,message,created_time,permalink_url,full_picture&limit=12',
+		LNB_CORE_FACEBOOK_API . '?fields=id,message,created_time,permalink_url,full_picture&limit=25',
 		array(
 			'timeout' => 8,
 			'headers' => array( 'Authorization' => 'Bearer ' . LNB_FACEBOOK_JETON ),
@@ -54,7 +54,13 @@ function lnb_core_facebook_relever(): void {
 			'photo' => lnb_core_facebook_photo( (string) ( $p['id'] ?? '' ), (string) ( $p['full_picture'] ?? '' ) ),
 		);
 	}
-	update_option( 'lnb_facebook', $publications, false );
+	// Facebook n'envoie que les plus récentes : les plus anciennes déjà lues restent, pour garder l'ordre des dates.
+	$debut  = $donnees['data'] ? substr( (string) ( end( $donnees['data'] )['created_time'] ?? '' ), 0, 10 ) : '';
+	$gardes = array_filter(
+		(array) get_option( 'lnb_facebook', array() ),
+		static fn( array $p ): bool => $p['date'] < $debut && ! in_array( $p['url'], array_column( $publications, 'url' ), true )
+	);
+	update_option( 'lnb_facebook', array_slice( array_merge( $publications, $gardes ), 0, 300 ), false );
 }
 add_action( 'lnb_core_facebook', 'lnb_core_facebook_relever' );
 
@@ -101,58 +107,58 @@ function lnb_core_facebook_planifier(): void {
 add_action( 'init', 'lnb_core_facebook_planifier' );
 
 /**
- * Publications inventées, pour l'aperçu et la page Design system.
+ * Publications gardées, de la plus récente à la plus ancienne ; vide sans jeton.
  *
  * @return array<int, array<string, string>>
  */
-function lnb_core_facebook_exemples(): array {
-	$adresse = lnb_core_info( 'facebook' );
-	return array_map(
-		static fn( int $jours ): array => array(
-			'date'  => wp_date( 'Y-m-d', time() - $jours * DAY_IN_SECONDS ),
-			'texte' => __( 'Ici, le début du texte de la publication, tel que la ligue l’écrit sur sa page Facebook. Il est coupé après trois lignes, et la suite se lit sur Facebook.', 'lnb-core' ),
-			'url'   => '' === $adresse ? '#exemple' : $adresse,
-			'photo' => '',
-		),
-		array( 2, 9, 16 )
-	);
+function lnb_core_facebook_publications(): array {
+	return lnb_core_facebook_regle() ? array_values( (array) get_option( 'lnb_facebook', array() ) ) : array();
 }
 
 /**
- * Bloc « Actualités Facebook » : trois cartes sur l'accueil, douze au plus sur la page Actualités.
- *
- * @param array<string, mixed> $attributs Attributs du bloc.
+ * Cadre officiel de Facebook (Page Plugin) : les publications de la page, à faire défiler. Il marche avec toute page
+ * publique, sans jeton, et ne se charge qu'après accord (assets/js/service.js du thème, qui règle sa taille).
  */
-function lnb_core_bloc_facebook( array $attributs ): string {
-	$exemple      = $attributs['exemple'] || ( lnb_core_exemples() && ! lnb_core_facebook_regle() );
-	$publications = $exemple ? lnb_core_facebook_exemples() : ( lnb_core_facebook_regle() ? (array) get_option( 'lnb_facebook', array() ) : array() );
-	$page         = lnb_core_info( 'facebook' );
-	$cartes       = '';
-	foreach ( array_slice( $publications, 0, max( 1, (int) $attributs['nombre'] ) ) as $p ) {
-		$photo   = '' === $p['photo'] ? ( $exemple ? '<span class="lnb-photo-vide">' . esc_html__( 'Photo de la publication', 'lnb-core' ) . '</span>' : '' ) : '<img src="' . esc_url( $p['photo'] ) . '" alt="" loading="lazy" decoding="async">';
-		$cartes .= sprintf(
-			'<li><a class="lnb-publication" href="%1$s" target="_blank" rel="noopener">%2$s<span class="lnb-publication-corps"><time datetime="%3$s">%4$s</time><span class="lnb-publication-texte">%5$s</span><span class="lnb-publication-suite">%6$s%7$s</span></span></a></li>',
-			esc_url( $p['url'] ),
-			$photo,
-			esc_attr( $p['date'] ),
-			esc_html( wp_date( 'j F Y', (int) strtotime( $p['date'] . ' 12:00 UTC' ) ) ),
-			esc_html( wp_trim_words( $p['texte'], 45 ) ),
-			esc_html__( 'Lire la suite sur Facebook', 'lnb-core' ),
-			lnb_core_icone( 'sortie', 18 )
-		);
-	}
-	$suivre = '' === $page ? '' : lnb_core_bouton( $page, __( 'Suivre la ligue sur Facebook', 'lnb-core' ), false, '', 'lnb-bouton-facebook' );
-	$toutes = is_home() ? '' : lnb_core_url_page( (int) get_option( 'page_for_posts' ) );
-	if ( '' === $cartes && '' === $suivre && '' === $toutes ) {
+function lnb_core_facebook_cadre(): string {
+	$adresse = lnb_core_info( 'facebook' );
+	if ( '' === $adresse ) {
 		return '';
 	}
-	return lnb_core_bande(
-		'wp-block-lnb-facebook',
-		'page',
-		(string) $attributs['titre'],
-		$suivre,
-		( $exemple && '' !== $cartes ? lnb_core_mention_exemple() : '' )
-			. ( '' === $cartes ? '' : '<ul class="lnb-publications lnb-carrousel">' . $cartes . '</ul>' )
-			. ( '' === $toutes ? '' : '<div class="wp-block-buttons lnb-apres">' . lnb_core_bouton( $toutes, __( 'Toutes les actualités', 'lnb-core' ), '' !== $cartes ) . '</div>' )
+	$src = add_query_arg(
+		array(
+			'href'                  => rawurlencode( $adresse ),
+			'tabs'                  => 'timeline',
+			'width'                 => '500',
+			'height'                => '560',
+			'small_header'          => 'true',
+			'adapt_container_width' => 'true',
+			'hide_cover'            => 'false',
+			'show_facepile'         => 'false',
+			'locale'                => 'fr_FR',
+		),
+		'https://www.facebook.com/plugins/page.php'
+	);
+	return '<div class="lnb-service lnb-service-facebook" data-lnb-service="facebook" data-lnb-src="' . esc_url( $src ) . '" data-lnb-titre="' . esc_attr__( 'Publications Facebook de la ligue', 'lnb-core' ) . '">'
+		. '<div class="lnb-service-cadre" hidden><span class="lnb-publication-facebook" aria-hidden="true"></span><p>' . esc_html__( 'Les publications de la ligue viennent de Facebook, qui dépose des cookies.', 'lnb-core' ) . '</p>'
+		. '<button type="button" class="wp-element-button">' . esc_html__( 'Afficher les publications', 'lnb-core' ) . '</button></div></div>';
+}
+
+/**
+ * Publications inventées, pour la page Design system.
+ *
+ * @param string[] $dates Dates (AAAA-MM-JJ).
+ * @return array<int, array<string, string|bool>>
+ */
+function lnb_core_facebook_exemples( array $dates ): array {
+	$adresse = lnb_core_info( 'facebook' );
+	return array_map(
+		static fn( string $date ): array => array(
+			'date'    => $date,
+			'texte'   => __( 'Ici, le début du texte de la publication, tel que la ligue l’écrit sur sa page Facebook. Il est coupé après trois lignes, et la suite se lit sur Facebook.', 'lnb-core' ),
+			'url'     => '' === $adresse ? '#exemple' : $adresse,
+			'photo'   => '',
+			'exemple' => true,
+		),
+		$dates
 	);
 }

@@ -87,21 +87,22 @@ echo lnb_section(
 		)
 	)
 );
-echo lnb_section( lnb_federations() );
+echo lnb_section( lnb_instances() );
 echo lnb_section(
 	lnb_titre( __( 'Cadre avec une action', 'lnb' ) ),
-	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url( 'contact' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )
+	lnb_appel( __( 'Écrire à la ligue', 'lnb' ), __( 'Votre message arrive à la bonne personne.', 'lnb' ), lnb_url_contact( 'Vie de la ligue' ), __( 'Formulaire de contact', 'lnb' ), 'enveloppe' )
 );
 echo lnb_section( lnb_bloc( 'lnb/mes-dates' ) );
 echo lnb_section(
 	lnb_bloc(
-		'lnb/facebook',
+		'lnb/actualites',
 		array(
-			'titre'   => __( 'Publications Facebook', 'lnb' ),
+			'titre'   => __( 'Actualités : publication Facebook', 'lnb' ),
 			'exemple' => true,
 		)
 	)
 );
+echo lnb_section( lnb_bloc( 'lnb/actualites', array( 'titre' => __( 'Actualités : cadre Facebook et articles', 'lnb' ) ) ) );
 echo lnb_section(
 	lnb_bloc(
 		'lnb/prochaines-dates',

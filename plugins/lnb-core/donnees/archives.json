@@ -1,0 +1,465 @@
+[
+	{
+		"dossier": "Assemblées générales",
+		"fichiers": [
+			{
+				"nom": "Assemblée générale 2022, Saint Nicolas d'Aliermont",
+				"fichier": "/wp-content/uploads/2022/09/AG_sept_2022.zip",
+				"taille": 7580807,
+				"date": "2022-09-25"
+			},
+			{
+				"nom": "Assemblée générale 2021, Urville Nacqueville",
+				"fichier": "/wp-content/uploads/2021/09/AG_2021.zip",
+				"taille": 19147716,
+				"date": "2021-09-14"
+			},
+			{
+				"nom": "Assemblée générale 2020, Louviers",
+				"fichier": "/wp-content/uploads/2020/09/AG_LNB_2020.zip",
+				"taille": 12432566,
+				"date": "2020-09-20"
+			},
+			{
+				"nom": "Assemblée générale 2019, Maromme",
+				"fichier": "/wp-content/uploads/2019/12/AG-LNB-sept-2019.zip",
+				"taille": 19704907,
+				"date": "2019-12-22"
+			},
+			{
+				"nom": "Assemblée générale 2018, St Marcel",
+				"fichier": "/wp-content/uploads/2019/09/Assemblee_generale_LNB_2018.zip",
+				"taille": 13068724,
+				"date": "2019-09-06"
+			},
+			{
+				"nom": "Assemblée générale 2017, Evreux",
+				"fichier": "/wp-content/uploads/2019/09/AG-LNB-SEPT-2017.zip",
+				"taille": 5591860,
+				"date": "2019-09-07"
+			}
+		]
+	},
+	{
+		"dossier": "Comptes rendus du comité directeur",
+		"fichiers": [
+			{
+				"nom": "Compte rendu du 12 mai 2023",
+				"fichier": "/wp-content/uploads/2023/05/CR_r%C3%A9union_CD_LNB-12.05.2023.docx",
+				"taille": 181915,
+				"date": "2023-05-22"
+			},
+			{
+				"nom": "Compte rendu du 27 février 2023",
+				"fichier": "/wp-content/uploads/2023/03/CR_reunion_CD-LNB_27.02.2023.pdf",
+				"taille": 267214,
+				"date": "2023-03-02"
+			},
+			{
+				"nom": "Compte rendu du 7 novembre 2022",
+				"fichier": "/wp-content/uploads/2022/11/CR-Comit%C3%A9-direction-2022-11-07.docx",
+				"taille": 143185,
+				"date": "2022-11-11"
+			},
+			{
+				"nom": "Compte rendu du 18 août 2022",
+				"fichier": "/wp-content/uploads/2022/08/CR_r%C3%A9union_CD_AOUT-2022.pdf",
+				"taille": 136802,
+				"date": "2022-08-26"
+			},
+			{
+				"nom": "Compte rendu du 1er juillet 2022",
+				"fichier": "/wp-content/uploads/2022/08/CR_r%C3%A9union_CD_JUILLET-2022.pdf",
+				"taille": 136863,
+				"date": "2022-08-05"
+			},
+			{
+				"nom": "Compte rendu du 26 avril 2022",
+				"fichier": "/wp-content/uploads/2022/05/CR_r%C3%A9union_CD_AVRIL-2022.pdf",
+				"taille": 139459,
+				"date": "2022-05-02"
+			},
+			{
+				"nom": "Compte rendu du 26 février 2022",
+				"fichier": "/wp-content/uploads/2022/03/CR_r%C3%A9union_CD_FEV-2022.pdf",
+				"taille": 210698,
+				"date": "2022-03-12"
+			},
+			{
+				"nom": "Compte rendu du 31 janvier 2022",
+				"fichier": "/wp-content/uploads/2022/02/CR_r%C3%A9union_CD_JAN-2022.pdf",
+				"taille": 147079,
+				"date": "2022-02-07"
+			},
+			{
+				"nom": "Compte rendu du 12 novembre 2021",
+				"fichier": "/wp-content/uploads/2021/11/CR_r%C3%A9union_CD_NOV-2021.pdf",
+				"taille": 219403,
+				"date": "2021-11-21"
+			},
+			{
+				"nom": "Compte rendu du 7 octobre 2021",
+				"fichier": "/wp-content/uploads/2021/10/CR_r%C3%A9union_CD_OCT-2021.pdf",
+				"taille": 141938,
+				"date": "2021-10-15"
+			},
+			{
+				"nom": "Compte rendu du 19 juin 2021",
+				"fichier": "/wp-content/uploads/2021/06/CR_r%C3%A9union_CD_19.06.2021.docx",
+				"taille": 83155,
+				"date": "2021-06-27"
+			},
+			{
+				"nom": "Compte rendu du 20 mars 2021",
+				"fichier": "/wp-content/uploads/2021/04/CR_r%C3%A9union_CD_MAR-2021.pdf",
+				"taille": 315328,
+				"date": "2021-04-14"
+			},
+			{
+				"nom": "Compte rendu du 18 décembre 2020",
+				"fichier": "/wp-content/uploads/2020/12/CR_r%C3%A9union_CD_DEC-2020.pdf",
+				"taille": 136107,
+				"date": "2020-12-20"
+			},
+			{
+				"nom": "Compte rendu du 8 octobre 2020",
+				"fichier": "/wp-content/uploads/2020/10/CR_r%C3%A9union_CD_OCT-2020.pdf",
+				"taille": 146873,
+				"date": "2020-10-14"
+			},
+			{
+				"nom": "Compte rendu du 20 février 2020",
+				"fichier": "/wp-content/uploads/2020/02/CR_CD_20022020.pdf",
+				"taille": 326431,
+				"date": "2020-02-26"
+			},
+			{
+				"nom": "Compte rendu du 11 avril 2019",
+				"fichier": "/wp-content/uploads/2019/12/CR-CD110419.pdf",
+				"taille": 38269,
+				"date": "2019-12-22"
+			},
+			{
+				"nom": "Compte rendu du 5 décembre 2019",
+				"fichier": "/wp-content/uploads/2019/12/CR-CD051219.pdf",
+				"taille": 41379,
+				"date": "2019-12-22"
+			},
+			{
+				"nom": "Compte rendu du 19 décembre 2019",
+				"fichier": "/wp-content/uploads/2019/12/CR-CD191219.pdf",
+				"taille": 40314,
+				"date": "2019-12-22"
+			}
+		]
+	},
+	{
+		"dossier": "Règlements",
+		"fichiers": [
+			{
+				"nom": "Règlement carambole 2022-2023",
+				"fichier": "/wp-content/uploads/2022/08/24-LNB-LNB-Projet-R%C3%A8glement-Carambole-2022-2023.docx",
+				"taille": 99425,
+				"date": "2022-08-26"
+			},
+			{
+				"nom": "Règlement, chapitre 5 Quilles",
+				"fichier": "/wp-content/uploads/2019/12/LNB-R%C3%A8glement-Chpt-5-Quilles-2019.docx",
+				"taille": 63303,
+				"date": "2019-12-22"
+			}
+		]
+	},
+	{
+		"dossier": "Développement et équipe technique",
+		"fichiers": [
+			{
+				"nom": "Plan de développement du billard en Normandie 2023",
+				"fichier": "/wp-content/uploads/2022/08/LNB-plan-de-d%C3%A9veloppement-du-Billard-en-Normandie-2023.pdf",
+				"taille": 240725,
+				"date": "2022-08-05"
+			},
+			{
+				"nom": "Mission de l'ETR (Equipe Technique Régionale)",
+				"fichier": "/wp-content/uploads/2020/03/MISSION-ETR-LNB.pdf",
+				"taille": 392398,
+				"date": "2020-03-11"
+			},
+			{
+				"nom": "Mission ETR annexe 1",
+				"fichier": "/wp-content/uploads/2020/03/ANNEXE-1-MISSION-ETR.pdf",
+				"taille": 409028,
+				"date": "2020-03-11"
+			},
+			{
+				"nom": "Mission ETR Annexe 2",
+				"fichier": "/wp-content/uploads/2020/03/ANNEXE-2-MISSION-ETR.pdf",
+				"taille": 492054,
+				"date": "2020-03-11"
+			},
+			{
+				"nom": "Projet de développement, planning (Excel)",
+				"fichier": "/wp-content/uploads/2020/03/LNB-PROJET-Calendrier-developpement-Billard-Normand-2020-2024.xlsx",
+				"taille": 74687,
+				"date": "2020-03-11"
+			},
+			{
+				"nom": "Appel à candidature",
+				"fichier": "/wp-content/uploads/2020/03/Appel_%C3%A0_candidature-LNB.pdf",
+				"taille": 500118,
+				"date": "2020-03-11"
+			}
+		]
+	},
+	{
+		"dossier": "Défraiements",
+		"fichiers": [
+			{
+				"nom": "Fiche de défraiement",
+				"fichier": "/wp-content/uploads/2021/11/LNB-Fiche-de-d%C3%A9fraiement-maj-2021-10-27.xlsx",
+				"taille": 14825,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "Barème des défraiements LNB (maj 08 2022)",
+				"fichier": "/wp-content/uploads/2022/08/LNB-Bar%C3%A8me-des-d%C3%A9fraiements-01-09-2022.xlsx",
+				"taille": 31054,
+				"date": "2022-08-26"
+			}
+		]
+	},
+	{
+		"dossier": "Prévention des violences",
+		"fichiers": [
+			{
+				"nom": "Prévention contre les violences sexuelles",
+				"fichier": "/wp-content/uploads/2020/03/conventionviolencessexsport_plaket.pdf",
+				"taille": 81847,
+				"date": "2020-03-11"
+			}
+		]
+	},
+	{
+		"dossier": "Mesures sanitaires, 2021 et 2022",
+		"fichiers": [
+			{
+				"nom": "Mesures sanitaires au 26 novembre 2021",
+				"fichier": "/wp-content/uploads/2021/11/Tableau_Mesures_Sanitaires_26nov20211.pdf",
+				"taille": 58079,
+				"date": "2021-11-29"
+			},
+			{
+				"nom": "Communiqué de presse du 26/11/2021",
+				"fichier": "/wp-content/uploads/2021/11/CP-Mesures-sanitaires-pour-le-Sport-26-11-20211.pdf",
+				"taille": 590188,
+				"date": "2021-11-29"
+			},
+			{
+				"nom": "Mesures sanitaires au 07/12/2021",
+				"fichier": "/wp-content/uploads/2021/12/TableauSanitaire7dec21.pdf",
+				"taille": 59855,
+				"date": "2021-12-10"
+			},
+			{
+				"nom": "Mesures sanitaires au 14/12/2021",
+				"fichier": "/wp-content/uploads/2021/12/Tableau-Sanitaire-14d%C3%A9c21.pdf",
+				"taille": 63866,
+				"date": "2021-12-16"
+			},
+			{
+				"nom": "Mesures sanitaires 03/01 au 24/01/2022",
+				"fichier": "/wp-content/uploads/2022/01/TableauSanitaireSPORT3jan22.pdf",
+				"taille": 67676,
+				"date": "2022-01-03"
+			}
+		]
+	},
+	{
+		"dossier": "Feuilles de match, 2020 à 2022",
+		"fichiers": [
+			{
+				"nom": "Poule de 3 à 6, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_lnb_poule_de_3_a_6_version_5_3.xltm",
+				"taille": 1403225,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "Ranking 9 joueurs, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_lnb_ranking_9_joueurs_version_8_6.xltm",
+				"taille": 153073,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "Ranking 12 joueurs, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_lnb_ranking_12_joueurs_version_9_5.xltm",
+				"taille": 152593,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "Ranking 6 joueurs, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_lnb_ranking_6_joueurs_version_7_7.xltm",
+				"taille": 125784,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "Jeux de série par équipes, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_cdf_jds_par_equipe_version_08.xltm",
+				"taille": 64071,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "3 Bandes par équipes, 2020-2021",
+				"fichier": "/wp-content/uploads/2020/10/2020-2021_cdf_3_bandes_par_equipe_version_7.xltm",
+				"taille": 55256,
+				"date": "2020-10-20"
+			},
+			{
+				"nom": "3 Bandes par équipes, 2021-2022",
+				"fichier": "/wp-content/uploads/2021/10/2021-2022_cdf_3_bandes_par_equipe_version_7_1_du_01-10-20211.xlsx",
+				"taille": 54947,
+				"date": "2021-10-03"
+			}
+		]
+	},
+	{
+		"dossier": "Stages de 2020",
+		"fichiers": [
+			{
+				"nom": "Libre R4 et R3, Rouen, 15 février 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-Stage-R3R4_150220_JP.docx",
+				"taille": 232099,
+				"date": "2020-01-13"
+			},
+			{
+				"nom": "Libre débutants, Le Havre, 22 février 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-Stage-J-F_3_220220_PM.docx",
+				"taille": 232034,
+				"date": "2020-01-13"
+			},
+			{
+				"nom": "Libre et cadre, La Saussaye, 7 mars 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-Stage-cadre_070320_PM.docx",
+				"taille": 231948,
+				"date": "2020-01-13"
+			},
+			{
+				"nom": "1 Bande, Lisieux, 29 février 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-Stage-1b_290220_JP.docx",
+				"taille": 231944,
+				"date": "2020-01-13"
+			},
+			{
+				"nom": "1 Bande, Cany-Barville, 11 avril 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-Stage-1b_110420_JP.docx",
+				"taille": 231973,
+				"date": "2020-01-13"
+			},
+			{
+				"nom": "3 Bandes, Saint-Marcel, 4 avril 2020",
+				"fichier": "/wp-content/uploads/2020/01/doc-affiche-3-B_040420_VL.docx",
+				"taille": 29872,
+				"date": "2020-01-13"
+			}
+		]
+	},
+	{
+		"dossier": "Aide aux clubs",
+		"fichiers": [
+			{
+				"nom": "Projet de développement du club de Bernay",
+				"fichier": "/wp-content/uploads/2021/09/4-Projet-Bernay.pptx",
+				"taille": 5598620,
+				"date": "2021-09-14"
+			},
+			{
+				"nom": "Outil de diagnostic",
+				"fichier": "/wp-content/uploads/2021/11/eval-club-v3-141.xlsx",
+				"taille": 87040,
+				"date": "2021-11-14"
+			},
+			{
+				"nom": "Règles du Croquet sur le billard",
+				"fichier": "/wp-content/uploads/2021/11/R%C3%A8gles-du-Croquet-sur-le-billard.docx",
+				"taille": 222863,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "Règles du Foot sur le billard",
+				"fichier": "/wp-content/uploads/2021/11/R%C3%A8gles-du-Foot-sur-le-billard.docx",
+				"taille": 1575158,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "DFA Billard de bronze Carambole",
+				"fichier": "/wp-content/uploads/2021/12/billard-bronze-carambole-sign%C3%A9s-09.12.2021.docx",
+				"taille": 294458,
+				"date": "2021-12-09"
+			},
+			{
+				"nom": "DFA Billard de bronze Blackball",
+				"fichier": "/wp-content/uploads/2021/12/billard-bronze-blackball-sign%C3%A9s-09.12.2021.docx",
+				"taille": 790804,
+				"date": "2021-12-09"
+			},
+			{
+				"nom": "DFA Billard de bronze US",
+				"fichier": "/wp-content/uploads/2021/12/billard-bronze-us-sign%C3%A9s-09.12.2021.docx",
+				"taille": 790850,
+				"date": "2021-12-09"
+			},
+			{
+				"nom": "DFA Billard de bronze Snooker",
+				"fichier": "/wp-content/uploads/2021/12/billard-bronze-snooker-sign%C3%A9s-09.12.2021-1.docx",
+				"taille": 790848,
+				"date": "2021-12-09"
+			},
+			{
+				"nom": "Dons : exemplaire de reçu",
+				"fichier": "/wp-content/uploads/2021/11/9-LNB-EXEMPLAIRE-DON.docx",
+				"taille": 90077,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "Dons : explications",
+				"fichier": "/wp-content/uploads/2021/11/8-LNB-explicatif-DON.docx",
+				"taille": 90379,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "BasiCompta : plaquette 2018",
+				"fichier": "/wp-content/uploads/2021/11/5-Plaquette-2018-BasiCompta-CDOS-76.pdf",
+				"taille": 1287476,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "BasiCompta : présentation",
+				"fichier": "/wp-content/uploads/2021/11/6-presentation-Basic-Compta.docx",
+				"taille": 2926692,
+				"date": "2021-11-12"
+			},
+			{
+				"nom": "Fiche de déplacement",
+				"fichier": "/wp-content/uploads/2021/11/7-LNB-D%C3%A9placement-Billard-vierge.xlsx",
+				"taille": 70073,
+				"date": "2021-11-12"
+			}
+		]
+	},
+	{
+		"dossier": "Calendriers 2019-2020",
+		"fichiers": [
+			{
+				"nom": "Calendrier carambole 2019-2020, projet",
+				"fichier": "/wp-content/uploads/2019/09/LNB-PROJET-Calendrier-Carambole-2019-2020-V3.xlsx",
+				"taille": 87331,
+				"date": "2019-09-07"
+			},
+			{
+				"nom": "Calendrier carambole 2019-2020",
+				"fichier": "/LNBDocs/LNB-CalendrierCarambole2019-2020V6.pdf",
+				"taille": 377484,
+				"date": "2019-09-19"
+			}
+		]
+	}
+]

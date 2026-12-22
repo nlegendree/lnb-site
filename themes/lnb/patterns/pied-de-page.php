@@ -48,7 +48,7 @@ $lnb_espace   = lnb_adresse_espace();
 			<p><?php esc_html_e( 'Le billard en Normandie : clubs, compétitions et calendrier.', 'lnb' ); ?></p>
 		</div>
 		<?php foreach ( $lnb_colonnes as $lnb_titre => $lnb_liens ) : ?>
-		<nav aria-label="<?php echo esc_attr( $lnb_titre ); ?>">
+		<nav aria-label="<?php echo esc_attr( $lnb_titre ); ?>"<?php echo __( 'Suivre', 'lnb' ) === $lnb_titre ? ' class="lnb-pied-suivre"' : ''; ?>>
 			<p class="lnb-etroit"><?php echo esc_html( $lnb_titre ); ?></p>
 			<ul>
 				<?php foreach ( $lnb_liens as $lnb_adresse => $lnb_libelle ) : ?>

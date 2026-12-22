@@ -1,7 +1,7 @@
 <?php
 /**
  * Blocs de la ligue, rendus par le serveur (planches S02 à S07). Le rendu de chacun est avec ses données : clubs.php,
- * calendrier.php, documents.php, facebook.php. Balisage nu et classes lnb- : la mise en forme est dans le thème.
+ * calendrier.php, documents.php, actualites.php. Balisage nu et classes lnb- : la mise en forme est dans le thème.
  *
  * @package LNB_Core
  */
@@ -27,16 +27,16 @@ function lnb_core_blocs(): array {
 		'default' => false,
 	);
 	return array(
-		'lnb/facebook'         => array(
-			'title'           => __( 'Actualités Facebook', 'lnb-core' ),
-			'description'     => __( 'Les dernières publications de la page de la ligue, ou le bouton qui y mène.', 'lnb-core' ),
-			'icon'            => 'facebook',
+		'lnb/actualites'       => array(
+			'title'           => __( 'Actualités', 'lnb-core' ),
+			'description'     => __( 'Les articles du site et les publications Facebook de la ligue, par date.', 'lnb-core' ),
+			'icon'            => 'megaphone',
 			'attributes'      => array(
 				'titre'   => $texte(),
 				'nombre'  => $nombre( 3 ),
 				'exemple' => $exemple,
 			),
-			'render_callback' => 'lnb_core_bloc_facebook',
+			'render_callback' => 'lnb_core_bloc_actualites',
 		),
 		'lnb/mes-dates'        => array(
 			'title'           => __( 'Trouver mes dates', 'lnb-core' ),

@@ -136,7 +136,35 @@
 			"progress": {
 				"caption": "Formulaire de contact"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; $id = wp_insert_post( array( 'import_id' => 90010, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Contact' ) ); $p = WPCF7_ContactForm::get_template()->get_properties(); $p['form'] = '<label> Nom <span aria-hidden=\"true\">*</span>\n    [text* nom autocomplete:name] </label>\n\n<label> E-mail <span aria-hidden=\"true\">*</span>\n    [email* email autocomplete:email] </label>\n\n<label> Objet\n    [select objet default:get \"Compétition\" \"Club\" \"Formation\" \"Site internet\" \"Autre\"] </label>\n\n<label> Message <span aria-hidden=\"true\">*</span>\n    [textarea* message] </label>\n\n<p>* obligatoire</p>\n\n[submit \"Envoyer\"]'; $p['mail']['subject'] = '[_site_title] : [objet]'; $p['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $p['mail']['additional_headers'] = 'Reply-To: [email]'; $p['mail_2']['active'] = false; $f = wpcf7_contact_form( $id ); $f->set_properties( $p ); $f->save();"
+			"code": "<?php require '/wordpress/wp-load.php'; $id = wp_insert_post( array( 'import_id' => 90010, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Contact' ) ); $p = WPCF7_ContactForm::get_template()->get_properties(); $p['form'] = '<label> Nom <span aria-hidden=\"true\">*</span>\n    [text* nom autocomplete:name] </label>\n\n<label> E-mail <span aria-hidden=\"true\">*</span>\n    [email* email autocomplete:email] </label>\n\n<label> Objet <span aria-hidden=\"true\">*</span>\n    [select* objet default:get first_as_label \"Choisir un objet\" \"Compétition\" \"Stage\" \"Formation\" \"Snooker\" \"Club\" \"Vie de la ligue\" \"Données personnelles\" \"Site internet\" \"Autre\"] </label>\n\n<label> Message <span aria-hidden=\"true\">*</span>\n    [textarea* message] </label>\n\n<p>* obligatoire</p>\n\n[submit \"Envoyer\"]'; $p['mail']['subject'] = '[_site_title] : [objet]'; $p['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $p['mail']['additional_headers'] = 'Reply-To: [email]'; $p['mail_2']['active'] = false; $f = wpcf7_contact_form( $id ); $f->set_properties( $p ); $f->save();"
+		},
+		{
+			"step": "mkdir",
+			"path": "/wordpress/wp-content/uploads/lnb-snooker"
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/lnb-snooker/oswald-latin.woff2",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/oswald-latin.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/lnb-snooker/roboto-latin.woff2",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/roboto-latin.woff2"
+			}
+		},
+		{
+			"step": "writeFile",
+			"path": "/wordpress/wp-content/uploads/lnb-snooker/fontawesome.woff2",
+			"data": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/fontawesome.woff2"
+			}
 		},
 		{
 			"step": "mkdir",

@@ -26,11 +26,11 @@ const lire = async (chemin) => JSON.parse(await readFile(join(RACINE, chemin), '
 const SITE = 'https://billardnormandie.fr';
 const HOTES = /^https?:\/\/(?:www\.)?billardnormandie\.fr/i;
 
-/** Contenu des pages : composition du thème, titre affiché dans le bandeau, et une ligne (extrait). */
+/** Contenu des pages : composition du thème (ou copie d'une page du site actuel, dans playground/), titre affiché dans le bandeau, et une ligne (extrait). */
 const PAGES = {
 	7: { composition: 'accueil-contenu', titre: 'Accueil' },
 	23: { composition: 'calendrier-contenu', titre: 'Calendrier', extrait: 'Toutes les dates de la saison.' },
-	52: { composition: 'snooker-contenu', titre: 'Snooker', extrait: 'La page du snooker en Normandie, tenue par son responsable.' },
+	52: { copie: 'snooker.html', titre: 'Snooker', extrait: 'La page du snooker en Normandie, tenue par son responsable.' },
 	2298: { composition: 'classements-snooker', titre: 'Classements snooker', extrait: 'Les classements de la ligue et de la fédération, sur CueScore.' },
 	13: { composition: 'clubs-page', titre: 'Clubs', extrait: '22 clubs dans cinq départements.' },
 	546: { composition: 'formation-contenu', titre: 'Formation', extrait: 'Apprendre, progresser, encadrer ou arbitrer.' },
@@ -213,7 +213,7 @@ function convertisseur({ anciens, articles, plan }) {
 				const video = noeud.attrs.src?.match(/youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/)?.[1];
 				return poser(video && paragraphe(`<a href="https://www.youtube.com/watch?v=${video}">Voir la vidéo sur YouTube</a>`));
 			}
-			if (['ul', 'ol'].includes(balise) && !/blocks-gallery/.test(noeud.attrs.class ?? '')) {
+			if (['ul', 'ol'].includes(balise) && !/blocks-gallery|wp-block-gallery/.test(noeud.attrs.class ?? '')) {
 				const lignes = noeud.enfants.filter((e) => e.balise === 'li').map((li) => propre(enLigne(li))).filter(Boolean);
 				const ordre = balise === 'ol';
 				return poser(
@@ -321,8 +321,8 @@ async function main() {
 	const items = [];
 	// Les parents avant les enfants.
 	for (const [id, { slug: nom, parent, chemin: adresse }] of Object.entries(plan.pages).sort(([, a], [, b]) => (a.parent > 0) - (b.parent > 0))) {
-		const { composition, titre, extrait } = PAGES[id];
-		items.push(element({ id, type: 'page', titre, lien: SITE + adresse, date, slug: nom, parent, extrait, contenu: composition ? `<!-- wp:pattern {"slug":"lnb/${composition}"} /-->` : '' }));
+		const { composition, copie, titre, extrait } = PAGES[id];
+		items.push(element({ id, type: 'page', titre, lien: SITE + adresse, date, slug: nom, parent, extrait, contenu: composition ? `<!-- wp:pattern {"slug":"lnb/${composition}"} /-->` : copie ? `<!-- wp:html -->\n${(await readFile(join(RACINE, 'playground', copie), 'utf8')).trim()}\n<!-- /wp:html -->` : '' }));
 	}
 
 	for (const article of retenus) {
@@ -336,7 +336,7 @@ async function main() {
 				lien: article.link,
 				date: article.date.replace('T', ' '),
 				slug: decodeURIComponent(article.slug),
-				contenu: blocs(article.content.rendered, { ecartees }),
+				contenu: (tri.textes_retires[article.id] ?? []).reduce((texte, phrase) => texte.replace(new RegExp(phrase, 'g'), ''), blocs(article.content.rendered, { ecartees })),
 				termes: termes.size ? [...termes.values()] : [['category', 'administratif', 'Vie de la ligue']],
 			})
 		);
