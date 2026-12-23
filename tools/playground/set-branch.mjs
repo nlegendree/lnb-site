@@ -4,6 +4,8 @@
  * playground/apercu-visiteur.json : le même site, sans connexion, tel qu'un internaute le verra (lien à partager),
  * et playground/apercu-redaction.json : l'administration simplifiée, avec un compte de test.
  *
+ * Ces deux aperçus sont rapides : ils n'ont que playground/instantane.zip à charger (tools/playground/instantane.mjs).
+ *
  * Le blueprint charge le thème, l'extension et le contenu depuis GitHub : chaque branche doit référencer sa propre
  * branche pour que son aperçu montre son propre code. À relancer après toute modification du blueprint.
  *
@@ -13,12 +15,9 @@
 
 import { readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { BRUT, DEPOT, EMPREINTE, RACINE, empreinte } from './commun.mjs';
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const DEPOT = 'nlegendree/lnb-site';
-const BRUT = `https://raw.githubusercontent.com/${DEPOT}/`;
 const PLAYGROUND = join(RACINE, 'playground');
 
 const branche = process.argv[2] ?? execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { cwd: RACINE, encoding: 'utf8' }).trim();
@@ -42,6 +41,30 @@ for (const etape of blueprint.steps) {
 	}
 }
 await ecrire('blueprint.json', blueprint);
+
+// Les liens à partager : l'instantané remplace toutes les installations et l'import.
+const rapide = [
+	{
+		step: 'unzip',
+		progress: { caption: 'Chargement du site' },
+		zipFile: { resource: 'url', url: `${BRUT}${branche}/playground/instantane.zip` },
+		extractToPath: '/wordpress/wp-content',
+	},
+	{
+		step: 'runPHP',
+		progress: { caption: 'Ouverture du site' },
+		code: [
+			"<?php $source = '/wordpress/wp-content/lnb-instantane';",
+			"copy( $source . '/base.sqlite', include '/wordpress/wp-content/database/db-path.php' );",
+			"require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version; $origine = file_get_contents( $source . '/origine.txt' );",
+			// L'instantané a été fabriqué à une autre adresse.
+			"$wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( REPLACE( post_content, %s, %s ), %s, %s )', $wpdb->posts, $origine, home_url(), substr( $origine, 7 ), preg_replace( '#^https?://#', '', home_url() ) ) );",
+			// WordPress a pu être mis à jour depuis.
+			"if ( (int) get_option( 'db_version' ) !== (int) $wp_db_version ) { require_once ABSPATH . 'wp-admin/includes/upgrade.php'; wp_upgrade(); }",
+			'lnb_apercu_stages();',
+		].join(' '),
+	},
+];
 await ecrire('apercu-visiteur.json', {
 	...blueprint,
 	meta: {
@@ -51,8 +74,8 @@ await ecrire('apercu-visiteur.json', {
 	},
 	login: false,
 	steps: [
-		...blueprint.steps,
-		// L'import du contenu connecte Playground en administrateur : ici, personne n'est jamais connecté.
+		...rapide,
+		// Playground peut se connecter en administrateur : ici, personne n'est jamais connecté.
 		{
 			step: 'writeFile',
 			path: '/wordpress/wp-content/mu-plugins/lnb-visiteur.php',
@@ -70,7 +93,7 @@ await ecrire('apercu-redaction.json', {
 	},
 	landingPage: '/wp-admin/',
 	login: false,
-	steps: [...blueprint.steps, { step: 'login', username: 'redaction', password: 'redaction' }],
+	steps: [...rapide, { step: 'login', username: 'redaction', password: 'redaction' }],
 });
 
 const lien = (fichier, options = '') => `https://playground.wordpress.net/?blueprint-url=${BRUT}${branche}/playground/${fichier}${options}`;
@@ -92,3 +115,6 @@ console.log(`${changements} références mises à jour vers la branche « ${bran
 console.log(visiteur);
 console.log(redaction);
 console.log(webmestre);
+if ((await empreinte()) !== (await readFile(EMPREINTE, 'utf8').catch(() => '')).trim()) {
+	console.warn('\nL\'instantané est dépassé : les liens à partager montrent l\'ancien site. Lancer node tools/playground/instantane.mjs');
+}

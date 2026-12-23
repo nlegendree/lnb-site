@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aperçu du nouveau site de la Ligue de Normandie de Billard</title>
+<meta name="description" content="Aperçu du site en préparation. Il s'ouvre en une quinzaine de secondes.">
+<meta property="og:title" content="Aperçu du nouveau site de la Ligue de Normandie de Billard">
+<meta property="og:description" content="Site en préparation. Il s'ouvre en une quinzaine de secondes.">
+<meta name="robots" content="noindex">
+<!-- Adresse courte de l'aperçu, servie par Render (site statique, dossier apercu). -->
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 24px; box-sizing: border-box; background: #e6eefb; color: #0b2350; font: 1.15rem/1.5 "Source Sans 3", system-ui, sans-serif; text-align: center; }
+h1 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.2; }
+p { margin: 0 0 24px; }
+a { display: inline-block; padding: 14px 24px; border-radius: 4px; background: #0b2350; color: #fff; font-weight: 700; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>Le nouveau site s'ouvre</h1>
+<p>Comptez une quinzaine de secondes.</p>
+<a id="apercu" href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/apercu-visiteur.json&amp;mode=seamless&amp;storage=temp">Ouvrir l'aperçu</a>
+</main>
+<script>location.replace( document.getElementById( 'apercu' ).href );</script>
+</body>
+</html>

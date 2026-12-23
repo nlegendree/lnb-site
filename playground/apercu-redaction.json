@@ -19,207 +19,22 @@
 	"login": false,
 	"steps": [
 		{
-			"step": "runPHP",
+			"step": "unzip",
 			"progress": {
-				"caption": "Suppression du contenu de démonstration"
+				"caption": "Chargement du site"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; foreach ( get_posts( array( 'post_type' => 'any', 'post_status' => 'any', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) { wp_delete_post( $id, true ); }"
-		},
-		{
-			"step": "installTheme",
-			"progress": {
-				"caption": "Vérification de Twenty Twenty-Five"
-			},
-			"themeData": {
-				"resource": "wordpress.org/themes",
-				"slug": "twentytwentyfive"
-			},
-			"ifAlreadyInstalled": "skip",
-			"options": {
-				"activate": false
-			}
-		},
-		{
-			"step": "installTheme",
-			"progress": {
-				"caption": "Installation du thème de la ligue"
-			},
-			"themeData": {
-				"resource": "git:directory",
-				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "main",
-				"refType": "branch",
-				"path": "themes/lnb"
-			},
-			"ifAlreadyInstalled": "overwrite",
-			"options": {
-				"activate": true,
-				"targetFolderName": "lnb"
-			}
-		},
-		{
-			"step": "installPlugin",
-			"progress": {
-				"caption": "Installation de l'extension LNB Core"
-			},
-			"pluginData": {
-				"resource": "git:directory",
-				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "main",
-				"refType": "branch",
-				"path": "plugins/lnb-core"
-			},
-			"ifAlreadyInstalled": "overwrite",
-			"options": {
-				"activate": true,
-				"targetFolderName": "lnb-core"
-			}
-		},
-		{
-			"step": "installPlugin",
-			"progress": {
-				"caption": "Installation de Contact Form 7"
-			},
-			"pluginData": {
-				"resource": "wordpress.org/plugins",
-				"slug": "contact-form-7"
-			},
-			"ifAlreadyInstalled": "overwrite",
-			"options": {
-				"activate": true
-			}
-		},
-		{
-			"step": "setSiteLanguage",
-			"progress": {
-				"caption": "Passage du site en français"
-			},
-			"language": "fr_FR"
-		},
-		{
-			"step": "setSiteOptions",
-			"progress": {
-				"caption": "Réglages du site"
-			},
-			"options": {
-				"blogname": "Ligue de Normandie de Billard",
-				"blogdescription": "Carambole, snooker et billards à poches en Normandie",
-				"timezone_string": "Europe/Paris",
-				"date_format": "j F Y",
-				"time_format": "G\\hi",
-				"start_of_week": 1,
-				"posts_per_page": 12
-			}
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Adresse du calendrier et de l'espace ligue (démonstration)"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => 'https://www.facebook.com/normandiebillard/', 'adresse_calendrier' => '', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
-		},
-		{
-			"step": "importWxr",
-			"progress": {
-				"caption": "Import des pages, des articles et des clubs"
-			},
-			"file": {
+			"zipFile": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/content.xml"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/instantane.zip"
 			},
-			"fetchAttachments": false,
-			"rewriteUrls": false,
-			"importComments": false
+			"extractToPath": "/wordpress/wp-content"
 		},
 		{
 			"step": "runPHP",
 			"progress": {
-				"caption": "Formulaire de contact"
+				"caption": "Ouverture du site"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; lnb_core_reprise_formulaire( 90010 );"
-		},
-		{
-			"step": "mkdir",
-			"path": "/wordpress/wp-content/uploads/lnb-snooker"
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/lnb-snooker/oswald-latin.woff2",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/oswald-latin.woff2"
-			}
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/lnb-snooker/roboto-latin.woff2",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/roboto-latin.woff2"
-			}
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/uploads/lnb-snooker/fontawesome.woff2",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/fontawesome.woff2"
-			}
-		},
-		{
-			"step": "mkdir",
-			"path": "/wordpress/wp-content/mu-plugins"
-		},
-		{
-			"step": "writeFile",
-			"path": "/wordpress/wp-content/mu-plugins/lnb-apercu.php",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/apercu.php"
-			}
-		},
-		{
-			"step": "writeFile",
-			"path": "/tmp/lnb-images.json",
-			"data": {
-				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/images.json"
-			}
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Images à la une, depuis le site actuel"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; lnb_apercu_images( '/tmp/lnb-images.json' );"
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Stages, formateurs et inscrits inventés"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; lnb_apercu_stages();"
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Adresses des pages"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', 7 ); update_option( 'page_for_posts', 71 ); global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' ); flush_rewrite_rules( true );"
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Mise en place du contenu des pages"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; kses_remove_filters(); $registre = WP_Block_Patterns_Registry::get_instance(); foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $page ) { if ( ! preg_match( '/^<!-- wp:pattern \\{\"slug\":\"(lnb\\/[^\"]+)\"\\} \\/-->$/', trim( $page->post_content ), $m ) ) { continue; } $p = $registre->get_registered( $m[1] ); if ( $p ) { wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $p['content'] ) ) ); } }"
-		},
-		{
-			"step": "runPHP",
-			"progress": {
-				"caption": "Compte de test, sans les droits d'administrateur"
-			},
-			"code": "<?php require '/wordpress/wp-load.php'; if ( ! username_exists( 'redaction' ) ) { wp_insert_user( array( 'user_login' => 'redaction', 'user_pass' => 'redaction', 'user_email' => 'redaction@example.invalid', 'display_name' => 'Rédaction (test)', 'role' => 'editor' ) ); }"
+			"code": "<?php $source = '/wordpress/wp-content/lnb-instantane'; copy( $source . '/base.sqlite', include '/wordpress/wp-content/database/db-path.php' ); require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version; $origine = file_get_contents( $source . '/origine.txt' ); $wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( REPLACE( post_content, %s, %s ), %s, %s )', $wpdb->posts, $origine, home_url(), substr( $origine, 7 ), preg_replace( '#^https?://#', '', home_url() ) ) ); if ( (int) get_option( 'db_version' ) !== (int) $wp_db_version ) { require_once ABSPATH . 'wp-admin/includes/upgrade.php'; wp_upgrade(); } lnb_apercu_stages();"
 		},
 		{
 			"step": "login",

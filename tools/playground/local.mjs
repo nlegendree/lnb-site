@@ -7,28 +7,15 @@
  * Derrière un proxy HTTP(S) : NODE_USE_ENV_PROXY=1 node tools/playground/local.mjs
  */
 
-import { mkdtemp, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { RACINE, blueprintLocal } from './commun.mjs';
 
-const RACINE = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const BRUT = 'https://raw.githubusercontent.com/nlegendree/lnb-site/';
-const blueprint = JSON.parse(await readFile(join(RACINE, 'playground', 'blueprint.json'), 'utf8'));
-
-const local = (source) => (source?.resource === 'url' && source.url.startsWith(BRUT) ? { resource: 'vfs', path: `/lnb-src/playground/${source.url.split('/playground/')[1]}` } : source);
-blueprint.steps = blueprint.steps.map((etape) => {
-	if (etape.themeData?.resource === 'git:directory') {
-		return { step: 'activateTheme', themeFolderName: 'lnb' };
-	}
-	if (etape.pluginData?.resource === 'git:directory') {
-		return { step: 'activatePlugin', pluginPath: 'lnb-core/lnb-core.php' };
-	}
-	return { ...etape, ...(etape.file && { file: local(etape.file) }), ...(etape.data && { data: local(etape.data) }) };
-});
+const blueprint = await blueprintLocal();
 const fichier = join(await mkdtemp(join(tmpdir(), 'lnb-apercu-')), 'blueprint.json');
-await writeFile(fichier, JSON.stringify({ ...blueprint, login: false }));
+await writeFile(fichier, JSON.stringify(blueprint));
 
 const enfant = spawn(
 	'npx',
