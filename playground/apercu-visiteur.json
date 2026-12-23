@@ -47,7 +47,7 @@
 			"themeData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "claude/project-thread-a78foe",
+				"ref": "main",
 				"refType": "branch",
 				"path": "themes/lnb"
 			},
@@ -65,7 +65,7 @@
 			"pluginData": {
 				"resource": "git:directory",
 				"url": "https://github.com/nlegendree/lnb-site",
-				"ref": "claude/project-thread-a78foe",
+				"ref": "main",
 				"refType": "branch",
 				"path": "plugins/lnb-core"
 			},
@@ -125,7 +125,7 @@
 			},
 			"file": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/content.xml"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/content.xml"
 			},
 			"fetchAttachments": false,
 			"rewriteUrls": false,
@@ -147,7 +147,7 @@
 			"path": "/wordpress/wp-content/uploads/lnb-snooker/oswald-latin.woff2",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/snooker/oswald-latin.woff2"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/oswald-latin.woff2"
 			}
 		},
 		{
@@ -155,7 +155,7 @@
 			"path": "/wordpress/wp-content/uploads/lnb-snooker/roboto-latin.woff2",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/snooker/roboto-latin.woff2"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/roboto-latin.woff2"
 			}
 		},
 		{
@@ -163,7 +163,7 @@
 			"path": "/wordpress/wp-content/uploads/lnb-snooker/fontawesome.woff2",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/snooker/fontawesome.woff2"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/snooker/fontawesome.woff2"
 			}
 		},
 		{
@@ -175,7 +175,7 @@
 			"path": "/wordpress/wp-content/mu-plugins/lnb-apercu.php",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/apercu.php"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/apercu.php"
 			}
 		},
 		{
@@ -183,7 +183,7 @@
 			"path": "/tmp/lnb-images.json",
 			"data": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-a78foe/playground/images.json"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/images.json"
 			}
 		},
 		{
