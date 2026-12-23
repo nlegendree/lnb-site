@@ -25,7 +25,7 @@
 			},
 			"zipFile": {
 				"resource": "url",
-				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/claude/project-thread-sqysnk/playground/instantane.zip"
+				"url": "https://raw.githubusercontent.com/nlegendree/lnb-site/main/playground/instantane.zip"
 			},
 			"extractToPath": "/wordpress/wp-content"
 		},
