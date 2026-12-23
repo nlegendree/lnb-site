@@ -32,6 +32,21 @@ function lnb_core_remplissage( array $stage ): string {
 	return $phrase . ( $stage['attente'] ? ', ' . sprintf( __( '%d en attente', 'lnb-core' ), $stage['attente'] ) : '' );
 }
 
+/**
+ * Combien de personnes ayant une place n'ont pas de règlement noté ; rien si toutes en ont un, ou si le stage n'a pas de prix.
+ *
+ * @param array<string, mixed>             $stage    Stage.
+ * @param array<int, array<string, mixed>> $inscrits Inscriptions.
+ */
+function lnb_core_reglements_attendus( array $stage, array $inscrits ): string {
+	$nombre = count( array_filter( array_slice( $inscrits, 0, $stage['places'] ), static fn( array $i ): bool => '' === $i['regle'] ) );
+	if ( ! $nombre || '' === $stage['prix'] || preg_match( '/gratuit/i', $stage['prix'] ) ) {
+		return '';
+	}
+	/* translators: %d: nombre de personnes. */
+	return sprintf( _n( '%d règlement attendu', '%d règlements attendus', $nombre, 'lnb-core' ), $nombre );
+}
+
 /* Formulaires d'un stage et d'un formateur --------------------------------------------------------------------------- */
 
 /**
@@ -293,13 +308,15 @@ function lnb_core_page_inscrits(): void {
 		'ajoute' => array( 'success', __( 'La personne est inscrite.', 'lnb-core' ) ),
 		'deja'   => array( 'info', __( 'Cette personne était déjà inscrite.', 'lnb-core' ) ),
 		'retire' => array( 'success', __( 'La personne est retirée de la liste.', 'lnb-core' ) ),
+		'regle'  => array( 'success', __( 'Les règlements sont enregistrés.', 'lnb-core' ) ),
 		'masque' => array( 'success', __( 'C’est changé sur le site.', 'lnb-core' ) ),
 		'erreur' => array( 'error', __( 'Écrivez un prénom et un nom, une adresse e-mail complète ou rien, et choisissez un club.', 'lnb-core' ) ),
 	);
 	if ( isset( $messages[ $dit ] ) ) {
 		wp_admin_notice( esc_html( $messages[ $dit ][1] ), array( 'type' => $messages[ $dit ][0] ) );
 	}
-	echo '<p class="lnb-resume"><strong>' . esc_html( lnb_core_remplissage( $stage ) ) . '</strong> ' . esc_html( ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ) ) . '</p><p class="lnb-actions">'
+	$attendus = lnb_core_reglements_attendus( $stage, $inscrits );
+	echo '<p class="lnb-resume"><strong>' . esc_html( lnb_core_remplissage( $stage ) . ( '' === $attendus ? '' : ', ' . $attendus ) ) . '</strong><br>' . esc_html( implode( ', ', array_filter( array( ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ), $stage['prix'] ) ) ) ) . '</p><p class="lnb-actions">'
 		. '<a class="button" href="' . esc_url( (string) get_edit_post_link( $id, 'raw' ) ) . '">' . esc_html__( 'Modifier le stage', 'lnb-core' ) . '</a>'
 		. '<a class="button" href="' . esc_url( $stage['url'] ) . '">' . esc_html__( 'Voir la page', 'lnb-core' ) . '</a>';
 	$emails = array_unique( array_filter( array_column( $inscrits, 'email' ) ) );
@@ -311,23 +328,30 @@ function lnb_core_page_inscrits(): void {
 	if ( $inscrits ) {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="lnb_inscrits"><input type="hidden" name="stage" value="' . esc_attr( (string) $id ) . '">';
 		wp_nonce_field( 'lnb_inscrits_' . $id, 'lnb_core_jeton' );
-		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Rang', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Nom', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Club', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'E-mail', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Inscrit le', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Actions', 'lnb-core' ) . '</th></tr></thead><tbody>';
+		// La touche Entrée dans une case enregistre les règlements : sans ce bouton, elle masquerait le premier nom.
+		echo '<button type="submit" class="screen-reader-text" name="regler" value="1" tabindex="-1" aria-hidden="true">' . esc_html__( 'Enregistrer les règlements', 'lnb-core' ) . '</button>';
+		echo '<table class="widefat striped"><thead><tr><th scope="col">' . esc_html__( 'Rang', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Nom', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Club', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'E-mail', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Inscrit le', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Règlement', 'lnb-core' ) . '</th><th scope="col">' . esc_html__( 'Actions', 'lnb-core' ) . '</th></tr></thead><tbody>';
 		foreach ( $inscrits as $rang => $i ) {
 			if ( $rang === $stage['places'] ) {
-				echo '<tr class="lnb-attente"><th colspan="6" scope="rowgroup">' . esc_html__( 'Liste d’attente', 'lnb-core' ) . '</th></tr>';
+				echo '<tr class="lnb-attente"><th colspan="7" scope="rowgroup">' . esc_html__( 'Liste d’attente', 'lnb-core' ) . '</th></tr>';
 			}
 			$suivant  = $rang < $stage['places'] && $stage['attente'] ? $inscrits[ $stage['places'] ]['nom'] : '';
 			/* translators: %s: nom. */
 			$question = sprintf( __( 'Retirer %s ? Son inscription sera effacée.', 'lnb-core' ), $i['nom'] )
 				/* translators: %s: nom. */
-				. ( '' === $suivant ? '' : ' ' . sprintf( __( '%s prendra sa place et recevra un mail.', 'lnb-core' ), $suivant ) );
+				. ( '' === $suivant ? '' : ' ' . sprintf( __( '%s prendra sa place et recevra un mail.', 'lnb-core' ), $suivant ) )
+				/* translators: %s: règlement noté. */
+				. ( '' === $i['regle'] ? '' : ' ' . sprintf( __( 'Règlement noté : %s.', 'lnb-core' ), $i['regle'] ) );
 			echo '<tr><td>' . esc_html( (string) ( $rang < $stage['places'] ? $rang + 1 : $rang + 1 - $stage['places'] ) ) . '</td><td><strong>' . esc_html( $i['nom'] ) . '</strong>' . ( $i['masque'] ? '<br><em>' . esc_html__( 'nom masqué sur le site', 'lnb-core' ) . '</em>' : '' ) . '</td><td>' . esc_html( $i['club'] ) . '</td><td>'
 				. ( '' === $i['email'] ? '' : '<a href="' . esc_url( 'mailto:' . $i['email'] ) . '">' . esc_html( $i['email'] ) . '</a>' )
-				. ( '0' === $i['mail'] ? '<br><em>' . esc_html__( 'aucun mail envoyé : à prévenir', 'lnb-core' ) . '</em>' : '' ) . '</td><td>' . esc_html( (string) mysql2date( 'j F, G\hi', $i['date'] ) ) . '</td><td class="lnb-actions">'
+				. ( '0' === $i['mail'] ? '<br><em>' . esc_html__( 'aucun mail envoyé : à prévenir', 'lnb-core' ) . '</em>' : '' ) . '</td><td>' . esc_html( (string) mysql2date( 'j F, G\hi', $i['date'] ) ) . '</td><td class="lnb-regle">'
+				/* translators: %s: nom. */
+				. '<input type="text" name="reglement[' . esc_attr( (string) $i['id'] ) . ']" value="' . esc_attr( $i['regle'] ) . '" maxlength="80" aria-label="' . esc_attr( sprintf( __( 'Règlement de %s', 'lnb-core' ), $i['nom'] ) ) . '">'
+				. ( '' === $i['regle'] ? '<button type="submit" class="button" name="paye" value="' . esc_attr( (string) $i['id'] ) . '">' . esc_html__( 'Payé', 'lnb-core' ) . '<span class="screen-reader-text"> : ' . esc_html( $i['nom'] ) . '</span></button>' : '' ) . '</td><td class="lnb-actions">'
 				. '<button type="submit" class="button" name="masquer" value="' . esc_attr( (string) $i['id'] ) . '">' . esc_html( $i['masque'] ? __( 'Afficher le nom', 'lnb-core' ) : __( 'Masquer le nom', 'lnb-core' ) ) . '<span class="screen-reader-text"> : ' . esc_html( $i['nom'] ) . '</span></button>'
 				. '<button type="submit" class="button lnb-retirer" name="retirer" value="' . esc_attr( (string) $i['id'] ) . '" data-lnb-question="' . esc_attr( $question ) . '">' . esc_html__( 'Retirer', 'lnb-core' ) . '<span class="screen-reader-text"> : ' . esc_html( $i['nom'] ) . '</span></button></td></tr>';
 		}
-		echo '</tbody></table></form>';
+		echo '</tbody></table><p class="lnb-regler"><button type="submit" class="button button-primary" name="regler" value="1">' . esc_html__( 'Enregistrer les règlements', 'lnb-core' ) . '</button> ' . esc_html__( '« Payé » note la date du jour. On peut aussi écrire dans la case : 10 € par chèque, gratuit, payé par la ligue… Rien de tout cela n’est montré sur le site.', 'lnb-core' ) . '</p></form>';
 		wp_print_inline_script_tag( 'document.querySelectorAll("[data-lnb-question]").forEach((b)=>b.addEventListener("click",(e)=>{if(!window.confirm(b.dataset.lnbQuestion)){e.preventDefault();}}));' );
 	} else {
 		echo '<p>' . esc_html__( 'Personne n’est encore inscrit.', 'lnb-core' ) . '</p>';
@@ -345,7 +369,7 @@ function lnb_core_page_inscrits(): void {
 }
 
 /**
- * Actions de l'écran : inscrire, retirer, masquer ou afficher un nom.
+ * Actions de l'écran : inscrire, retirer, noter les règlements, masquer ou afficher un nom.
  */
 function lnb_core_changer_inscrits(): void {
 	$stage = isset( $_POST['stage'] ) ? absint( $_POST['stage'] ) : 0;
@@ -354,8 +378,22 @@ function lnb_core_changer_inscrits(): void {
 		wp_die( esc_html__( 'Vous n’avez pas le droit de changer les inscrits.', 'lnb-core' ), 403 );
 	}
 	$lire = static fn( string $cle ): string => isset( $_POST[ $cle ] ) && is_string( $_POST[ $cle ] ) ? sanitize_text_field( wp_unslash( $_POST[ $cle ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- vérifié ci-dessus.
-	$fait = '';
-	$id   = (int) ( $lire( 'retirer' ) ?: $lire( 'masquer' ) );
+	$fait = '' === $lire( 'regler' ) ? '' : 'regle';
+	// Chaque bouton du tableau enregistre aussi les règlements déjà écrits, pour ne rien perdre.
+	$regles = isset( $_POST['reglement'] ) && is_array( $_POST['reglement'] ) ? map_deep( wp_unslash( $_POST['reglement'] ), 'sanitize_text_field' ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- vérifié ci-dessus, nettoyé ici.
+	$paye   = (int) $lire( 'paye' );
+	foreach ( $regles ? lnb_core_inscrits( $stage ) : array() as $inscrit ) {
+		$regle = $regles[ $inscrit['id'] ] ?? $inscrit['regle'];
+		if ( $paye === $inscrit['id'] ) {
+			$fait = 'regle';
+			/* translators: %s: date. */
+			$regle = is_string( $regle ) && '' !== $regle ? $regle : sprintf( __( 'Payé le %s', 'lnb-core' ), wp_date( 'd/m/Y' ) );
+		}
+		if ( is_string( $regle ) && $regle !== $inscrit['regle'] ) {
+			update_post_meta( $inscrit['id'], 'lnb_reglement', wp_slash( mb_substr( $regle, 0, 80 ) ) );
+		}
+	}
+	$id = (int) ( $lire( 'retirer' ) ?: $lire( 'masquer' ) );
 	if ( $id && lnb_core_rang( $stage, $id ) ) {
 		if ( '' !== $lire( 'retirer' ) ) {
 			wp_delete_post( $id, true );

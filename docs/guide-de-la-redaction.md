@@ -24,6 +24,7 @@ dans l'ordre d'arrivée. Quand il est complet, les suivants vont sur la liste d'
 | **Voir les inscrits** | Tableau de bord, « Les prochains stages », bouton « Inscrits ». |
 | **Annuler l'inscription de quelqu'un** | Rien à faire en général : chacun annule par le lien reçu dans son mail. Sinon, dans cette liste, « Retirer ». Dans les deux cas, la première personne en attente prend la place et reçoit un mail. |
 | **Inscrire quelqu'un qui a téléphoné** | En bas de la même page. L'e-mail est facultatif. |
+| **Noter un règlement** | Colonne « Règlement » : « Payé » note la date du jour. Sinon, écrire dans la case (gratuit, chèque, payé par la ligue…), puis « Enregistrer les règlements ». Ce n'est jamais montré sur le site, et c'est effacé avec l'inscription, trois mois après le stage. |
 | **Écrire à tous** | Bouton « Écrire à tous » : les adresses sont en copie cachée. |
 | **Changer le nombre de places** | « Modifier le stage ». Une place de plus va à la première personne en attente. |
 | **Fermer les inscriptions, annuler un stage** | « Modifier le stage », ligne « Inscriptions ». Pour une annulation, écrire aussi à tous. |

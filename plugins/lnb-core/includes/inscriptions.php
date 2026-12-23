@@ -43,6 +43,7 @@ function lnb_core_inscrits( int $stage ): array {
 			'masque' => '1' === get_post_meta( $p->ID, 'lnb_masque', true ),
 			'etat'   => (string) get_post_meta( $p->ID, 'lnb_etat', true ),
 			'mail'   => (string) get_post_meta( $p->ID, 'lnb_mail', true ),
+			'regle'  => (string) get_post_meta( $p->ID, 'lnb_reglement', true ),
 			'date'   => $p->post_date,
 		),
 		$fiches
@@ -439,8 +440,10 @@ function lnb_core_recevoir_annulation(): void {
 	$inscrit = lnb_core_inscrits( $stage['id'] )[ $rang - 1 ];
 	wp_delete_post( $id, true );
 	lnb_core_suivre_stage( $stage['id'] );
+	/* translators: %s: règlement noté. */
+	$regle = '' === $inscrit['regle'] ? '' : ' ' . sprintf( __( 'Règlement noté : %s.', 'lnb-core' ), $inscrit['regle'] );
 	/* translators: %s: nom du stage. */
-	lnb_core_prevenir_responsable( $inscrit, $stage, sprintf( __( 'Annulation : %s', 'lnb-core' ), $stage['titre'] ), $rang <= $stage['places'] && $stage['attente'] ? __( 'Inscription annulée. La première personne en attente a pris la place.', 'lnb-core' ) : __( 'Inscription annulée.', 'lnb-core' ) );
+	lnb_core_prevenir_responsable( $inscrit, $stage, sprintf( __( 'Annulation : %s', 'lnb-core' ), $stage['titre'] ), ( $rang <= $stage['places'] && $stage['attente'] ? __( 'Inscription annulée. La première personne en attente a pris la place.', 'lnb-core' ) : __( 'Inscription annulée.', 'lnb-core' ) ) . $regle );
 	wp_safe_redirect( lnb_core_lien_annulation( $id, $stage['url'] ), 303 );
 	exit;
 }
@@ -655,6 +658,7 @@ add_filter(
 							array( 'name' => __( 'Club', 'lnb-core' ), 'value' => lnb_core_nom_club_inscrit( (string) get_post_meta( $p->ID, 'lnb_club', true ) ) ),
 							array( 'name' => __( 'E-mail', 'lnb-core' ), 'value' => $email ),
 							array( 'name' => __( 'Date', 'lnb-core' ), 'value' => $p->post_date ),
+							array( 'name' => __( 'Règlement', 'lnb-core' ), 'value' => (string) get_post_meta( $p->ID, 'lnb_reglement', true ) ),
 						),
 					),
 					lnb_core_inscriptions_de( $email )

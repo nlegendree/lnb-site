@@ -225,6 +225,28 @@
 	vertical-align: middle;
 }
 
+/* Règlement : la case, et « Payé » à côté. */
+.lnb-inscrits-admin .lnb-regle {
+	white-space: nowrap;
+}
+
+.lnb-inscrits-admin .lnb-regle input {
+	width: 190px;
+	min-height: 44px;
+	margin-inline-end: 8px;
+	font-size: 15px;
+}
+
+.lnb-regler {
+	max-width: 760px;
+	font-size: 15px;
+}
+
+.lnb-regler .button {
+	display: block;
+	margin-block-end: 8px;
+}
+
 .lnb-attente th {
 	background: #fbf2dc;
 	color: #6b4700;
@@ -261,6 +283,12 @@
 
 	.lnb-inscrits-admin td {
 		padding-block: 4px;
+	}
+
+	.lnb-inscrits-admin .lnb-regle::before {
+		content: "Règlement";
+		display: block;
+		font-weight: 600;
 	}
 
 	.lnb-ajout p,

@@ -137,12 +137,14 @@ function lnb_apercu_stages(): void {
 				'lnb_club'       => (string) ( $clubs[ $rang ] ?? '' ),
 				'lnb_places'     => (string) $places,
 				'lnb_public'     => $public,
+				'lnb_prix'       => '10 €',
 				'lnb_formateurs' => $formateurs,
 				'lnb_etat'       => 'ouvert',
 			)
 		);
 		foreach ( array_slice( $noms, 0, $inscrits ) as $n => $inscrit ) {
-			lnb_core_inscrire( $id, $inscrit, 'exemple' . $n . '@example.invalid', (string) ( $clubs[ $n % max( 1, count( $clubs ) ) ] ?? 'aucun' ) );
+			$inscription = lnb_core_inscrire( $id, $inscrit, 'exemple' . $n . '@example.invalid', (string) ( $clubs[ $n % max( 1, count( $clubs ) ) ] ?? 'aucun' ) );
+			update_post_meta( $inscription['id'], 'lnb_reglement', array( '10 € par chèque', 'Gratuit', 'Payé par la ligue', '' )[ $n % 4 ] );
 		}
 		lnb_core_suivre_stage( $id );
 	}
