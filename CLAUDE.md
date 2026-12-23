@@ -65,8 +65,9 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Calendrier : la page 23 est faite par LNB Core, bandeau compris (bloc `lnb/calendrier`, `includes/calendrier-*.php`), avec les
   données que l'outil envoie quand la commission publie (`LNB_CALENDRIER_CLE`, une option par saison,
   `lnb_calendrier_<saison>`, liste dans `lnb_calendriers`). Ni cadre ni appel à l'outil. L'aspect est celui de la page
-  publique de `lnb-calendar` (Nathan, 23 décembre 2026) : un mois par page, saisons gardées, aucune annonce de changement. Tout lien vers une date, un joueur ou un club passe par `lnb_core_adresse_calendrier()`. Filtres à plusieurs
-  choix : `lnb_core_choix_multiple()` et `cases.js`. Voir `docs/calendrier-dans-le-site.md`.
+  publique de `lnb-calendar` (Nathan, 23 décembre 2026) : toute la saison sur une page, sans pagination, saisons gardées,
+  aucune annonce de changement. Tout lien vers une date, un joueur ou un club passe par `lnb_core_adresse_calendrier()`.
+  Filtres à plusieurs choix : `lnb_core_choix_multiple()` et `cases.js`. Voir `docs/calendrier-dans-le-site.md`.
 - Snooker dans le calendrier : choix « Carambole / Snooker » en haut de la page 23, toujours en vue ; la vue Snooker est à
   `/calendrier/snooker/` (`includes/snooker.php`), lue chaque heure sur la page CueScore de la ligue, une page à la fois. On
   n'en garde que nom, jours, club et adresse, jamais les joueurs. Avant la première lecture : `donnees/tournois-snooker.json`

@@ -140,10 +140,6 @@ if ( function_exists( 'lnb_core_choix_multiple' ) ) {
 		) . '</form><!-- /wp:html -->'
 	);
 	echo lnb_section(
-		lnb_titre( __( 'Calendrier : un mois par page', 'lnb' ) ),
-		'<!-- wp:html -->' . lnb_core_calendrier_pages( array( '2026-10', '2026-11', '2026-12', '2027-01' ), '2026-11', 106, array(), __( 'Mois, exemple', 'lnb' ) ) . '<!-- /wp:html -->'
-	);
-	echo lnb_section(
 		lnb_titre( __( 'Liste à cocher', 'lnb' ) ),
 		lnb_texte( __( 'Fermée, elle résume le choix. Rien ne change avant « Afficher ».', 'lnb' ) ),
 		'<!-- wp:html --><form class="lnb-filtres">' . lnb_core_choix_multiple(

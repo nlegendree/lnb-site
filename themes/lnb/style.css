@@ -367,7 +367,6 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	height: 0;
 }
 
-
 /* En bas du menu ouvert : le bouton « Trouver un club » et l'entrée de l'espace ligue. */
 .lnb-menu .is-menu-open.is-menu-open .lnb-menu-bouton {
 	padding: 20px 0 12px !important;
@@ -2812,7 +2811,6 @@ ul.lnb-dossiers > li + li,
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	scroll-margin-top: calc(var(--lnb-entete) + 20px);
 }
 
 .lnb-saison-titre h2,
@@ -2837,13 +2835,11 @@ ul.lnb-dossiers > li + li,
 	word-spacing: 0;
 }
 
-/* Un mois par page, et les autres saisons. */
-.lnb-pagination.lnb-pages-mois,
+/* Les autres saisons. */
 .lnb-pagination.lnb-saisons {
 	gap: 6px;
 }
 
-.lnb-pagination.lnb-pages-mois > *,
 .lnb-pagination.lnb-saisons > * {
 	gap: 8px;
 	min-width: 48px !important;
@@ -2851,32 +2847,8 @@ ul.lnb-dossiers > li + li,
 	padding-inline: 12px !important;
 }
 
-.lnb-pagination.lnb-pages-mois a:hover,
 .lnb-pagination.lnb-saisons a:hover {
 	background: var(--wp--preset--color--accent-soft);
-}
-
-.lnb-pagination.lnb-pages-mois :is(.lnb-page-mois, .lnb-page-tout):not(:hover) {
-	border-color: transparent;
-	background: none;
-}
-
-.lnb-pagination.lnb-pages-mois .page-numbers.current {
-	border-color: var(--wp--preset--color--accent-1);
-}
-
-.lnb-pagination.lnb-pages-mois .is-inactif {
-	border-color: var(--wp--preset--color--accent-6) !important;
-	background: none !important;
-	color: var(--wp--preset--color--accent-4) !important;
-}
-
-.lnb-pagination.lnb-pages-mois .lnb-page-tout {
-	padding-inline: 0 !important;
-	margin-inline-start: auto;
-	color: var(--wp--preset--color--accent-2);
-	text-decoration: underline;
-	text-underline-offset: 4px;
 }
 
 .lnb-pagination.lnb-saisons {
@@ -3246,26 +3218,6 @@ ul.lnb-dossiers > li + li,
 
 	.lnb-segments span {
 		padding-inline: 8px;
-	}
-
-	/* Entre les deux flèches, le mois affiché ; les autres mois sont à un ou deux touchers. */
-	.lnb-pagination.lnb-pages-mois {
-		display: grid;
-		grid-template-columns: 1fr auto 1fr;
-	}
-
-	.lnb-pagination.lnb-pages-mois .lnb-page-fleche {
-		gap: 4px;
-		padding-inline: 8px !important;
-	}
-
-	.lnb-pagination.lnb-pages-mois .lnb-page-mois {
-		display: none;
-	}
-
-	.lnb-pagination.lnb-pages-mois .lnb-page-tout {
-		grid-column: 1 / -1;
-		margin: 0;
 	}
 
 	/* Dans le panneau, les cases s'ouvrent sur place. */

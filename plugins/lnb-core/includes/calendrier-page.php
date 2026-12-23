@@ -390,7 +390,7 @@ function lnb_core_bloc_calendrier(): string {
 		$montrees = lnb_core_calendrier_filtrer( $lignes, $choisis );
 		$corps    = ( $affiche ? lnb_core_calendrier_prochaine( $lignes, $vue, $affiche ) : '' )
 			. lnb_core_saison_titre( count( $montrees ) )
-			. ( $montrees ? lnb_core_calendrier_mois( $montrees, $actifs ? $choisis : array() ) : lnb_core_calendrier_vide( $actifs, $vue, $affiche ) );
+			. ( $montrees ? lnb_core_calendrier_mois( $montrees ) : lnb_core_calendrier_vide( $actifs, $vue, $affiche ) );
 	}
 	return '<div class="wp-block-lnb-calendrier">'
 		. lnb_core_calendrier_bandeau( '', $titre, $ligne, lnb_core_choix_billard( false, lnb_core_calendrier_abonnement( $vue, $affiche ) ) . '<div class="lnb-calendrier-outils">' . $outils . '</div>' )
@@ -624,7 +624,7 @@ function lnb_core_lieu( array $tour ): string {
  */
 function lnb_core_saison_titre( int $nombre ): string {
 	$cours = (string) array_key_first( lnb_core_saisons() );
-	return '<div class="lnb-saison-titre" id="dates"><h2>' . esc_html__( 'Saison', 'lnb-core' ) . ' ' . esc_html( lnb_core_saison() )
+	return '<div class="lnb-saison-titre"><h2>' . esc_html__( 'Saison', 'lnb-core' ) . ' ' . esc_html( lnb_core_saison() )
 		/* translators: %d: nombre de dates. */
 		. ( $nombre ? ' <span>' . esc_html( sprintf( _n( '%d date', '%d dates', $nombre, 'lnb-core' ), $nombre ) ) . '</span>' : '' ) . '</h2>'
 		. ( lnb_core_saison() === $cours ? '' : lnb_core_bouton( lnb_core_adresse_vue( $cours ), __( 'Revenir à la saison en cours', 'lnb-core' ), false, 'saison' ) ) . '</div>';
@@ -666,13 +666,11 @@ function lnb_core_calendrier_vide( int $actifs, string $vue, array $affiche ): s
 }
 
 /**
- * Les dates par mois, puis par jour, un mois par page. Une longue liste s'ouvre sur le mois en cours, ou le prochain qui
- * a des dates ; une saison passée, sur son premier mois. Un week-end est écrit à chacun de ses jours.
+ * Les dates de la saison, par mois puis par jour. Un week-end est écrit à chacun de ses jours.
  *
- * @param array<int, array<string, mixed>> $lignes  Lignes.
- * @param array<string, string[]>          $choisis Filtres à garder d'une page à l'autre.
+ * @param array<int, array<string, mixed>> $lignes Lignes.
  */
-function lnb_core_calendrier_mois( array $lignes, array $choisis ): string {
+function lnb_core_calendrier_mois( array $lignes ): string {
 	$mois = array();
 	foreach ( $lignes as $l ) {
 		$debut  = (int) strtotime( $l['start'] . ' 12:00 UTC' );
@@ -684,18 +682,8 @@ function lnb_core_calendrier_mois( array $lignes, array $choisis ): string {
 		}
 	}
 	ksort( $mois );
-	$cles = array_keys( $mois );
-	$page = '';
-	// Une vingtaine de dates se lit d'un coup : pas de pages.
-	if ( count( $lignes ) > 20 && count( $cles ) > 1 ) {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- simple lecture de l'adresse demandée, comparée aux mois connus.
-		$demande = isset( $_GET['mois'] ) && is_string( $_GET['mois'] ) ? $_GET['mois'] : '';
-		$suivants = array_filter( $cles, static fn( string $c ): bool => $c >= wp_date( 'Y-m' ) );
-		$page     = in_array( $demande, array_merge( $cles, array( 'tout' ) ), true ) ? $demande : (string) ( reset( $suivants ) ?: $cles[0] );
-	}
-	$pages = static fn( string $libelle ): string => '' === $page ? '' : lnb_core_calendrier_pages( $cles, $page, count( $lignes ), array_filter( $choisis ), $libelle );
-	$html  = '';
-	foreach ( '' === $page || 'tout' === $page ? $mois : array( $page => $mois[ $page ] ) as $cle => $jours ) {
+	$html = '';
+	foreach ( $mois as $cle => $jours ) {
 		ksort( $jours );
 		$html .= '<section class="lnb-mois"><h2>' . esc_html( lnb_core_mois_long( $cle ) ) . '</h2>';
 		foreach ( $jours as $jour => $tours ) {
@@ -706,7 +694,7 @@ function lnb_core_calendrier_mois( array $lignes, array $choisis ): string {
 		}
 		$html .= '</section>';
 	}
-	return $pages( __( 'Mois du calendrier', 'lnb-core' ) ) . $html . $pages( __( 'Mois du calendrier, en bas de la liste', 'lnb-core' ) );
+	return $html;
 }
 
 /**
@@ -716,44 +704,6 @@ function lnb_core_calendrier_mois( array $lignes, array $choisis ): string {
  */
 function lnb_core_mois_long( string $cle ): string {
 	return ucfirst( (string) wp_date( 'F Y', (int) strtotime( $cle . '-15 12:00 UTC' ), new DateTimeZone( 'UTC' ) ) );
-}
-
-/**
- * Pagination, un mois par page : « Précédent », les mois, « Suivant », « Tout voir ». Sur téléphone, seul le mois affiché
- * est écrit entre les deux flèches.
- *
- * @param string[]                $cles    Mois qui ont des dates.
- * @param string                  $page    Mois affiché, ou « tout ».
- * @param int                     $nombre  Nombre de dates.
- * @param array<string, string[]> $choisis Filtres à garder.
- * @param string                  $libelle Nom de la navigation.
- */
-function lnb_core_calendrier_pages( array $cles, string $page, int $nombre, array $choisis, string $libelle ): string {
-	$base    = lnb_core_adresse_vue();
-	$filtres = isset( $choisis['format'] ) ? array( 'format' => $choisis['format'][0] ) + $choisis : $choisis;
-	$adresse = static function ( string $mois ) use ( $base, $filtres ): string {
-		$parametres = http_build_query( $filtres + array_filter( array( 'mois' => $mois ) ) );
-		return $base . ( '' === $parametres ? '' : ( str_contains( $base, '?' ) ? '&' : '?' ) . $parametres ) . '#dates';
-	};
-	$html    = '';
-	if ( 'tout' !== $page ) {
-		$rang   = (int) array_search( $page, $cles, true );
-		$fleche = static fn( int $vers, string $texte ): string => isset( $cles[ $vers ] )
-			? '<a class="lnb-page-fleche" href="' . esc_url( $adresse( $cles[ $vers ] ) ) . '" aria-label="' . esc_attr( wp_strip_all_tags( $texte ) . ', ' . lnb_core_mois_long( $cles[ $vers ] ) ) . '">' . $texte . '</a>'
-			: '<span class="page-numbers lnb-page-fleche is-inactif" aria-hidden="true">' . $texte . '</span>';
-		$html  .= $fleche( $rang - 1, lnb_core_icone( 'gauche' ) . '<span>' . esc_html__( 'Précédent', 'lnb-core' ) . '</span>' );
-		foreach ( $cles as $cle ) {
-			$court = esc_html( ucfirst( lnb_core_mois_court( (int) strtotime( $cle . '-15 12:00 UTC' ) ) ) );
-			$html .= $cle === $page
-				? '<span class="page-numbers current" aria-current="page">' . $court . '<span class="lnb-page-an"> ' . esc_html( substr( $cle, 0, 4 ) ) . '</span></span>'
-				: '<a class="lnb-page-mois" href="' . esc_url( $adresse( $cle ) ) . '" aria-label="' . esc_attr( lnb_core_mois_long( $cle ) ) . '">' . $court . '</a>';
-		}
-		$html .= $fleche( $rang + 1, '<span>' . esc_html__( 'Suivant', 'lnb-core' ) . '</span>' . lnb_core_icone( 'chevron' ) );
-	}
-	$html .= '<a class="lnb-page-tout" href="' . esc_url( $adresse( 'tout' === $page ? '' : 'tout' ) ) . '">'
-		/* translators: %d: nombre de dates. */
-		. esc_html( 'tout' === $page ? __( 'Voir mois par mois', 'lnb-core' ) : sprintf( __( 'Tout voir (%d)', 'lnb-core' ), $nombre ) ) . '</a>';
-	return '<nav class="lnb-pagination lnb-pages-mois" aria-label="' . esc_attr( $libelle ) . '">' . $html . '</nav>';
 }
 
 /**

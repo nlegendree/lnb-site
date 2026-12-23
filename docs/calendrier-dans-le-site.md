@@ -33,8 +33,7 @@ est réglée dans « Infos de la ligue ». Dès qu'un calendrier a été reçu, 
 
 | Adresse | Page |
 | --- | --- |
-| `/calendrier/` | La saison en cours, ouverte au mois en cours |
-| `?mois=2026-12`, `?mois=tout` | Un autre mois, ou toute la saison |
+| `/calendrier/` | La saison en cours, en entier (pas de pages : Nathan, 23 décembre 2026) |
 | `?saison=2025-2026` | Une saison passée, sur toutes les vues |
 | `/calendrier/joueur/`, `/calendrier/joueur/<nom>/` | Chercher un joueur, ses dates |
 | `/calendrier/club/`, `/calendrier/club/<nom>/` | Chercher un club, ce qu'il reçoit |
@@ -49,7 +48,7 @@ joueur et d'une date ne sont pas proposées aux moteurs de recherche.
 
 - `calendrier-donnees.php` : réception, signature, contrôle des champs.
 - `calendrier.php` : lecture (dates d'un joueur, d'un club, prochaines dates), adresses, recherche d'un nom.
-- `calendrier-page.php` : la page et ses vues, filtres, mois, saisons, fiche d'une date.
+- `calendrier-page.php` : la page et ses vues, filtres, saisons, fiche d'une date.
 - `calendrier-agenda.php` : les agendas `.ics`.
 
 La page est complète sans JavaScript. `cases.js` accorde les listes à cocher entre elles, `joueurs.js` propose les noms.
