@@ -282,11 +282,15 @@ function lnb_photo_bandeau( int $id ): string {
  * @param string $html Rendu du bloc.
  */
 function lnb_bandeau_sur_photo( $html ) {
-	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() || is_singular( array( 'post', 'lnb_club' ) ) ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
+	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() || is_singular( array( 'post', 'lnb_club', 'lnb_stage' ) ) ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
 		return $html;
 	}
 	if ( is_single() ) {
-		$photo = '<img src="' . esc_url( lnb_photo( is_singular( 'lnb_club' ) ? 'umb-billes' : 'umb-coup' ) ) . '" alt="" fetchpriority="high">';
+		$photos = array(
+			'lnb_club'  => 'umb-billes',
+			'lnb_stage' => 'ffb-stage',
+		);
+		$photo  = '<img src="' . esc_url( lnb_photo( $photos[ get_post_type() ] ?? 'umb-coup' ) ) . '" alt="" fetchpriority="high">';
 	} else {
 		$photo = lnb_photo_bandeau( is_page() ? (int) get_queried_object_id() : (int) get_option( 'page_for_posts' ) );
 	}

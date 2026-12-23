@@ -24,7 +24,7 @@ crédits sont écrits dans les mentions légales : une nouvelle photo s'y ajoute
 
 | Fichier | Où | Source | Crédit |
 |---|---|---|---|
-| `ffb-stage` | Formation | [Stage au GSL Villeurbanne](https://www.ffbillard.com/articles/stage-experte-de-magali-declunder-au-gsl-villeurbanne-3611.html), `photo-56.jpg` | FFB, auteur non indiqué |
+| `ffb-stage` | Formation, page d’un stage | [Stage au GSL Villeurbanne](https://www.ffbillard.com/articles/stage-experte-de-magali-declunder-au-gsl-villeurbanne-3611.html), `photo-56.jpg` | FFB, auteur non indiqué |
 | `umb-coup` | Un article | [Galerie 6](https://www.umb-carom.org/galleries/6), `297f459b…jpg` | UMB, Five&Six |
 | `umb-billes` | Fiche d'un club | [Galerie 5](https://www.umb-carom.org/galleries/5), Coupe du monde, Hô Chi Minh-Ville 2026, `6a41049b…jpg` | UMB, Five&Six |
 | `umb-salle` | Présentation, « Ses engagements » | [Galerie 5](https://www.umb-carom.org/galleries/5), `1761dffa…jpg` | UMB, Five&Six |
