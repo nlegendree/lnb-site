@@ -48,7 +48,7 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - `clubs` (13), `calendrier` (23) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles
   `page-13.html`, `page-23.html` et `page-69.html`.
 - Photo en arrière-plan : classe `lnb-sur-photo` (voile marine, texte blanc), première section de l'accueil, bande `'photo'`,
-  bandeaux des pages sauf Calendrier et Snooker (`lnb_photo_bandeau()`). Photos prises en Normandie, ou de la FFB, de la CEB et de l'UMB, sans
+  bandeaux des pages sauf Snooker (`lnb_photo_bandeau()`). Photos prises en Normandie, ou de la FFB, de la CEB et de l'UMB, sans
   visage reconnaissable, source et crédit notés dans `docs/photos.md`.
 - Une rangée de cartes (publications, étapes) défile sur téléphone : classe `lnb-carrousel`, module `carrousel.js`.
 
@@ -65,7 +65,7 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - Calendrier : la page 23 est faite par LNB Core, bandeau compris (bloc `lnb/calendrier`, `includes/calendrier-*.php`), avec les
   données que l'outil envoie quand la commission publie (`LNB_CALENDRIER_CLE`, une option par saison,
   `lnb_calendrier_<saison>`, liste dans `lnb_calendriers`). Ni cadre ni appel à l'outil. L'aspect est celui de la page
-  publique de `lnb-calendar` (Nathan, 23 décembre 2026) : toute la saison sur une page, sans pagination, saisons gardées,
+  publique de `lnb-calendar` (Nathan, 23 décembre 2026) : toute la saison sur une page, sans pagination, ouverte en haut (boutons « Prochain week-end » et « Haut de page »), saisons gardées,
   aucune annonce de changement. Tout lien vers une date, un joueur ou un club passe par `lnb_core_adresse_calendrier()`.
   Filtres à plusieurs choix : `lnb_core_choix_multiple()` et `cases.js`. Voir `docs/calendrier-dans-le-site.md`.
 - Snooker dans le calendrier : choix « Carambole / Snooker » en haut de la page 23, toujours en vue ; la vue Snooker est à

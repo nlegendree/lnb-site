@@ -33,7 +33,7 @@ est réglée dans « Infos de la ligue ». Dès qu'un calendrier a été reçu, 
 
 | Adresse | Page |
 | --- | --- |
-| `/calendrier/` | La saison en cours, en entier (pas de pages : Nathan, 23 décembre 2026) |
+| `/calendrier/` | La saison en cours, en entier (pas de pages : Nathan, 23 décembre 2026). Elle s'ouvre en haut ; « Prochain week-end » descend au premier samedi ou dimanche qui a des dates, « Haut de page » remonte |
 | `?saison=2025-2026` | Une saison passée, sur toutes les vues |
 | `/calendrier/joueur/`, `/calendrier/joueur/<nom>/` | Chercher un joueur, ses dates |
 | `/calendrier/club/`, `/calendrier/club/<nom>/` | Chercher un club, ce qu'il reçoit |

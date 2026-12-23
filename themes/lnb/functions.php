@@ -35,6 +35,7 @@ function lnb_modules(): array {
 		'documents'  => array(),
 		'cases'      => array(),
 		'menu'       => array(),
+		'clavier'    => array(),
 	);
 }
 
@@ -103,6 +104,7 @@ function lnb_services(): array {
  */
 function lnb_cookies(): void {
 	wp_enqueue_script_module( 'lnb-cookies' );
+	wp_enqueue_script_module( 'lnb-clavier' );
 }
 add_action( 'wp_enqueue_scripts', 'lnb_cookies' );
 
@@ -267,6 +269,7 @@ function lnb_photo_bandeau( int $id ): string {
 		9     => 'exposition-bernay',
 		11    => 'ceb-visee',
 		13    => 'salle-saint-marcel',
+		23    => 'table-pacy',
 		38    => 'table-bernay',
 		69    => 'ceb-trois-billes',
 		71    => 'medailles-evreux',
@@ -298,6 +301,7 @@ function lnb_bandeau_sur_photo( $html ) {
 	);
 }
 add_filter( 'render_block_core/group', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/calendrier', 'lnb_bandeau_sur_photo' );
 add_filter( 'render_block_lnb/clubs', 'lnb_bandeau_sur_photo' );
 add_filter( 'render_block_lnb/documents', 'lnb_bandeau_sur_photo' );
 
