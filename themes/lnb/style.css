@@ -692,8 +692,12 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	object-position: 50% 100%;
 }
 
-.page-id-38 .lnb-sur-photo .lnb-bandeau-photo img {
+:is(.page-id-9, .page-id-11, .page-id-38) .lnb-sur-photo .lnb-bandeau-photo img {
 	object-position: 50% 0;
+}
+
+.page-id-90004 .lnb-sur-photo .lnb-bandeau-photo img {
+	object-position: 50% 85%;
 }
 
 .lnb-bande-photo.lnb-sur-photo::before {
