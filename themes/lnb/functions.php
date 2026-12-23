@@ -50,6 +50,7 @@ function lnb_modules_utiles( $html ) {
 		'lnb-panneau'         => 'feuille',
 		'data-lnb-joueurs'    => 'joueurs',
 		'data-lnb-cases'      => 'cases',
+		'data-lnb-menu'       => 'cases',
 		'lnb-documents-corps' => 'documents',
 		'wp-block-navigation__responsive-container-close' => 'menu',
 	);
@@ -263,23 +264,28 @@ function lnb_photo_bandeau( int $id ): string {
 		return wp_get_attachment_image( $image, '2048x2048', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '100vw' ) );
 	}
 	$photos = array(
-		13  => 'salle-saint-marcel',
-		38  => 'table-bernay',
-		546 => 'stage-cany',
+		9     => 'exposition-bernay',
+		11    => 'table-pacy',
+		13    => 'salle-saint-marcel',
+		38    => 'table-bernay',
+		69    => 'table-evreux',
+		71    => 'medailles-evreux',
+		546   => 'stage-cany',
+		90004 => 'arbitres-bernay',
 	);
 	return isset( $photos[ $id ] ) ? '<img src="' . esc_url( lnb_photo( $photos[ $id ] ) ) . '" alt="" fetchpriority="high">' : '';
 }
 
 /**
- * Pose cette photo derrière le bandeau d'une page (celui du thème, ou celui de la page Clubs).
+ * Pose cette photo derrière le bandeau d'une page (celui du thème, ou celui des pages Clubs et Documents).
  *
  * @param string $html Rendu du bloc.
  */
 function lnb_bandeau_sur_photo( $html ) {
-	if ( ! is_string( $html ) || ! is_page() || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
+	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
 		return $html;
 	}
-	$photo = lnb_photo_bandeau( (int) get_queried_object_id() );
+	$photo = lnb_photo_bandeau( is_page() ? (int) get_queried_object_id() : (int) get_option( 'page_for_posts' ) );
 	return '' === $photo ? $html : (string) preg_replace_callback(
 		'/<section class="([^"]*\blnb-bandeau\b[^"]*)"([^>]*)>/',
 		static fn( array $m ): string => '<section class="' . $m[1] . ' lnb-sur-photo"' . $m[2] . '><figure class="lnb-bandeau-photo">' . $photo . '</figure>',
@@ -289,6 +295,7 @@ function lnb_bandeau_sur_photo( $html ) {
 }
 add_filter( 'render_block_core/group', 'lnb_bandeau_sur_photo' );
 add_filter( 'render_block_lnb/clubs', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/documents', 'lnb_bandeau_sur_photo' );
 
 /**
  * ID d'une page publiée, ou 0.
