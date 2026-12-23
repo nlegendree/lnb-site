@@ -276,6 +276,13 @@ function lnb_apercu_calendrier( int $an ): array {
 			)
 		);
 	}
+	// Un tour annulé, comme l'outil l'envoie.
+	foreach ( $dates as &$date ) {
+		if ( 'LIBRE R2' === $date['competition'] && 'Tour 3' === $date['phase'] ) {
+			$date = array( 'title' => $date['title'] . ', annulé', 'phase' => $date['phase'] . ', annulé', 'cancelled' => true ) + $date;
+		}
+	}
+	unset( $date );
 	$debuts = array_column( $dates, 'start' );
 	$ordre  = array_keys( $dates );
 	array_multisort( $debuts, $ordre, $dates );

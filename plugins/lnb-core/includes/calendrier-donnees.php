@@ -163,12 +163,19 @@ function lnb_core_calendrier_nettoyer( $brut ): ?array {
 			if ( ! $jour( $l['start'] ?? null ) || ! $jour( $l['end'] ?? null ) || $l['end'] < $l['start'] ) {
 				return null;
 			}
+			if ( ! empty( $l['cancelled'] ) ) {
+				// L'outil écrit « Tour 2, annulé » : le nom reste celui du tour, pour garder l'adresse de sa fiche et sa place dans les agendas.
+				foreach ( array( 'title', 'phase' ) as $nom ) {
+					$l[ $nom ] = preg_replace( '/(^|\s*),\s*annulé$/u', '', $texte( $l[ $nom ] ?? '' ) );
+				}
+			}
 			$propre[ $cle ][] = 'official' === $cle
 				? $champs( $l, array( 'start', 'end', 'name', 'place', 'host', 'level', 'mode' ) )
 				: $champs( $l, array( 'start', 'end', 'kind', 'mode', 'category', 'title', 'phase', 'level', 'competition', 'committee', 'host', 'table_size' ) ) + array(
 					'pools'      => array_values( array_filter( $liste( $l['pools'] ?? array() ), 'is_int' ) ),
 					'tables'     => (int) ( $l['tables'] ?? 0 ),
 					'open'       => ! empty( $l['open'] ),
+					'cancelled'  => ! empty( $l['cancelled'] ),
 					'teams'      => array_map( $texte, $liste( $l['teams'] ?? array() ) ),
 					'team_count' => (int) ( $l['team_count'] ?? 0 ),
 					'convened'   => isset( $l['convened'] ) ? $rangs( $l['convened'], $joueurs ) : null,

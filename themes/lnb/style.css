@@ -1897,6 +1897,11 @@ span.lnb-tour {
 	color: var(--wp--preset--color--accent-4);
 }
 
+.lnb-tour-annule {
+	color: var(--wp--preset--color--danger);
+	font-weight: 700;
+}
+
 .lnb-tour-lieu {
 	display: flex;
 	flex-wrap: wrap;

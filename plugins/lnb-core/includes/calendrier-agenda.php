@@ -74,6 +74,15 @@ function lnb_core_agenda_texte( string $cle, string $nom, array $dates ): string
 			/* translators: %s: équipes. */
 			$notes[] = sprintf( __( 'Équipes : %s.', 'lnb-core' ), implode( ', ', $equipes ) );
 		}
+		$titre = lnb_core_titre_tour( $t );
+		if ( ! empty( $t['annule'] ) ) {
+			// La date reste dans l'agenda : si elle disparaissait, personne ne saurait que le tour est annulé.
+			/* translators: %s: compétition. */
+			$titre = sprintf( __( 'Annulé : %s', 'lnb-core' ), $titre );
+		} elseif ( $club ) {
+			/* translators: %s: compétition. */
+			$titre = sprintf( __( 'Réception : %s', 'lnb-core' ), $titre );
+		}
 		$lieu = $t['clubs'];
 		$fin  = (string) array_pop( $lieu );
 		$uid  = null === $rang ? $t['adresse'] : lnb_core_index_dates()['tours'][ $rang ];
@@ -89,8 +98,7 @@ function lnb_core_agenda_texte( string $cle, string $nom, array $dates ): string
 			'DTSTART;VALUE=DATE:' . str_replace( '-', '', $t['start'] ),
 			// La fin d'une date « toute la journée » est le lendemain de son dernier jour.
 			'DTEND;VALUE=DATE:' . gmdate( 'Ymd', (int) strtotime( $t['end'] . ' 12:00 UTC +1 day' ) ),
-			/* translators: %s: compétition. */
-			'SUMMARY:' . $texte( $club ? sprintf( __( 'Réception : %s', 'lnb-core' ), lnb_core_titre_tour( $t ) ) : lnb_core_titre_tour( $t ) ),
+			'SUMMARY:' . $texte( $titre ),
 			'LOCATION:' . $texte( $lieu ? implode( ', ', $lieu ) . ' ' . __( 'ou', 'lnb-core' ) . ' ' . $fin : $fin ),
 			'DESCRIPTION:' . $texte( implode( "\n", array_filter( $notes ) ) ),
 			'URL:' . lnb_core_adresse_calendrier( 'date', $t['adresse'] ),

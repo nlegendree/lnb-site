@@ -184,7 +184,7 @@ function lnb_core_calendrier_titre(): array {
 	if ( 'date' === $vue ) {
 		$date = lnb_core_affiche();
 		$jour = lcfirst( lnb_core_jour( $date['start'], $date['end'] ) ) . ' ' . substr( $date['end'], 0, 4 );
-		return array( lnb_core_titre_tour( $date ), ( $date['start'] === $date['end'] ? '' : __( 'du', 'lnb-core' ) . ' ' ) . $jour . ', ' . lnb_core_lieu( $date ) );
+		return array( lnb_core_titre_tour( $date ) . ( empty( $date['annule'] ) ? '' : ', ' . __( 'annulé', 'lnb-core' ) ), ( $date['start'] === $date['end'] ? '' : __( 'du', 'lnb-core' ) . ' ' ) . $jour . ', ' . lnb_core_lieu( $date ) );
 	}
 	$ligne  = __( 'Toutes les dates de la saison, mois par mois.', 'lnb-core' );
 	$publie = date_create_immutable( (string) ( lnb_core_calendrier()['published_at'] ?? '' ) );
@@ -582,7 +582,7 @@ function lnb_core_jour_court( string $debut, string $fin ): string {
  */
 function lnb_core_calendrier_prochaine( array $lignes, string $vue, array $affiche ): string {
 	$aujourdhui = wp_date( 'Y-m-d' );
-	$lignes     = array_filter( $lignes, static fn( array $l ): bool => $l['end'] >= $aujourdhui );
+	$lignes     = array_filter( $lignes, static fn( array $l ): bool => $l['end'] >= $aujourdhui && empty( $l['annule'] ) );
 	usort( $lignes, static fn( array $a, array $b ): int => strcmp( $a['start'], $b['start'] ) );
 	if ( ! $lignes ) {
 		return '';
@@ -743,7 +743,7 @@ function lnb_core_ligne_depliable( array $tour ): string {
 		. '<details class="lnb-tour-depliable"><summary class="lnb-tour">' . $corps . lnb_core_icone( 'bas', 20 ) . '</summary><div class="lnb-tour-suite"><div>'
 		. ( $tour['selon'] ? '<span class="lnb-selon">' . esc_html__( 'selon qualification', 'lnb-core' ) . '</span>' : '' )
 		. ( $lieu === $tour['host'] ? '' : '<p>' . esc_html( $lieu ) . '</p>' ) . '</div><div class="wp-block-buttons">'
-		. lnb_core_bouton( lnb_core_adresse_calendrier( 'agenda', 'date-' . $tour['adresse'] ), __( 'Ajouter à mon agenda', 'lnb-core' ), true, 'agenda' )
+		. ( empty( $tour['annule'] ) ? lnb_core_bouton( lnb_core_adresse_calendrier( 'agenda', 'date-' . $tour['adresse'] ), __( 'Ajouter à mon agenda', 'lnb-core' ), true, 'agenda' ) : '' )
 		. lnb_core_bouton( $fiche, __( 'Voir la fiche', 'lnb-core' ), false ) . '</div></div></details></li>';
 }
 
@@ -848,7 +848,7 @@ function lnb_core_fiche_date( array $tour ): string {
 			? sprintf( _n( '%d joueur convoqué', '%d joueurs convoqués', $n, 'lnb-core' ), $n )
 			/* translators: %d: nombre de joueurs. */
 			: sprintf( _n( '%d joueur engagé', '%d joueurs engagés', $n, 'lnb-core' ), $n );
-		$note  = $convoques || ! $poules || $n <= array_sum( $poules ) ? '' : __( 'La convocation dira qui joue, et dans quel club.', 'lnb-core' );
+		$note  = $convoques || ! empty( $tour['annule'] ) || ! $poules || $n <= array_sum( $poules ) ? '' : __( 'La convocation dira qui joue, et dans quel club.', 'lnb-core' );
 		$html .= lnb_core_fiche_liste( $titre, $note, array_map( static fn( int $r ): array => array( $calendrier['players'][ $r ]['name'], $calendrier['players'][ $r ]['club'], lnb_core_adresse_calendrier( 'joueur', lnb_core_cle_courte( $calendrier['players'][ $r ]['id'] ) ) ), array_values( $rangs ) ) );
 	}
 	if ( $tour['selon'] ) {
@@ -856,7 +856,7 @@ function lnb_core_fiche_date( array $tour ): string {
 	}
 	// La fiche du club qui reçoit : adresse, itinéraire.
 	$fiche = 1 === count( $tour['clubs'] ) && $dates ? lnb_core_fiche_du_club( $tour['clubs'][0] ) : '';
-	$html .= '<div class="wp-block-buttons">' . lnb_core_bouton( lnb_core_adresse_calendrier( 'agenda', 'date-' . $tour['adresse'] ), __( 'Ajouter à mon agenda', 'lnb-core' ), true, 'agenda' )
+	$html .= '<div class="wp-block-buttons">' . ( empty( $tour['annule'] ) ? lnb_core_bouton( lnb_core_adresse_calendrier( 'agenda', 'date-' . $tour['adresse'] ), __( 'Ajouter à mon agenda', 'lnb-core' ), true, 'agenda' ) : '' )
 		. ( '' === $fiche ? '' : lnb_core_bouton( $fiche, __( 'Venir au club', 'lnb-core' ), false, 'lieu' ) ) . '</div>';
 	return lnb_core_bande( 'lnb-fiche-date', 'page', '', '', ( empty( $calendrier['exemple'] ) ? '' : lnb_core_mention_exemple() ) . $html );
 }
