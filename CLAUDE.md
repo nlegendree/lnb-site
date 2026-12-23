@@ -91,8 +91,8 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   des places, liste d'attente, et un mail quand une place se libère. La page montre nom et club, jamais l'e-mail, reste hors des
   moteurs de recherche et n'affiche plus de noms une fois le stage fini ; tout est effacé 90 jours après. Aucun inscrit réel,
   ni le nom du responsable des stages, dans ce dépôt. Chacun annule par le lien signé de son mail, après confirmation (ouvrir le
-  lien n'annule rien). Heures sans espace : `lnb_core_heures()`. Trois présentations de la liste (`lnb_core_liste_stages()`), à
-  comparer dans l'aperçu : n'en garder qu'une au choix de Nathan. Écrans : `includes/stages-administration.php`.
+  lien n'annule rien). Heures sans espace : `lnb_core_heures()`. La liste est un tableau
+  (`lnb_core_tableau_stages()`, choix de Nathan, 23 décembre 2026). Écrans : `includes/stages-administration.php`.
 - L'adresse du calendrier et celle de la commission sont des réglages. Aucun calendrier reçu ou aucune date à venir : le bloc
   « Prochaines dates » ne s'affiche pas.
 

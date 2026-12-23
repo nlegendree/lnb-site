@@ -305,39 +305,6 @@ function lnb_core_etiquette_places( array $stage ): string {
 }
 
 /**
- * Un stage dans la liste : la ligne entière mène à sa page.
- *
- * @param array<string, mixed> $stage Stage.
- */
-function lnb_core_ligne_stage( array $stage ): string {
-	$jour  = date_create_immutable( $stage['debut'], wp_timezone() );
-	$quand = $stage['fin'] > $stage['debut'] ? ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ) : '';
-	$noms  = wp_list_pluck( $stage['formateurs'], 'nom' );
-	return '<li><a class="lnb-tour lnb-stage-ligne" href="' . esc_url( $stage['url'] ) . '"><span class="lnb-tour-jour">' . esc_html( (string) wp_date( 'D', $jour->getTimestamp() ) )
-		. '<strong>' . esc_html( $jour->format( 'j' ) ) . '</strong>' . esc_html( mb_strtolower( (string) wp_date( 'M', $jour->getTimestamp() ) ) ) . '</span>'
-		. '<span class="lnb-tour-corps"><span class="lnb-tour-nom">' . esc_html( $stage['titre'] ) . '</span>'
-		. ( '' === $quand ? '' : '<span>' . esc_html( $quand ) . '</span>' )
-		. ( '' === $stage['lieu'] ? '' : '<span>' . esc_html( $stage['lieu'] ) . '</span>' )
-		/* translators: %s: noms des formateurs. */
-		. ( $noms ? '<span class="lnb-tour-comite">' . esc_html( sprintf( __( 'Avec %s', 'lnb-core' ), wp_sprintf( '%l', $noms ) ) ) . '</span>' : '' )
-		. '</span>' . lnb_core_etiquette_places( $stage ) . lnb_core_icone( 'chevron', 22 ) . '</a></li>';
-}
-
-/**
- * Les stages, dans l'une des trois présentations.
- *
- * @param array<int, array<string, mixed>> $stages       Stages, du plus proche au plus lointain.
- * @param string                           $presentation « liste », « tableau » ou « calendrier ».
- */
-function lnb_core_liste_stages( array $stages, string $presentation = 'liste' ): string {
-	return match ( $presentation ) {
-		'tableau'    => lnb_core_tableau_stages( $stages ),
-		'calendrier' => lnb_core_calendrier_stages( $stages ),
-		default      => '<ul class="lnb-tours lnb-tours-club">' . implode( '', array_map( 'lnb_core_ligne_stage', $stages ) ) . '</ul>',
-	};
-}
-
-/**
  * Les stages en tableau : une ligne par stage, cliquable en entier. Sur téléphone, le lieu et les formateurs passent sous
  * le nom.
  *
@@ -356,49 +323,6 @@ function lnb_core_tableau_stages( array $stages ): string {
 		$titres .= '<th scope="col">' . esc_html( $titre ) . '</th>';
 	}
 	return '<table class="lnb-stages-tableau"><thead><tr>' . $titres . '</tr></thead><tbody>' . $lignes . '</tbody></table>';
-}
-
-/**
- * Les stages en calendrier : un mois par stage ou plus, ses jours de stage marqués, et les stages du mois dessous. Un mois
- * sans stage n'est pas montré.
- *
- * @param array<int, array<string, mixed>> $stages Stages.
- */
-function lnb_core_calendrier_stages( array $stages ): string {
-	$mois  = array();
-	$jours = array();
-	foreach ( $stages as $s ) {
-		$mois[ substr( $s['debut'], 0, 7 ) ][] = $s;
-		for ( $jour = date_create_immutable( $s['debut'], wp_timezone() ), $n = 0; $jour && $jour->format( 'Y-m-d' ) <= $s['fin'] && $n < 31; $jour = $jour->modify( '+1 day' ), $n++ ) {
-			$jours[ $jour->format( 'Y-m-d' ) ] ??= $s;
-		}
-	}
-	$semaine = '';
-	foreach ( range( 5, 11 ) as $n ) { // Le 5 janvier 2026 est un lundi.
-		$jour     = new DateTimeImmutable( "2026-01-$n 12:00", wp_timezone() );
-		$semaine .= '<th scope="col" abbr="' . esc_attr( (string) wp_date( 'l', $jour->getTimestamp() ) ) . '">' . esc_html( ucfirst( mb_substr( (string) wp_date( 'l', $jour->getTimestamp() ), 0, 1 ) ) ) . '</th>';
-	}
-	$html = '';
-	foreach ( $mois as $cle => $liste ) {
-		$premier = new DateTimeImmutable( $cle . '-01 12:00', wp_timezone() );
-		$nom     = ucfirst( (string) wp_date( 'F Y', $premier->getTimestamp() ) );
-		$vides   = (int) $premier->format( 'N' ) - 1;
-		$total   = (int) $premier->format( 't' );
-		$cases   = '';
-		for ( $case = 1 - $vides; $case <= (int) ( ceil( ( $vides + $total ) / 7 ) * 7 ) - $vides; $case++ ) {
-			$date   = $case > 0 && $case <= $total ? sprintf( '%s-%02d', $cle, $case ) : '';
-			$s      = $jours[ $date ] ?? null;
-			$cases .= ( ( $case + $vides - 1 ) % 7 ? '' : ( $cases ? '</tr><tr>' : '<tr>' ) ) . '<td>'
-				/* translators: 1: jour, 2: nom du stage. */
-				. ( $s ? '<a href="' . esc_url( $s['url'] ) . '" aria-label="' . esc_attr( sprintf( __( '%1$s : %2$s', 'lnb-core' ), lnb_core_jours_stage( $date, $date ), $s['titre'] ) ) . '">' . $case . '</a>' : ( '' === $date ? '' : $case ) ) . '</td>';
-		}
-		$fiches = '';
-		foreach ( $liste as $s ) {
-			$fiches .= '<li><a href="' . esc_url( $s['url'] ) . '"><strong>' . esc_html( $s['titre'] ) . '</strong><span>' . esc_html( ucfirst( lnb_core_jours_stage( $s['debut'], $s['fin'] ) ) ) . '</span>' . ( '' === $s['lieu'] ? '' : '<span>' . esc_html( $s['lieu'] ) . '</span>' ) . lnb_core_etiquette_places( $s ) . '</a></li>';
-		}
-		$html .= '<section class="lnb-stages-mois"><h3>' . esc_html( $nom ) . '</h3><table><caption class="screen-reader-text">' . esc_html( $nom ) . '</caption><thead><tr>' . $semaine . '</tr></thead><tbody>' . $cases . '</tr></tbody></table><ul>' . $fiches . '</ul></section>';
-	}
-	return '<div class="lnb-stages-calendrier">' . $html . '</div>';
 }
 
 /**
@@ -430,19 +354,7 @@ function lnb_core_bloc_stages( array $attributs ): string {
 		return lnb_core_exemple_stages();
 	}
 	$stages = lnb_core_stages_a_venir();
-	if ( ! $stages ) {
-		return '';
-	}
-	if ( ! lnb_core_exemples() ) {
-		return '<div class="wp-block-lnb-stages">' . lnb_core_liste_stages( $stages ) . '</div>';
-	}
-	// Dans l'aperçu seulement : passer d'une présentation à l'autre, le temps que la ligue choisisse.
-	$choix = isset( $_GET['presentation'] ) && is_string( $_GET['presentation'] ) ? sanitize_key( $_GET['presentation'] ) : 'liste'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple lecture.
-	$liens = '';
-	foreach ( array( 'liste' => __( 'Liste', 'lnb-core' ), 'tableau' => __( 'Tableau', 'lnb-core' ), 'calendrier' => __( 'Calendrier', 'lnb-core' ) ) as $cle => $nom ) {
-		$liens .= '<a href="' . esc_url( add_query_arg( 'presentation', $cle ) . '#stages' ) . '"' . ( $cle === $choix ? ' aria-current="true"' : '' ) . '>' . esc_html( $nom ) . '</a>';
-	}
-	return '<div class="wp-block-lnb-stages">' . lnb_core_mention_exemple() . '<nav class="lnb-presentations" aria-label="' . esc_attr__( 'Présentation des stages', 'lnb-core' ) . '"><span>' . esc_html__( 'Comparer :', 'lnb-core' ) . '</span>' . $liens . '</nav>' . lnb_core_liste_stages( $stages, $choix ) . '</div>';
+	return $stages ? '<div class="wp-block-lnb-stages">' . ( lnb_core_exemples() ? lnb_core_mention_exemple() : '' ) . lnb_core_tableau_stages( $stages ) . '</div>' : '';
 }
 
 /**
@@ -504,7 +416,7 @@ function lnb_core_bloc_stage( array $attributs, string $contenu, WP_Block $bloc 
 }
 
 /**
- * Exemples pour la page Design system : lignes de stages, fiche d'un formateur, liste des inscrits.
+ * Exemples pour la page Design system : tableau des stages, fiche d'un formateur, liste des inscrits.
  */
 function lnb_core_exemple_stages(): string {
 	$jour      = static fn( int $n ): string => (string) wp_date( 'Y-m-d', time() + $n * DAY_IN_SECONDS );
@@ -543,7 +455,7 @@ function lnb_core_exemple_stages(): string {
 			'masque' => 2 === $n,
 		);
 	}
-	return '<div class="wp-block-lnb-stages">' . lnb_core_mention_exemple() . implode( '', array_map( static fn( string $p ): string => lnb_core_liste_stages( array( $stage, $complet ), $p ), array( 'liste', 'tableau', 'calendrier' ) ) ) . '</div>'
+	return '<div class="wp-block-lnb-stages">' . lnb_core_mention_exemple() . lnb_core_tableau_stages( array( $stage, $complet ) ) . '</div>'
 		. '<div class="wp-block-lnb-stage"><div class="lnb-stage-corps">' . lnb_core_fiche_formateur( $formateur ) . lnb_core_liste_inscrits( $inscrits, 2 ) . '</div></div>';
 }
 
