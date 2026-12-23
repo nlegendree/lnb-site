@@ -2551,7 +2551,8 @@ ul.lnb-dossiers > li + li,
 	width: 100%;
 }
 
-/* « Haut de page » : à côté de « Filtrer » sur téléphone, seul en bas à droite sur ordinateur. */
+/* « Haut de page » : à côté de « Filtrer » sur téléphone. Sur ordinateur, contre le bord droit de l'écran, dans la
+   marge, pour ne jamais recouvrir la liste ; le libellé s'affiche quand la marge est assez large. */
 .lnb-haut {
 	box-sizing: border-box;
 	display: flex;
@@ -2569,7 +2570,7 @@ ul.lnb-dossiers > li + li,
 	text-decoration: none;
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 1719.98px) {
 	/* La flèche suffit ; le libellé reste lu par les lecteurs d'écran. */
 	.lnb-haut {
 		width: 52px;
@@ -2583,7 +2584,9 @@ ul.lnb-dossiers > li + li,
 		overflow: hidden;
 		clip-path: inset(50%);
 	}
+}
 
+@media (max-width: 767.98px) {
 	.lnb-barre-filtre button {
 		flex: 1;
 		width: auto;
@@ -2670,7 +2673,7 @@ ul.lnb-dossiers > li + li,
 
 	.lnb-barre-filtre {
 		justify-content: flex-end;
-		padding-inline: 24px;
+		padding-inline: 8px;
 		border: 0;
 		background: none;
 		pointer-events: none;
@@ -2681,8 +2684,15 @@ ul.lnb-dossiers > li + li,
 	}
 
 	.lnb-haut {
+		min-height: 48px;
 		box-shadow: var(--wp--preset--shadow--flottant);
 		pointer-events: auto;
+	}
+
+	@media (max-width: 1719.98px) {
+		.lnb-haut {
+			width: 48px;
+		}
 	}
 
 	/* Inutile tant qu'on est en haut. */
