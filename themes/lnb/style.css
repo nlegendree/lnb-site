@@ -59,10 +59,15 @@ body {
 	outline: 0;
 }
 
-/* Après un clic, le navigateur montre le contour dès qu'on appuie sur une touche, même Maj : on attend une vraie touche
-   (assets/js/clavier.js). Un champ où l'on écrit garde le sien. */
-.lnb-souris :is(:focus-visible:not(input, textarea), .lnb-segments :focus-visible + span, .is-style-lnb-carte:has(a:focus-visible)) {
+/* Le contour est pour le clavier : il attend la touche Tab (assets/js/clavier.js), aussi dans un champ, où le navigateur
+   le montre même au clic. À la souris, le bord du champ fonce. */
+.lnb-souris :is(:focus, .lnb-segments :focus + span, .is-style-lnb-carte:has(a:focus)) {
 	outline: 0 !important;
+}
+
+.lnb-souris :is(input, textarea, .lnb-liste-champ):focus {
+	border-color: var(--wp--preset--color--accent-1);
+	box-shadow: inset 0 0 0 0.5px var(--wp--preset--color--accent-1);
 }
 
 .lnb-pied a:focus-visible {
@@ -2737,10 +2742,14 @@ ul.lnb-dossiers > li + li,
 	margin-block-start: 24px;
 }
 
+/* Sous la photo : les onglets et les filtres, tout de suite. */
 .lnb-calendrier-outils {
 	display: grid;
 	gap: 20px;
-	margin-block-start: 16px;
+}
+
+.lnb-calendrier-dates > .lnb-colonne:has(> .lnb-calendrier-outils) {
+	padding-block-start: 16px;
 }
 
 /* Onglets : des liens, celui de la page est souligné. */
@@ -2780,17 +2789,8 @@ ul.lnb-dossiers > li + li,
 }
 
 /* Sur la photo du bandeau, le choix retenu est blanc, les autres laissent voir la photo. */
-.lnb-sur-photo :is(.lnb-onglets a, .lnb-champ-libelle, .lnb-chapeau) {
+.lnb-sur-photo .lnb-chapeau {
 	color: #fff;
-}
-
-.lnb-sur-photo .lnb-onglets nav,
-.lnb-sur-photo .lnb-filtres {
-	border-color: rgb(255 255 255 / 0.4);
-}
-
-.lnb-sur-photo .lnb-onglets a[aria-current] {
-	border-color: #fff;
 }
 
 .lnb-sur-photo .lnb-choix a {
@@ -2810,38 +2810,6 @@ ul.lnb-dossiers > li + li,
 
 .lnb-sur-photo .lnb-abonner > summary {
 	border-color: #fff;
-}
-
-@media (min-width: 768px) {
-	.lnb-sur-photo .lnb-segments :checked + span,
-	.lnb-sur-photo .lnb-segments label:hover :checked + span {
-		border-color: #fff;
-	}
-}
-
-.lnb-sur-photo .lnb-cases {
-	color: var(--wp--preset--color--contrast);
-}
-
-.lnb-sur-photo .lnb-cases .lnb-liste-choix label {
-	color: inherit !important;
-}
-
-@media (max-width: 767.98px) {
-	/* Le panneau des filtres est blanc, même ouvert depuis un bandeau en photo. */
-	.lnb-sur-photo .lnb-panneau :is(label, .lnb-champ-libelle) {
-		color: var(--wp--preset--color--contrast) !important;
-	}
-
-	.lnb-sur-photo form.lnb-panneau > button[type="submit"] {
-		border-color: var(--wp--preset--color--accent-1);
-		background: var(--wp--preset--color--accent-1);
-		color: #fff;
-	}
-
-	.lnb-sur-photo .lnb-panneau :focus-visible {
-		outline-color: var(--wp--preset--color--focus);
-	}
 }
 
 /* « S'abonner à l'agenda » : un bouton, ses choix dessous. */
