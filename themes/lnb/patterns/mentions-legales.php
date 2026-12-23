@@ -35,5 +35,6 @@ echo lnb_section(
 );
 echo lnb_section(
 	lnb_titre( __( 'Textes et photos', 'lnb' ) ),
-	lnb_texte( __( 'Ils appartiennent à la ligue ou à leurs auteurs. Une personne photographiée peut demander le retrait de sa photo, par la même page.', 'lnb' ) )
+	lnb_texte( __( 'Ils appartiennent à la ligue ou à leurs auteurs. Une personne photographiée peut demander le retrait de sa photo, par la même page.', 'lnb' ) ),
+	lnb_texte( __( 'Photos des bandeaux : ligue et clubs de Normandie, Fédération Française de Billard, Confédération Européenne de Billard (Helga Ackermann, Touch-PR), Union Mondiale de Billard (Five&amp;Six).', 'lnb' ) )
 );

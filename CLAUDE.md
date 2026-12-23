@@ -48,8 +48,8 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - `clubs` (13), `calendrier` (23) et `documents` (69) sont des pages faites par LNB Core, bandeau compris : modèles
   `page-13.html`, `page-23.html` et `page-69.html`.
 - Photo en arrière-plan : classe `lnb-sur-photo` (voile marine, texte blanc), première section de l'accueil, bande `'photo'`,
-  bandeaux des pages sauf Calendrier et Snooker (`lnb_photo_bandeau()`). Photos prises en Normandie, sans visage reconnaissable,
-  source notée dans `docs/photos.md`.
+  bandeaux des pages sauf Calendrier et Snooker (`lnb_photo_bandeau()`). Photos prises en Normandie, ou de la FFB, de la CEB et de l'UMB, sans
+  visage reconnaissable, source et crédit notés dans `docs/photos.md`.
 - Une rangée de cartes (publications, étapes) défile sur téléphone : classe `lnb-carrousel`, module `carrousel.js`.
 
 ## Extension LNB Core

@@ -265,12 +265,12 @@ function lnb_photo_bandeau( int $id ): string {
 	}
 	$photos = array(
 		9     => 'exposition-bernay',
-		11    => 'table-pacy',
+		11    => 'ceb-visee',
 		13    => 'salle-saint-marcel',
 		38    => 'table-bernay',
-		69    => 'table-evreux',
+		69    => 'ceb-trois-billes',
 		71    => 'medailles-evreux',
-		546   => 'stage-cany',
+		546   => 'ffb-stage',
 		90004 => 'arbitres-bernay',
 	);
 	return isset( $photos[ $id ] ) ? '<img src="' . esc_url( lnb_photo( $photos[ $id ] ) ) . '" alt="" fetchpriority="high">' : '';
@@ -282,10 +282,14 @@ function lnb_photo_bandeau( int $id ): string {
  * @param string $html Rendu du bloc.
  */
 function lnb_bandeau_sur_photo( $html ) {
-	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
+	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() || is_singular( array( 'post', 'lnb_club' ) ) ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
 		return $html;
 	}
-	$photo = lnb_photo_bandeau( is_page() ? (int) get_queried_object_id() : (int) get_option( 'page_for_posts' ) );
+	if ( is_single() ) {
+		$photo = '<img src="' . esc_url( lnb_photo( is_singular( 'lnb_club' ) ? 'umb-billes' : 'umb-coup' ) ) . '" alt="" fetchpriority="high">';
+	} else {
+		$photo = lnb_photo_bandeau( is_page() ? (int) get_queried_object_id() : (int) get_option( 'page_for_posts' ) );
+	}
 	return '' === $photo ? $html : (string) preg_replace_callback(
 		'/<section class="([^"]*\blnb-bandeau\b[^"]*)"([^>]*)>/',
 		static fn( array $m ): string => '<section class="' . $m[1] . ' lnb-sur-photo"' . $m[2] . '><figure class="lnb-bandeau-photo">' . $photo . '</figure>',

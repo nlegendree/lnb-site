@@ -128,6 +128,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	position: sticky;
 	z-index: 20;
 	top: var(--wp-admin--admin-bar--height, 0px);
+	box-shadow: 0 1px 0 var(--lnb-trait-bandeau); /* Une ligne fine, sans changer la hauteur. */
 	view-transition-name: lnb-entete;
 }
 
@@ -488,14 +489,14 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 		min-height: var(--lnb-entete);
 	}
 
-	/* Barre épaisse sous la rubrique : grise au survol, marine pour la page affichée ; elle glisse d'une page à l'autre. */
+	/* Barre juste sous la rubrique : grise au survol, marine pour la page affichée ; elle glisse d'une page à l'autre. */
 	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
 		content: "";
 		position: absolute;
+		top: calc(50% + 14px);
 		right: 0;
-		bottom: 0;
 		left: 0;
-		height: 4px;
+		height: 3px;
 		background: var(--wp--preset--color--accent-6);
 		transform: scaleX(0);
 		transition: transform 0.3s var(--lnb-courbe);
@@ -691,7 +692,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	object-position: 50% 100%;
 }
 
-:is(.page-id-9, .page-id-11, .page-id-38) .lnb-sur-photo .lnb-bandeau-photo img {
+:is(.page-id-9, .page-id-38) .lnb-sur-photo .lnb-bandeau-photo img {
 	object-position: 50% 0;
 }
 
@@ -705,7 +706,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 
 .lnb-sur-photo > .lnb-colonne > :is(h2, p),
 .lnb-sur-photo form label,
-.lnb-sur-photo :is(h1, .lnb-chapeau),
+.lnb-sur-photo :is(h1, .lnb-chapeau, .wp-block-post-date),
 .lnb-sur-photo > .lnb-colonne > .wp-block-group > p {
 	color: #fff !important;
 }
@@ -891,14 +892,14 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	}
 
 	/* Deux boutons dans une page : côte à côte, de même taille. */
-	.lnb-bandeau-accueil .wp-block-buttons:has(> :nth-child(2):last-child),
+	:is(.lnb-bandeau-accueil, .lnb-bande) .wp-block-buttons:has(> :nth-child(2):last-child),
 	.lnb-contenu > :is(.lnb-section, .lnb-groupe) > .wp-block-buttons:has(> :nth-child(2):last-child) {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 10px;
 	}
 
-	.lnb-bandeau-accueil .wp-block-buttons:has(> :nth-child(2):last-child) .wp-block-button__link,
+	:is(.lnb-bandeau-accueil, .lnb-bande) .wp-block-buttons:has(> :nth-child(2):last-child) .wp-block-button__link,
 	.lnb-contenu > :is(.lnb-section, .lnb-groupe) > .wp-block-buttons:has(> :nth-child(2):last-child) .wp-block-button__link {
 		display: flex;
 		align-items: center;
