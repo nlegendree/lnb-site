@@ -80,13 +80,21 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
   (`LNB_EXEMPLES`, posée par `playground/apercu.php`, jamais en production).
 - Espace ligue : `/espace-ligue/` (`includes/espace.php`), en service seulement avec la connexion unique.
 - Administration simplifiée (`includes/simplification.php`, `includes/tableau-de-bord.php`) pour tout compte sans
-  `manage_options`, au strict minimum : articles, clubs, comité directeur, infos de la ligue. On masque, on ne supprime
+  `manage_options`, au strict minimum : articles, stages, clubs, comité directeur, infos de la ligue. On masque, on ne supprime
   pas. Une page nouvelle s'ajoute à `lnb_core_pages_du_site()`. Le tableau de bord suit celui du BCS : actions
   en gros boutons, puis le site page par page (`lnb_core_pages_a_changer()`, `lnb_core_pages_automatiques()`) ; tout ce qui
   se clique est un bouton. Mode d'emploi : `docs/guide-de-la-redaction.md`.
 - Mise en place du vrai site (`includes/reprise.php`, écran dans Outils, `wp lnb reprise`) : pose le contenu de
   `donnees/reprise.json`, écrit par `tools/export/reprise.mjs` à partir de `content.xml`. À relancer après `to-wxr.mjs`.
   Toujours réversible. Le formulaire de contact est `donnees/formulaire.txt`, pour l'aperçu comme pour le vrai site.
+- Stages (`includes/stages.php`, type `lnb_stage`, `/formation/stages/…`) : saisis sur le site, listés dans Formation. Une fiche
+  de formateur (`lnb_formateur`) est écrite une fois et reprise dans chaque stage ; sans l'accord de la personne, seul son nom
+  s'affiche. Inscription en ligne (`includes/inscriptions.php`) : le rang est l'ordre d'arrivée, jamais enregistré ; au-delà
+  des places, liste d'attente, et un mail quand une place se libère. La page montre nom et club, jamais l'e-mail, reste hors des
+  moteurs de recherche et n'affiche plus de noms une fois le stage fini ; tout est effacé 90 jours après. Aucun inscrit réel,
+  ni le nom du responsable des stages, dans ce dépôt. Chacun annule par le lien signé de son mail, après confirmation (ouvrir le
+  lien n'annule rien). Règlements notés dans l'écran « Inscrits » seulement (`lnb_reglement`), jamais sur le site. Heures sans espace : `lnb_core_heures()`. La liste est un tableau
+  (`lnb_core_tableau_stages()`, choix de Nathan, 23 décembre 2026). Écrans : `includes/stages-administration.php`.
 - L'adresse du calendrier et celle de la commission sont des réglages. Aucun calendrier reçu ou aucune date à venir : le bloc
   « Prochaines dates » ne s'affiche pas.
 

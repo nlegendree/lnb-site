@@ -29,6 +29,7 @@ echo lnb_section(
 echo lnb_section(
 	lnb_titre( __( 'Données personnelles', 'lnb' ), 2, 'donnees' ),
 	lnb_texte( __( 'Le formulaire de contact demande un nom, une adresse e-mail et un message. Ils servent uniquement à répondre, et sont effacés au plus tard trois ans après.', 'lnb' ) ),
+	lnb_texte( __( 'L’inscription à un stage demande un nom, un club et une adresse e-mail. Le nom et le club sont affichés sur la page du stage jusqu’à sa fin ; l’adresse sert seulement à écrire au sujet du stage. La ligue note aussi le règlement, sans l’afficher. Tout est effacé trois mois après. Pour masquer un nom, il suffit de le demander.', 'lnb' ) ),
 	lnb_texte( __( 'L’agenda, les plans et les vidéos d’autres sites ne sont chargés qu’avec votre accord : ', 'lnb' ) . '<a href="' . esc_url( lnb_url( 'cookies' ) ) . '">' . __( 'voir la politique de cookies', 'lnb' ) . '</a>' ),
 	lnb_texte( __( 'Pour voir, corriger ou effacer vos données, écrivez à la ligue par ', 'lnb' ) . '<a href="' . esc_url( lnb_url_contact( 'Données personnelles' ) ) . '">' . __( 'la page Contact', 'lnb' ) . '</a>' ),
 	lnb_texte( __( 'En cas de désaccord, vous pouvez saisir la CNIL (www.cnil.fr).', 'lnb' ) )

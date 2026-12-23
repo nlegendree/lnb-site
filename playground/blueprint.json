@@ -196,6 +196,13 @@
 		{
 			"step": "runPHP",
 			"progress": {
+				"caption": "Stages, formateurs et inscrits inventés"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; lnb_apercu_stages();"
+		},
+		{
+			"step": "runPHP",
+			"progress": {
 				"caption": "Adresses des pages"
 			},
 			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'show_on_front', 'page' ); update_option( 'page_on_front', 7 ); update_option( 'page_for_posts', 71 ); global $wp_rewrite; $wp_rewrite->set_permalink_structure( '/%year%/%monthnum%/%day%/%postname%/' ); flush_rewrite_rules( true );"

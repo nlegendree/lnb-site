@@ -1,7 +1,7 @@
 <?php
 /**
  * Blocs de la ligue, rendus par le serveur (planches S02 à S07). Le rendu de chacun est avec ses données : clubs.php,
- * calendrier.php, documents.php, actualites.php. Balisage nu et classes lnb- : la mise en forme est dans le thème.
+ * calendrier.php, documents.php, actualites.php, stages.php. Balisage nu et classes lnb- : la mise en forme est dans le thème.
  *
  * @package LNB_Core
  */
@@ -73,6 +73,21 @@ function lnb_core_blocs(): array {
 			'attributes'      => array(),
 			'uses_context'    => array( 'postId', 'postType' ),
 			'render_callback' => 'lnb_core_bloc_club',
+		),
+		'lnb/stages'           => array(
+			'title'           => __( 'Stages', 'lnb-core' ),
+			'description'     => __( 'Les stages à venir, avec leurs places. Ils se gèrent dans « Stages ».', 'lnb-core' ),
+			'icon'            => 'welcome-learn-more',
+			'attributes'      => array( 'exemple' => $exemple ),
+			'render_callback' => 'lnb_core_bloc_stages',
+		),
+		'lnb/stage'            => array(
+			'title'           => __( 'Page d’un stage', 'lnb-core' ),
+			'description'     => __( 'Places, formateurs, inscription et inscrits du stage affiché.', 'lnb-core' ),
+			'icon'            => 'welcome-learn-more',
+			'attributes'      => array(),
+			'uses_context'    => array( 'postId', 'postType' ),
+			'render_callback' => 'lnb_core_bloc_stage',
 		),
 		'lnb/espace'           => array(
 			'title'           => __( 'Espace ligue', 'lnb-core' ),

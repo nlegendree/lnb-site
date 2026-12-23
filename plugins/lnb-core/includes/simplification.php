@@ -2,7 +2,7 @@
 /**
  * Administration simplifiée, pour tout compte qui n'est pas administrateur.
  *
- * Presque tout se remplit seul. Le menu ne garde que le reste : actualités, clubs, comité directeur, infos de la ligue.
+ * Presque tout se remplit seul. Le menu ne garde que le reste : actualités, stages, clubs, comité directeur, infos de la ligue.
  * Les autres pages s'ouvrent depuis le tableau de bord. Les pages du site se modifient, mais ne changent ni d'adresse, ni de place, et ne se suppriment pas. Les administrateurs
  * gardent tout. On masque des écrans, on n'en supprime aucun : les droits restent ceux de WordPress.
  *
@@ -169,7 +169,7 @@ add_filter( 'post_type_labels_post', 'lnb_core_libelles_actualites' );
  * @return string[]
  */
 function lnb_core_entrees_menu(): array {
-	return array( 'index.php', 'edit.php', 'edit.php?post_type=lnb_club', LNB_CORE_COMITE, 'lnb-infos', 'profile.php' );
+	return array( 'index.php', 'edit.php', 'edit.php?post_type=lnb_stage', 'edit.php?post_type=lnb_club', LNB_CORE_COMITE, 'lnb-infos', 'profile.php' );
 }
 
 /**

@@ -9,7 +9,7 @@
 .lnb-simple #lnb_tableau .handle-actions,
 .lnb-simple.index-php #screen-meta-links,
 .lnb-simple.post-type-page :is(.page-title-action, .tablenav, .search-box),
-.lnb-simple.post-type-lnb_club :is(.tablenav, .subsubsub, .check-column, #edit-slug-box, #minor-publishing, #pageparentdiv, #screen-meta-links, .wp-hidden-children, .category-tabs) {
+.lnb-simple:is(.post-type-lnb_club, .post-type-lnb_stage, .post-type-lnb_formateur) :is(.tablenav, .subsubsub, .check-column, #edit-slug-box, #minor-publishing, #pageparentdiv, #screen-meta-links, .wp-hidden-children, .category-tabs) {
 	display: none;
 }
 
@@ -148,7 +148,7 @@
 	margin: 12px 0 0;
 }
 
-#lnb_tableau .button {
+:is(#lnb_tableau, .lnb-inscrits-admin, .lnb-fiche, .column-lnb_inscrits) .button {
 	min-height: 44px;
 	padding-inline: 16px;
 	border-color: #0b2350;
@@ -158,31 +158,142 @@
 	line-height: 42px;
 }
 
-#lnb_tableau .button:hover {
+:is(#lnb_tableau, .lnb-inscrits-admin, .lnb-fiche, .column-lnb_inscrits) .button:hover {
 	background: #eef3fc;
 }
 
-#lnb_tableau .button-primary {
+:is(#lnb_tableau, .lnb-inscrits-admin, .lnb-fiche, .column-lnb_inscrits) .button-primary {
 	background: #0b2350;
 	color: #fff;
 }
 
-#lnb_tableau .button-primary:hover {
+:is(#lnb_tableau, .lnb-inscrits-admin, .lnb-fiche, .column-lnb_inscrits) .button-primary:hover {
 	background: #16387a;
 }
 
-/* Fiche d'un club et infos de la ligue : grands champs, une colonne sur téléphone. */
-:is(#lnb-club, .toplevel_page_lnb-infos) .form-table :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"]) {
+/* Fiche d'un club, d'un stage, d'un formateur et infos de la ligue : grands champs, une colonne sur téléphone. */
+:is(#lnb-club, .lnb-fiche, .toplevel_page_lnb-infos) .form-table :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"], input[type="date"], select) {
 	min-height: 44px;
 	font-size: 16px;
 }
 
-#lnb-club .form-table th {
+:is(#lnb-club, .lnb-fiche) .form-table th {
 	width: 240px;
 }
 
 @media (max-width: 782px) {
-	#lnb-club .form-table th {
+	:is(#lnb-club, .lnb-fiche) .form-table th {
 		width: auto;
+	}
+}
+
+.lnb-fiche :is(textarea, th, label) {
+	font-size: 16px;
+}
+
+.lnb-fiche .description {
+	font-size: 14px;
+}
+
+.lnb-fiche-inscrits,
+.lnb-resume {
+	font-size: 16px;
+}
+
+/* Écran des inscrits d'un stage. */
+.lnb-inscrits-admin .lnb-lignes {
+	max-width: 1080px;
+	background: #fff;
+}
+
+.lnb-inscrits-admin .lnb-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.lnb-inscrits-admin td.lnb-actions {
+	display: table-cell;
+}
+
+.lnb-inscrits-admin td .button {
+	margin: 2px 8px 2px 0;
+}
+
+.lnb-inscrits-admin td {
+	font-size: 15px;
+	vertical-align: middle;
+}
+
+/* Règlement : la case, et « Payé » à côté. */
+.lnb-inscrits-admin .lnb-regle {
+	white-space: nowrap;
+}
+
+.lnb-inscrits-admin .lnb-regle input {
+	width: 190px;
+	min-height: 44px;
+	margin-inline-end: 8px;
+	font-size: 15px;
+}
+
+.lnb-regler {
+	max-width: 760px;
+	font-size: 15px;
+}
+
+.lnb-regler .button {
+	display: block;
+	margin-block-end: 8px;
+}
+
+.lnb-attente th {
+	background: #fbf2dc;
+	color: #6b4700;
+	font-weight: 700;
+}
+
+.lnb-ajout {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 16px;
+	align-items: end;
+}
+
+.lnb-ajout label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.lnb-ajout :is(input, select) {
+	min-width: 240px;
+	min-height: 44px;
+	font-size: 16px;
+}
+
+@media (max-width: 782px) {
+	.lnb-inscrits-admin :is(table, tbody, tr, td, .lnb-attente th) {
+		display: block;
+	}
+
+	.lnb-inscrits-admin thead {
+		display: none;
+	}
+
+	.lnb-inscrits-admin td {
+		padding-block: 4px;
+	}
+
+	.lnb-inscrits-admin .lnb-regle::before {
+		content: "Règlement";
+		display: block;
+		font-weight: 600;
+	}
+
+	.lnb-ajout p,
+	.lnb-ajout :is(input, select) {
+		width: 100%;
+		max-width: none;
 	}
 }

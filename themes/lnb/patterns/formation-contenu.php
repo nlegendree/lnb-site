@@ -16,8 +16,9 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
 
 echo lnb_section(
-	lnb_titre( __( 'Stages', 'lnb' ) ),
-	lnb_texte( lnb_a_confirmer( __( 'stages de la saison 2026-2027', 'lnb' ) ) ),
+	lnb_titre( __( 'Stages', 'lnb' ), 2, 'stages' ),
+	lnb_texte( __( 'L’inscription se fait en ligne, dans l’ordre d’arrivée.', 'lnb' ) ),
+	lnb_bloc( 'lnb/stages' ),
 	lnb_boutons(
 		array(
 			lnb_url_contact( 'Stage' ) => __( 'Demander un stage', 'lnb' ),

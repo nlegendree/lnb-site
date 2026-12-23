@@ -81,6 +81,76 @@ function lnb_apercu_images( string $fichier ): void {
 }
 
 /**
+ * Crée des stages, des formateurs et des inscrits inventés, à des dates toujours à venir. Les noms de famille sont des
+ * mots du billard, pour que personne ne s'y reconnaisse.
+ */
+function lnb_apercu_stages(): void {
+	if ( ! function_exists( 'lnb_core_inscrire' ) || get_posts( array( 'post_type' => 'lnb_stage' ) ) ) {
+		return;
+	}
+	$creer = static fn( string $type, string $nom, array $metas ): int => wp_insert_post(
+		wp_slash(
+			array(
+				'post_type'   => $type,
+				'post_status' => 'publish',
+				'post_title'  => $nom,
+				'meta_input'  => $metas,
+			)
+		)
+	);
+	$camille = $creer(
+		'lnb_formateur',
+		'Camille Rétro',
+		array(
+			'lnb_accroche' => 'Entraîneur diplômé, spécialiste du 3 bandes',
+			'lnb_palmares' => "Finaliste du championnat des exemples\nDiplôme d’entraîneur inventé\nVingt ans de jeu en club",
+			'lnb_texte'    => 'Camille aime les points simples bien joués. Ses stages alternent démonstration et pratique, avec une table pour deux.',
+			'lnb_accord'   => '1',
+		)
+	);
+	$sacha   = $creer(
+		'lnb_formateur',
+		'Sacha Coulé',
+		array(
+			'lnb_accroche' => 'Formateur des jeunes, joueur de libre',
+			'lnb_palmares' => "Animateur de club imaginaire\nMédaille de l’exemple à la libre",
+			'lnb_texte'    => 'Sacha commence toujours par la position et le regard.',
+			'lnb_accord'   => '1',
+		)
+	);
+	$clubs   = get_posts( array( 'post_type' => 'lnb_club', 'numberposts' => 6, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids' ) );
+	$samedi  = static fn( int $semaines, int $jours = 0 ): string => ( new DateTimeImmutable( 'next saturday', wp_timezone() ) )->modify( "+$semaines weeks +$jours days" )->format( 'Y-m-d' );
+	$noms    = array( 'Noé Masse', 'Louise Bricole', 'Jeanne Quille', 'Paul Finesse', 'Rose Tapis', 'Hugo Cadre', 'Inès Bande', 'Léon Craie', 'Zoé Mouche' );
+	$stages  = array(
+		array( 'Stage 3 bandes', 4, 1, 10, 6, array( $camille ), 'Joueurs classés' ),
+		array( 'Stage libre et cadre', 7, 0, 6, 8, array( $camille, $sacha ), 'Tous niveaux' ),
+		array( 'Découverte du carambole', 10, 0, 12, 0, array( $sacha ), 'Débutants et jeunes' ),
+	);
+	foreach ( $stages as $rang => [ $nom, $semaines, $duree, $places, $inscrits, $formateurs, $public ] ) {
+		$id = $creer(
+			'lnb_stage',
+			$nom,
+			array(
+				'lnb_debut'      => $samedi( $semaines ),
+				'lnb_fin'        => $duree ? $samedi( $semaines, $duree ) : '',
+				'lnb_horaires'   => 'de 9h30 à 17h',
+				'lnb_club'       => (string) ( $clubs[ $rang ] ?? '' ),
+				'lnb_places'     => (string) $places,
+				'lnb_public'     => $public,
+				'lnb_prix'       => '10 €',
+				'lnb_formateurs' => $formateurs,
+				'lnb_etat'       => 'ouvert',
+			)
+		);
+		foreach ( array_slice( $noms, 0, $inscrits ) as $n => $inscrit ) {
+			$inscription = lnb_core_inscrire( $id, $inscrit, 'exemple' . $n . '@example.invalid', (string) ( $clubs[ $n % max( 1, count( $clubs ) ) ] ?? 'aucun' ) );
+			update_post_meta( $inscription['id'], 'lnb_reglement', array( '10 € par chèque', 'Gratuit', 'Payé par la ligue', '' )[ $n % 4 ] );
+		}
+		lnb_core_suivre_stage( $id );
+	}
+}
+
+/**
  * Calendrier inventé de l'aperçu, autour d'aujourd'hui : clubs de la ligue, mais dates, tours et joueurs imaginés. Même
  * format que les données envoyées par l'outil de la commission.
  *

@@ -45,7 +45,7 @@ modification, l'ancienne version peut rester cinq minutes.
 
 ```
 themes/lnb/          Thème enfant de Twenty Twenty-Five (thème à blocs, sans étape de build)
-plugins/lnb-core/    Extension : clubs, prochaines dates du calendrier, infos de la ligue, redirections
+plugins/lnb-core/    Extension : clubs, stages et inscriptions, prochaines dates du calendrier, infos de la ligue, redirections
 playground/          Aperçu : blueprints, contenu trié (content.xml, généré), clubs, images à la une
 tools/               Export et tri du site actuel, relevé des clubs, aperçu local, fichiers ZIP
 docs/                Documentation

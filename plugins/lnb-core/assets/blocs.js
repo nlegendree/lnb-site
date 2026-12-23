@@ -10,7 +10,7 @@
 			...bloc,
 			apiVersion: 3,
 			category: 'widgets',
-			usesContext: 'lnb/club' === nom ? [ 'postId', 'postType' ] : [],
+			usesContext: [ 'lnb/club', 'lnb/stage' ].includes( nom ) ? [ 'postId', 'postType' ] : [],
 			edit( { attributes, context } ) {
 				const vide = () => h( components.Placeholder, { label: bloc.title, instructions: bloc.description } );
 				return h(
