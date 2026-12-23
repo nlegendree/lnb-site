@@ -3941,11 +3941,11 @@ ul.lnb-dossiers > li + li,
 	}
 
 	.lnb-stage-ligne .lnb-tour-corps {
-		flex-basis: calc(100% - 78px);
+		flex-basis: calc(100% - 80px);
 	}
 
 	.lnb-stage-ligne .lnb-places {
-		margin-inline-start: 78px;
+		margin-inline-start: 80px;
 	}
 
 	.lnb-stage-ligne > .lnb-icone {
