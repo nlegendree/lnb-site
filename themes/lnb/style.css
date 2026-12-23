@@ -688,7 +688,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	background: linear-gradient(90deg, rgb(11 35 80 / 0.92), rgb(11 35 80 / 0.8) 50%, rgb(11 35 80 / 0.3));
 }
 
-.lnb-sur-photo .lnb-liste {
+.lnb-sur-photo :is(.lnb-liste, .lnb-liste-choix) {
 	color: var(--wp--preset--color--contrast);
 }
 
