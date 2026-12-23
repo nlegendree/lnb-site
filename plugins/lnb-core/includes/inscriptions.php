@@ -234,13 +234,17 @@ function lnb_core_lien_annulation( int $id, string $url ): string {
 function lnb_core_ecrire_inscrit( array $inscrit, array $stage, string $sujet, string $phrase ): void {
 	$envoye = false;
 	if ( '' !== $inscrit['email'] ) {
+		$email   = lnb_core_email_stages();
 		$lignes  = array_filter( array( $stage['titre'], ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ), $stage['horaires'], $stage['lieu'], $stage['url'] ) );
 		/* translators: %s: prénom et nom. */
 		$message = sprintf( __( 'Bonjour %s,', 'lnb-core' ), $inscrit['nom'] ) . "\n\n" . $phrase . "\n\n" . implode( "\n", $lignes ) . "\n\n" . __( 'Pour annuler votre inscription, ouvrez ce lien :', 'lnb-core' ) . "\n" . lnb_core_lien_annulation( $inscrit['id'], $stage['url'] ) . "\n\n"
 			/* translators: %s: « écrivez à … ». */
-			. sprintf( __( 'Pour toute question, %s', 'lnb-core' ), lnb_core_ecrire_aux_stages( false ) ) . "\n\n" . html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) . "\n";
-		$email   = lnb_core_email_stages();
-		$envoye  = wp_mail( $inscrit['email'], $sujet, $message, '' === $email ? array() : array( 'Reply-To: ' . $email ) );
+			. sprintf( __( 'Pour toute question, %s', 'lnb-core' ), lnb_core_ecrire_aux_stages( false ) ) . ( '' === $email ? "\n" . __( 'Ne répondez pas à ce mail : la réponse ne serait pas lue.', 'lnb-core' ) : '' ) . "\n\n" . html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) . "\n";
+		// Le mail porte le nom de la ligue, pas « WordPress ».
+		$ligue = static fn(): string => html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' );
+		add_filter( 'wp_mail_from_name', $ligue );
+		$envoye = wp_mail( $inscrit['email'], $sujet, $message, '' === $email ? array() : array( 'Reply-To: ' . $email ) );
+		remove_filter( 'wp_mail_from_name', $ligue );
 	}
 	update_post_meta( $inscrit['id'], 'lnb_mail', $envoye ? '1' : '0' );
 }

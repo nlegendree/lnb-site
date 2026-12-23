@@ -29,7 +29,7 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
 6. **Relier le calendrier** : la même clé dans `wp-config.php` (`LNB_CALENDRIER_CLE`) et dans l'outil, puis « Publier »
    (`docs/calendrier-dans-le-site.md`). Régler l'adresse de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
-8. **Essayer une inscription à un stage** : écrire l'« E-mail des stages » dans Infos de la ligue, s'inscrire, vérifier que les
+8. **Essayer une inscription à un stage** : créer chez OVH une adresse de la ligue pour les stages (jamais celle d'une personne), l'écrire dans Infos de la ligue, « E-mail des stages », s'inscrire, vérifier que les
    deux mails arrivent (et pas dans les indésirables), puis retirer l'inscription. Prévoir un compte « Éditeur » pour la
    personne qui tient les stages : les autres rôles n'y ont pas accès.
 9. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.
