@@ -128,7 +128,7 @@ if ( function_exists( 'lnb_core_choix_multiple' ) ) {
 	);
 	echo lnb_section(
 		lnb_titre( __( 'Calendrier : se déplacer dans la page', 'lnb' ) ),
-		'<!-- wp:html --><div class="wp-block-buttons">' . lnb_core_bouton( '#prochain-week-end', __( 'Prochain week-end', 'lnb' ), true, 'bas' ) . '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . esc_html__( 'Haut de page', 'lnb' ) . '</a></div><!-- /wp:html -->'
+		'<!-- wp:html --><div class="wp-block-buttons">' . lnb_core_bouton( '#prochain-week-end', __( 'Prochain week-end', 'lnb' ), true, 'bas' ) . '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . '<span>' . esc_html__( 'Haut de page', 'lnb' ) . '</span></a></div><!-- /wp:html -->'
 	);
 	echo lnb_section(
 		lnb_titre( __( 'Quelques choix côte à côte', 'lnb' ) ),

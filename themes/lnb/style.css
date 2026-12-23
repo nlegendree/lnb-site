@@ -2564,6 +2564,27 @@ ul.lnb-dossiers > li + li,
 	text-decoration: none;
 }
 
+@media (max-width: 767.98px) {
+	/* La flèche suffit ; le libellé reste lu par les lecteurs d'écran. */
+	.lnb-haut {
+		width: 52px;
+		padding: 0;
+	}
+
+	.lnb-haut span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.lnb-barre-filtre button {
+		flex: 1;
+		width: auto;
+	}
+}
+
 .lnb-haut:hover {
 	background: var(--wp--preset--color--accent-soft);
 }
@@ -2793,9 +2814,12 @@ ul.lnb-dossiers > li + li,
 	color: #fff;
 }
 
-.lnb-sur-photo .lnb-choix a {
+.lnb-sur-photo .lnb-choix {
 	border-color: #fff;
 	background: rgb(11 35 80 / 0.6);
+}
+
+.lnb-sur-photo .lnb-choix a {
 	color: #fff;
 }
 
@@ -3051,21 +3075,26 @@ ul.lnb-dossiers > li + li,
 
 /* Quelques choix côte à côte : des boutons radio. */
 .lnb-segments {
+	box-sizing: border-box;
 	display: flex;
 	flex: none;
 	min-width: 0;
 	margin: 0;
 	padding: 0;
-	border: 0;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
 }
 
 .lnb-segments label {
 	position: relative;
+	display: grid;
 	cursor: pointer;
 }
 
-.lnb-segments label + label {
-	margin-inline-start: -1.5px;
+/* Un trait entre deux choix qui ne sont pas retenus. */
+.lnb-segments label + label:not(:has(:checked), :has(:checked) + *) {
+	box-shadow: -1px 0 0 var(--wp--preset--color--bord-champ);
 }
 
 .lnb-segments input {
@@ -3077,24 +3106,13 @@ ul.lnb-dossiers > li + li,
 }
 
 .lnb-segments span {
-	box-sizing: border-box;
 	display: grid;
 	place-items: center;
-	min-height: 52px;
-	padding: 8px 16px;
-	border: 1.5px solid var(--wp--preset--color--bord-champ);
-	background: var(--wp--preset--color--base);
+	min-height: 38px; /* 52 px avec les marges et le bord. */
+	padding: 6px 16px;
 	color: var(--wp--preset--color--accent-3);
 	font-weight: 700;
 	white-space: nowrap;
-}
-
-.lnb-segments label:first-of-type span {
-	border-radius: var(--wp--custom--rayon--base) 0 0 var(--wp--custom--rayon--base);
-}
-
-.lnb-segments label:last-of-type span {
-	border-radius: 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0;
 }
 
 .lnb-segments label:hover span {
@@ -3103,13 +3121,20 @@ ul.lnb-dossiers > li + li,
 
 .lnb-segments :checked + span,
 .lnb-segments label:hover :checked + span {
-	position: relative;
-	border-color: var(--wp--preset--color--accent-1);
 	background: var(--wp--preset--color--accent-1);
 	color: #fff;
 }
 
+:is(.lnb-choix a:first-child, .lnb-segments label:first-of-type span) {
+	border-radius: 2.5px 0 0 2.5px;
+}
+
+:is(.lnb-choix a:last-child, .lnb-segments label:last-of-type span) {
+	border-radius: 0 2.5px 2.5px 0;
+}
+
 .lnb-segments :focus-visible + span {
+	position: relative;
 	z-index: 1;
 	outline: 3px solid var(--wp--preset--color--focus);
 	outline-offset: 2px;
@@ -3340,29 +3365,22 @@ ul.lnb-dossiers > li + li,
 
 /* Choix entre deux vues : des liens côte à côte, celle affichée est pleine. */
 .lnb-choix {
+	box-sizing: border-box;
 	display: inline-flex;
+	min-height: 52px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
 }
 
+/* Un seul bord, celui du groupe : rien ne se raccorde entre les choix. */
 .lnb-choix a {
-	box-sizing: border-box;
 	display: grid;
 	place-items: center;
-	min-height: 52px;
-	padding: 8px 20px;
-	border: 1.5px solid var(--wp--preset--color--bord-champ);
-	background: var(--wp--preset--color--base);
+	padding: 6px 20px;
 	color: var(--wp--preset--color--accent-3);
 	font-weight: 700;
 	text-decoration: none;
-}
-
-.lnb-choix a:first-child {
-	border-radius: var(--wp--custom--rayon--base) 0 0 var(--wp--custom--rayon--base);
-}
-
-.lnb-choix a:last-child {
-	margin-inline-start: -1.5px;
-	border-radius: 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0;
 }
 
 .lnb-choix a:hover {
@@ -3370,8 +3388,6 @@ ul.lnb-dossiers > li + li,
 }
 
 .lnb-choix a[aria-current] {
-	position: relative;
-	border-color: var(--wp--preset--color--accent-1);
 	background: var(--wp--preset--color--accent-1);
 	color: #fff;
 }
@@ -3380,9 +3396,6 @@ ul.lnb-dossiers > li + li,
 	.lnb-choix {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-	}
-
-	.lnb-choix a {
 		min-height: 46px;
 	}
 }

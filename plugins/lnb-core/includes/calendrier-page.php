@@ -397,7 +397,7 @@ function lnb_core_bloc_calendrier(): string {
 		. lnb_core_calendrier_bandeau( '', $titre, $ligne, lnb_core_choix_billard( false, lnb_core_calendrier_abonnement( $vue, $affiche ) ) )
 		. lnb_core_bande( 'lnb-calendrier-dates', 'page', '', '', '<div class="lnb-calendrier-outils">' . $outils . '</div>' . ( empty( $calendrier['exemple'] ) ? '' : lnb_core_mention_exemple() ) . $corps . lnb_core_saisons_voisines() )
 		. ( '' === $filtres ? '' : '<div class="lnb-barre-filtre"><button type="button" class="wp-element-button" popovertarget="lnb-filtres" aria-haspopup="dialog">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . ( $actifs ? ' (' . $actifs . ')' : '' ) . '</button>'
-			. '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . esc_html__( 'Haut de page', 'lnb-core' ) . '</a></div>' )
+			. '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . '<span>' . esc_html__( 'Haut de page', 'lnb-core' ) . '</span></a></div>' )
 		. '</div>';
 }
 
