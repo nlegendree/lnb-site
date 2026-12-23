@@ -15,20 +15,29 @@ Text Domain: lnb
 /* Ce que theme.json ne sait pas exprimer. Couleurs, tailles et espacements viennent toujours de ses variables. */
 
 :root {
+	/* Taille du texte courant ; les tailles du calendrier en sont des multiples, comme dans l'outil. */
+	--lnb-texte: 1.0625rem;
 	--lnb-marge: 16px;
 	--lnb-entete: 76px;
 	--lnb-trait-bandeau: rgb(11 35 80 / 0.25);
+	--lnb-jour-passe: #4a5f85;
 	--lnb-courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (min-width: 768px) {
 	:root {
+		--lnb-texte: 1.125rem;
 		--lnb-marge: 64px;
 		--lnb-entete: 92px;
 	}
 
 	body {
-		font-size: 1.125rem;
+		font-size: var(--lnb-texte);
+	}
+
+	/* Les boutons suivent le texte. */
+	main .wp-element-button {
+		font-size: var(--lnb-texte);
 	}
 }
 
@@ -107,6 +116,7 @@ h1.lnb-titre-long {
 }
 
 h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navigation-item__content {
+	word-spacing: 0.06em;
 	font-family: var(--wp--preset--font-family--titres);
 	font-weight: 700;
 	font-stretch: 75%;
@@ -1776,38 +1786,43 @@ a.lnb-ico::before,
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	min-height: 50px;
+	min-height: 52px;
 	margin-block: 0 8px !important;
-	padding: 8px 14px;
-	border-radius: var(--wp--custom--rayon--base);
+	padding: 8px 20px;
+	border-radius: var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0 0;
 	background: var(--wp--preset--color--accent-1);
 	color: #fff;
+	font-size: calc(var(--lnb-texte) * 1.3);
+}
+
+.lnb-jour.is-passe {
+	background: var(--lnb-jour-passe);
 }
 
 .lnb-tours {
 	display: grid;
-	gap: 6px;
+	gap: 8px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .lnb-tours + .lnb-jour {
-	margin-block-start: 22px !important;
+	margin-block-start: 24px !important;
 }
 
 /* Une ligne sans lien garde la place du chevron. */
 span.lnb-tour {
-	padding-inline-end: 50px;
+	padding-inline-end: 52px;
 }
 
 .lnb-tour {
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	gap: 14px;
+	gap: 16px;
 	min-height: 68px;
-	padding: 12px 14px;
+	padding: 14px 16px;
 	border: 1px solid var(--wp--preset--color--accent-6);
 	border-radius: var(--wp--custom--rayon--base);
 	background: var(--wp--preset--color--base);
@@ -1816,7 +1831,7 @@ span.lnb-tour {
 	transition: background-color var(--wp--custom--duree);
 }
 
-a.lnb-tour:hover {
+:is(a, summary).lnb-tour:hover {
 	background: var(--wp--preset--color--accent-soft);
 }
 
@@ -1835,10 +1850,10 @@ a.lnb-tour:hover {
 .lnb-tour-nom {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 12px;
-	font-size: 1.25rem;
+	gap: 0 10px;
+	font-size: calc(var(--lnb-texte) * 1.15);
 	font-weight: 700;
-	line-height: 1.25;
+	line-height: 1.4;
 }
 
 .lnb-tour-categorie:empty {
@@ -1846,27 +1861,79 @@ a.lnb-tour:hover {
 }
 
 .lnb-tour-categorie:not(:empty) + .lnb-tour-phase:not(:empty) {
-	padding-inline-start: 12px;
-	border-inline-start: 2px solid var(--wp--preset--color--accent-6);
+	padding-inline-start: 10px;
+	border-inline-start: 1px solid var(--wp--preset--color--accent-6);
 }
 
-.lnb-tour-comite {
+.lnb-tour-comite,
+.lnb-tour-passe {
 	color: var(--wp--preset--color--accent-4);
-	font-size: 1rem;
 }
 
 .lnb-tour-lieu {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 10px;
+	gap: 0 8px;
 }
 
 .lnb-tour-lieu strong {
-	font-weight: 600;
+	font-weight: 700;
 }
 
-.lnb-tour-lieu span {
-	color: var(--wp--preset--color--accent-4);
+/* Page Calendrier, ordinateur : une ligne se déplie sur l'agenda et la fiche. Téléphone : elle mène à la fiche. */
+.lnb-tour-depliable {
+	display: none;
+}
+
+.lnb-tour-depliable > summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.lnb-tour-depliable > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-tour-depliable > summary > .lnb-icone {
+	transition: rotate 0.2s;
+}
+
+.lnb-tour-depliable[open] > summary {
+	border-radius: var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0 0;
+}
+
+.lnb-tour-depliable[open] > summary > .lnb-icone {
+	rotate: 180deg;
+}
+
+.lnb-tour-suite {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-top: 0;
+	border-radius: 0 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--page);
+}
+
+.lnb-tour-suite p {
+	margin: 0;
+}
+
+.lnb-tour-suite .wp-block-buttons {
+	display: flex;
+	flex: none;
+	gap: 8px;
+}
+
+.lnb-selon {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1.5px dashed var(--wp--preset--color--bord-champ);
+	border-radius: 3px;
+	font-weight: 600;
 }
 
 .lnb-tours-tete {
@@ -1895,34 +1962,36 @@ a.lnb-tour:hover {
 
 /* Sur ordinateur, les colonnes du calendrier. */
 @media (min-width: 1000px) {
-	.lnb-jour {
-		min-height: 52px;
-		padding-inline: 20px;
+	.lnb-jour:has(+ .lnb-tours-tete) {
+		margin-block-end: 0 !important;
 	}
 
 	.lnb-tours-tete,
 	.lnb-tours:not(.lnb-tours-club) .lnb-tour-corps {
 		display: grid;
-		grid-template-columns: 170px 110px minmax(130px, 1fr) minmax(130px, 1fr) minmax(150px, 1.1fr);
-		column-gap: 18px;
+		grid-template-columns: minmax(9rem, 1.1fr) minmax(7rem, 0.9fr) minmax(10rem, 1.6fr) minmax(9rem, 1.6fr) minmax(9rem, 1.6fr);
+		gap: 0 16px;
 		align-items: center;
 	}
 
 	.lnb-tours-tete {
-		padding: 0 63px 8px 21px;
+		padding: 8px 55px 8px 17px;
 		color: var(--wp--preset--color--accent-4);
-		font-size: 1rem;
 		font-weight: 600;
+	}
+
+	.lnb-tour-telephone {
+		display: none;
+	}
+
+	.lnb-tour-depliable {
+		display: block;
 	}
 
 	.lnb-tours:not(.lnb-tours-club) {
 		.lnb-tour {
-			gap: 20px;
-			padding: 8px 20px;
-		}
-
-		span.lnb-tour {
-			padding-inline-end: 62px;
+			min-height: 50px;
+			padding-block: 12px;
 		}
 
 		.lnb-tour-nom,
@@ -1934,8 +2003,7 @@ a.lnb-tour:hover {
 		.lnb-tour-categorie,
 		.lnb-tour-lieu > * {
 			display: block;
-			grid-row: 1 / span 2;
-			color: inherit;
+			grid-row: 1 / span 3;
 		}
 
 		.lnb-mode { grid-column: 1; }
@@ -1944,9 +2012,9 @@ a.lnb-tour:hover {
 
 		.lnb-tour-categorie,
 		.lnb-tour-phase {
-			font-size: 1.25rem;
+			font-size: calc(var(--lnb-texte) * 1.15);
 			font-weight: 700;
-			line-height: 1.25;
+			line-height: 1.4;
 		}
 
 		.lnb-tour-categorie { grid-column: 2; }
@@ -1958,13 +2026,14 @@ a.lnb-tour:hover {
 			border: 0 !important;
 		}
 
-		.lnb-tour-phase:last-child:not(:has(~ *)) {
-			grid-row: 1;
-		}
-
 		.lnb-tour-comite {
 			grid-column: 3;
 			grid-row: 2;
+		}
+
+		.lnb-tour-passe {
+			grid-column: 3;
+			grid-row: 3;
 		}
 	}
 }
@@ -2012,8 +2081,7 @@ a.lnb-tour:hover {
 /* Mode de jeu : un carré de couleur et son nom. */
 .lnb-mode {
 	--mode: var(--wp--custom--mode--hors-ligue);
-	font-size: 1rem;
-	font-weight: 600;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
@@ -2549,7 +2617,7 @@ ul.lnb-dossiers > li + li,
 	}
 
 	/* Une liste ouverte dépasse du panneau plutôt que d'y être coupée. */
-	.lnb-panneau[popover]:has(.lnb-liste-choix:not([hidden])) {
+	.lnb-panneau[popover]:has(.lnb-liste-choix:not([hidden], .lnb-cases *)) {
 		overflow: visible;
 	}
 
@@ -2572,37 +2640,55 @@ ul.lnb-dossiers > li + li,
 
 /* Page Calendrier ------------------------------------------------------------------------------------------------- */
 
+.lnb-bandeau .lnb-chapeau {
+	max-width: none;
+}
+
+.wp-block-lnb-calendrier .lnb-chapeau {
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--lnb-texte);
+}
+
+/* Carambole ou snooker, et l'abonnement au bout de la ligne. */
 .lnb-choix-bande {
-	margin-block-start: 20px;
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block-start: 24px;
 }
 
 .lnb-calendrier-outils {
 	display: grid;
 	gap: 20px;
-	margin-block-start: 12px;
+	margin-block-start: 16px;
 }
 
 /* Onglets : des liens, celui de la page est souligné. */
 .lnb-onglets nav {
 	display: flex;
-	gap: 22px;
+	gap: 20px;
 	overflow-x: auto;
-	border-bottom: 1px solid var(--lnb-trait-bandeau);
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
 	scrollbar-width: none;
 }
 
 .lnb-onglets a {
+	box-sizing: border-box;
 	display: flex;
 	flex: none;
 	align-items: center;
 	min-height: 52px;
+	padding-block-start: 4px;
 	border-bottom: 4px solid transparent;
 	color: var(--wp--preset--color--accent-3);
 	font-family: var(--wp--preset--font-family--titres);
-	font-size: 1.1875rem;
+	font-size: calc(var(--lnb-texte) * 1.15);
 	font-weight: 700;
 	font-stretch: 75%;
 	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	word-spacing: 0.06em;
 }
 
 .lnb-onglets a:hover {
@@ -2613,15 +2699,71 @@ ul.lnb-dossiers > li + li,
 	border-color: var(--wp--preset--color--accent-1);
 }
 
-.lnb-onglets button {
+/* « S'abonner à l'agenda » : un bouton, ses choix dessous. */
+.lnb-abonner {
+	position: relative;
+	flex: none;
+}
+
+.lnb-abonner > summary {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 10px;
-	width: 100%;
-	margin-block-start: 16px;
+	gap: 8px;
+	min-height: 52px;
+	padding: 10px 18px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+	font-size: var(--lnb-texte);
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
 }
 
+.lnb-abonner > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-abonner > summary:hover,
+.lnb-abonner[open] > summary {
+	background: var(--wp--preset--color--accent-hover);
+}
+
+.lnb-abonner > ul {
+	position: absolute;
+	z-index: 20;
+	inset: calc(100% + 6px) 0 auto auto;
+	box-sizing: border-box;
+	width: min(24rem, calc(100vw - 32px));
+	margin: 0;
+	padding: 6px;
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--flottant);
+	list-style: none;
+}
+
+.lnb-abonner a {
+	display: grid;
+	align-content: center;
+	min-height: 56px;
+	padding: 8px 12px;
+	border-radius: 3px;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.lnb-abonner a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-abonner li span {
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* Recherche d'un nom. */
 .lnb-recherche-nom {
 	display: flex;
 	flex-direction: column;
@@ -2632,125 +2774,170 @@ ul.lnb-dossiers > li + li,
 	width: 100%;
 }
 
-.lnb-calendrier-dates .lnb-colonne > * + * {
-	margin-block-start: 20px !important;
+.lnb-calendrier-outils .lnb-joueur {
+	width: 100%;
+	max-width: 34rem;
 }
 
-.lnb-calendrier-dates .lnb-mois + .lnb-mois {
-	margin-block-start: 40px !important;
+.lnb-calendrier-outils .lnb-joueur :is(input, button) {
+	height: 52px;
+}
+
+.lnb-calendrier-dates .lnb-colonne > * + * {
+	margin-block-start: 24px !important;
+}
+
+.lnb-calendrier-dates .lnb-colonne > .lnb-mois {
+	margin-block-start: 32px !important;
 }
 
 .lnb-mois > h2 {
 	margin-block: 0 16px;
 }
 
-.lnb-calendrier-compte {
+.lnb-calendrier-message {
+	max-width: 62ch;
+	padding-block: 24px;
 	color: var(--wp--preset--color--accent-4);
 }
 
-/* Bloc replié : dates passées, autres changements. */
-.lnb-replie > summary {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	min-height: 52px;
-	padding: 8px 16px;
-	border: 1.5px solid var(--wp--preset--color--bord-champ);
-	border-radius: var(--wp--custom--rayon--base);
-	background: var(--wp--preset--color--base);
-	font-weight: 700;
-	cursor: pointer;
-	list-style: none;
-}
-
-.lnb-replie > summary::-webkit-details-marker,
-.lnb-cases > summary::-webkit-details-marker {
-	display: none;
-}
-
-.lnb-replie > summary::after {
-	content: "";
-	width: 8px;
-	height: 8px;
-	margin-inline-end: 6px;
-	border: solid var(--wp--preset--color--accent-2);
-	border-width: 0 2.5px 2.5px 0;
-	transform: translateY(-3px) rotate(45deg);
-}
-
-.lnb-replie[open] > summary::after {
-	transform: translateY(3px) rotate(225deg);
-}
-
-.lnb-replie > summary:hover {
-	background: var(--wp--preset--color--accent-soft);
-}
-
-.lnb-replie[open] > summary {
-	margin-block-end: 20px;
-}
-
-.lnb-replie .lnb-mois + .lnb-mois {
-	margin-block-start: 32px;
-}
-
-/* Prochaine date d'un joueur ou d'un club. */
-.lnb-prochaine h2,
-.lnb-changes h2 {
-	margin-block: 0 10px;
-}
-
-.lnb-prochaine a {
+/* « Saison 2026-2027  311 dates ». */
+.lnb-saison-titre {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 8px 28px;
-	position: relative;
-	padding: 18px 54px 18px 20px;
-	border: 1px solid var(--wp--preset--color--accent-6);
-	border-inline-start: 6px solid var(--wp--preset--color--accent-1);
-	border-radius: var(--wp--custom--rayon--base);
-	background: var(--wp--preset--color--base);
-	color: inherit;
-	text-decoration: none;
+	justify-content: space-between;
+	gap: 12px;
+	scroll-margin-top: calc(var(--lnb-entete) + 20px);
 }
 
-.lnb-prochaine a:hover {
+.lnb-saison-titre h2,
+.lnb-prochaine h2 {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+	font-size: calc(var(--lnb-texte) * 1.6);
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: 75%;
+	letter-spacing: 0;
+	line-height: 1.4;
+	text-transform: none;
+}
+
+.lnb-saison-titre span {
+	margin-inline-start: 8px;
+	color: var(--wp--preset--color--accent-4);
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: var(--lnb-texte);
+	font-weight: 400;
+	word-spacing: 0;
+}
+
+/* Un mois par page, et les autres saisons. */
+.lnb-pagination.lnb-pages-mois,
+.lnb-pagination.lnb-saisons {
+	gap: 6px;
+}
+
+.lnb-pagination.lnb-pages-mois > *,
+.lnb-pagination.lnb-saisons > * {
+	gap: 8px;
+	min-width: 48px !important;
+	min-height: 48px !important;
+	padding-inline: 12px !important;
+}
+
+.lnb-pagination.lnb-pages-mois a:hover,
+.lnb-pagination.lnb-saisons a:hover {
 	background: var(--wp--preset--color--accent-soft);
 }
 
-.lnb-prochaine .lnb-icone {
-	position: absolute;
-	right: 18px;
+.lnb-pagination.lnb-pages-mois :is(.lnb-page-mois, .lnb-page-tout):not(:hover) {
+	border-color: transparent;
+	background: none;
+}
+
+.lnb-pagination.lnb-pages-mois .page-numbers.current {
+	border-color: var(--wp--preset--color--accent-1);
+}
+
+.lnb-pagination.lnb-pages-mois .is-inactif {
+	border-color: var(--wp--preset--color--accent-6) !important;
+	background: none !important;
+	color: var(--wp--preset--color--accent-4) !important;
+}
+
+.lnb-pagination.lnb-pages-mois .lnb-page-tout {
+	padding-inline: 0 !important;
+	margin-inline-start: auto;
 	color: var(--wp--preset--color--accent-2);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.lnb-pagination.lnb-saisons {
+	justify-content: space-between;
+	padding-block-start: 24px;
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-saison-fleche {
+	margin-inline-start: auto;
+}
+
+/* Prochaine date d'un joueur ou d'un club. */
+.lnb-prochaine {
+	display: grid;
+	gap: 4px 28px;
+	padding: 24px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-prochaine h2 {
+	grid-column: 1 / -1;
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--lnb-texte);
 }
 
 .lnb-prochaine-jour {
-	color: var(--wp--preset--color--accent-3);
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
 	font-family: var(--wp--preset--font-family--titres);
-	font-size: 1.875rem;
+	font-size: var(--wp--preset--font-size--xxx-large);
+	font-style: italic;
 	font-weight: 800;
-	font-stretch: 75%;
-	line-height: 1.1;
+	font-stretch: 68%;
+	line-height: 1;
+	text-transform: uppercase;
+	word-spacing: 0.06em;
 }
 
-.lnb-prochaine strong {
+.lnb-prochaine > div > a:not(.wp-element-button) {
 	display: block;
-	font-size: 1.1875rem;
+	color: inherit;
+	font-size: calc(var(--lnb-texte) * 1.2);
+	font-weight: 600;
+	text-decoration: none;
 }
 
-.lnb-changes .lnb-changements {
-	border-inline-start: 6px solid var(--wp--preset--color--accent-1);
+.lnb-prochaine > div > a:not(.wp-element-button):hover {
+	text-decoration: underline;
+}
+
+.lnb-prochaine > div > span {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-prochaine .wp-block-button {
+	margin-block-start: 10px;
 }
 
 .lnb-fiche-date .wp-block-buttons {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 10px;
-}
-
-.lnb-changements s {
-	color: var(--wp--preset--color--accent-4);
+	gap: 8px;
 }
 
 /* Liste à cocher : le champ des listes du site, avec des cases. */
@@ -2759,13 +2946,96 @@ ul.lnb-dossiers > li + li,
 }
 
 .lnb-cases > summary {
+	display: block;
+	overflow: hidden;
+	line-height: 29px;
 	list-style: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.lnb-cases > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-cases-tous {
+	margin-block-end: 4px;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+/* Quelques choix côte à côte : des boutons radio. */
+.lnb-segments {
+	display: flex;
+	flex: none;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.lnb-segments label {
+	position: relative;
+	cursor: pointer;
+}
+
+.lnb-segments label + label {
+	margin-inline-start: -1.5px;
+}
+
+.lnb-segments input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.lnb-segments span {
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	min-height: 52px;
+	padding: 8px 16px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.lnb-segments label:first-of-type span {
+	border-radius: var(--wp--custom--rayon--base) 0 0 var(--wp--custom--rayon--base);
+}
+
+.lnb-segments label:last-of-type span {
+	border-radius: 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0;
+}
+
+.lnb-segments label:hover span {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-segments :checked + span,
+.lnb-segments label:hover :checked + span {
+	position: relative;
+	border-color: var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+.lnb-segments :focus-visible + span {
+	z-index: 1;
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.lnb-champ-saison > label {
+	font-size: var(--lnb-texte);
 }
 
 .lnb-champ-libelle {
 	display: block;
 	margin-block-end: 6px;
-	font-size: 1rem;
 	font-weight: 600;
 }
 
@@ -2794,30 +3064,6 @@ ul.lnb-dossiers > li + li,
 	accent-color: var(--wp--preset--color--accent-1);
 }
 
-/* Fenêtre d'abonnement : au milieu de l'écran sur ordinateur, panneau du bas sur téléphone. */
-.lnb-abonnement p {
-	margin: 0;
-}
-
-.lnb-abonnement .wp-block-buttons {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-	gap: 10px;
-}
-
-.lnb-abonnement .wp-block-button__link {
-	width: 100%;
-	padding-inline: 10px;
-}
-
-.lnb-abonnement .is-style-lnb-liens {
-	margin: 0;
-}
-
-.lnb-abonnement-autres {
-	font-weight: 600;
-}
-
 /* Une date : où, comment, avec qui. */
 .lnb-bandeau .lnb-retour + .lnb-mode {
 	display: block;
@@ -2837,18 +3083,18 @@ ul.lnb-dossiers > li + li,
 
 .lnb-fiche-infos dt {
 	color: var(--wp--preset--color--accent-4);
-	font-size: 1rem;
+	font-size: calc(var(--lnb-texte) * 0.95);
+	font-weight: 600;
 }
 
 .lnb-fiche-infos dd {
 	margin: 0;
-	font-size: 1.1875rem;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 .lnb-fiche-infos dd span {
 	display: block;
-	font-size: 1rem;
+	color: var(--wp--preset--color--accent-4);
 	font-weight: 400;
 }
 
@@ -2857,41 +3103,57 @@ ul.lnb-dossiers > li + li,
 }
 
 .lnb-fiche-noms h2 {
-	margin-block: 0 12px;
+	margin-block: 0 10px;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: calc(var(--lnb-texte) * 1.3);
+	font-style: normal;
+	font-weight: 600;
+	font-stretch: 100%;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.lnb-fiche-noms > p {
+	max-width: 62ch;
+	margin: -4px 0 12px;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-fiche-noms > div {
+	display: grid;
+	gap: 8px;
+	align-items: start;
 }
 
 .lnb-fiche-noms ul {
 	margin: 0;
-	padding: 0;
-	border-top: 1px solid var(--wp--preset--color--accent-6);
+	padding: 6px 18px;
+	border: 1.5px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
 	list-style: none;
 }
 
-.lnb-fiche-noms li {
-	break-inside: avoid;
-	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+.lnb-fiche-noms li + li {
+	border-top: 1px solid var(--wp--preset--color--accent-6);
 }
 
 .lnb-fiche-noms li:not(:has(a)),
 .lnb-fiche-noms a {
 	display: flex;
-	align-items: center;
 	justify-content: space-between;
-	gap: 4px 16px;
-	min-height: 48px;
-	padding: 6px 8px;
+	gap: 16px;
+	padding-block: 11px;
 	color: inherit;
 	text-decoration: none;
 }
 
-.lnb-fiche-noms a:hover {
-	background: var(--wp--preset--color--accent-soft);
+.lnb-fiche-noms a:hover strong {
+	text-decoration: underline;
 }
 
-.lnb-fiche-noms a strong {
-	text-decoration: underline;
-	text-decoration-color: var(--wp--preset--color--bord-champ);
-	text-underline-offset: 4px;
+.lnb-fiche-noms strong {
+	font-weight: 600;
 }
 
 .lnb-fiche-noms span {
@@ -2900,20 +3162,13 @@ ul.lnb-dossiers > li + li,
 }
 
 @media (min-width: 768px) {
-	.lnb-onglets {
-		display: flex;
-		align-items: end;
+	.lnb-onglets nav {
 		gap: 28px;
 	}
 
-	.lnb-onglets nav {
-		flex: 1;
-		gap: 30px;
-	}
-
-	.lnb-onglets button {
-		width: auto;
-		margin: 0;
+	.lnb-prochaine {
+		grid-template-columns: auto 1fr auto;
+		align-items: end;
 	}
 
 	.lnb-recherche-nom {
@@ -2929,54 +3184,84 @@ ul.lnb-dossiers > li + li,
 	}
 
 	.lnb-calendrier-outils .lnb-champ {
-		flex: 1;
-		min-width: 150px;
-		max-width: 230px;
+		flex: 1 1 8rem;
+		max-width: 10rem;
+	}
+
+	.lnb-calendrier-outils .lnb-champ:has([data-lnb-cases="niveau"]) {
+		flex-basis: 9.5rem;
+		max-width: 12.5rem;
+	}
+
+	.lnb-calendrier-outils .lnb-filtres > button {
+		min-height: 52px;
 	}
 
 	.lnb-fiche-infos {
 		grid-template-columns: repeat(3, 1fr);
 	}
 
-	.lnb-fiche-noms ul {
-		columns: 2;
-		column-gap: 32px;
-	}
-
-	.lnb-abonnement[popover]:popover-open {
-		display: grid;
-		gap: 18px;
-	}
-
-	.lnb-abonnement {
-		box-sizing: border-box;
-		width: min(460px, calc(100vw - 32px));
-		margin: auto;
-		padding: 20px 24px 24px;
-		border: 0;
-		border-radius: var(--wp--custom--rayon--base);
-		color: var(--wp--preset--color--contrast);
-		box-shadow: var(--wp--preset--shadow--flottant);
-	}
-
-	.lnb-abonnement::backdrop {
-		background: rgb(11 26 51 / 0.45);
+	.lnb-fiche-noms > div {
+		grid-template-columns: 1fr 1fr;
 	}
 }
 
 @media (max-width: 767.98px) {
-	.lnb-fiche-date .wp-block-buttons {
-		display: grid;
-		grid-auto-columns: 1fr;
-		grid-auto-flow: column;
+	.lnb-fiche-date .wp-block-button {
+		flex: 1 1 auto;
 	}
 
 	.lnb-fiche-date .wp-block-button__link {
+		width: 100%;
 		padding-inline: 8px !important;
+		white-space: nowrap;
 	}
 
 	.lnb-fiche-date .wp-block-button__link .lnb-icone {
 		display: none;
+	}
+
+	/* La place manque : « S'abonner » suffit, à côté de « Carambole » et « Snooker ». */
+	.lnb-ordinateur-texte {
+		display: none;
+	}
+
+	.lnb-choix-bande .lnb-choix a {
+		padding-inline: 12px;
+	}
+
+	.lnb-abonner > summary {
+		min-height: 46px;
+		padding-inline: 12px;
+	}
+
+	.lnb-segments {
+		display: grid;
+		grid-template-columns: auto auto auto;
+	}
+
+	.lnb-segments span {
+		padding-inline: 8px;
+	}
+
+	/* Entre les deux flèches, le mois affiché ; les autres mois sont à un ou deux touchers. */
+	.lnb-pagination.lnb-pages-mois {
+		display: grid;
+		grid-template-columns: 1fr auto 1fr;
+	}
+
+	.lnb-pagination.lnb-pages-mois .lnb-page-fleche {
+		gap: 4px;
+		padding-inline: 8px !important;
+	}
+
+	.lnb-pagination.lnb-pages-mois .lnb-page-mois {
+		display: none;
+	}
+
+	.lnb-pagination.lnb-pages-mois .lnb-page-tout {
+		grid-column: 1 / -1;
+		margin: 0;
 	}
 
 	/* Dans le panneau, les cases s'ouvrent sur place. */

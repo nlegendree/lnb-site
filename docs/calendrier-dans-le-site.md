@@ -8,7 +8,8 @@ reste en ligne. Choix de Nathan, 22 décembre 2026.
 
 1. La commission clique sur « Publier le calendrier » dans l'outil.
 2. L'outil envoie les données au site : `POST /wp-json/lnb/v1/calendrier`.
-3. Le site vérifie la clé et le contenu, puis garde le tout (option `lnb_calendrier`). Un envoi refusé ou incomplet laisse le
+3. Le site vérifie la clé et le contenu, puis garde la saison (option `lnb_calendrier_<saison>`, liste des saisons dans
+   `lnb_calendriers`). Un envoi refusé ou incomplet laisse le
    calendrier précédent, et l'outil propose « Envoyer à nouveau ».
 
 Seules des données déjà publiques sont envoyées : dates, clubs, noms des joueurs et compétitions. Ni licence, ni mail, ni
@@ -32,7 +33,9 @@ est réglée dans « Infos de la ligue ». Dès qu'un calendrier a été reçu, 
 
 | Adresse | Page |
 | --- | --- |
-| `/calendrier/` | Toute la saison |
+| `/calendrier/` | La saison en cours, ouverte au mois en cours |
+| `?mois=2026-12`, `?mois=tout` | Un autre mois, ou toute la saison |
+| `?saison=2025-2026` | Une saison passée, sur toutes les vues |
 | `/calendrier/joueur/`, `/calendrier/joueur/<nom>/` | Chercher un joueur, ses dates |
 | `/calendrier/club/`, `/calendrier/club/<nom>/` | Chercher un club, ce qu'il reçoit |
 | `/calendrier/date/<date>/` | Une date : lieu, poules, joueurs, règle |
@@ -46,22 +49,27 @@ joueur et d'une date ne sont pas proposées aux moteurs de recherche.
 
 - `calendrier-donnees.php` : réception, signature, contrôle des champs.
 - `calendrier.php` : lecture (dates d'un joueur, d'un club, prochaines dates), adresses, recherche d'un nom.
-- `calendrier-page.php` : la page et ses vues, filtres, changements, fiche d'une date.
+- `calendrier-page.php` : la page et ses vues, filtres, mois, saisons, fiche d'une date.
 - `calendrier-agenda.php` : les agendas `.ics`.
 
 La page est complète sans JavaScript. `cases.js` accorde les listes à cocher entre elles, `joueurs.js` propose les noms.
 
-Sont conservées de la page publique de l'outil : les trois vues, les filtres, les changements annoncés pendant une semaine, la
-prochaine date, la fiche d'une date et l'abonnement. La page publique de l'outil reste en place tant que celle-ci n'est pas
-validée.
+Sont conservées de la page publique de l'outil : les trois vues, l'aspect, les filtres, la prochaine date, le détail d'une ligne, la fiche d'une date et l'abonnement. La page publique de l'outil reste en place tant que celle-ci n'est pas
+validée. L'annonce des changements de la semaine n'est pas reprise (Nathan, 23 décembre 2026).
+
+## Les saisons
+
+L'outil envoie une saison à la fois. Le site garde chaque saison reçue : à la première publication de la suivante, la
+précédente reste consultable par la liste « Saison » et les boutons du bas de page. Un nouvel envoi ne remplace que sa propre
+saison. Les saisons d'avant le premier envoi n'y sont pas : il faudrait que l'outil les envoie depuis ses archives.
 
 ## Format des données
 
 C'est le `calendar.json` de l'outil (`src/lnb_calendar/site.py`). Le site ne garde que les champs qu'il connaît
 (`lnb_core_calendrier_nettoyer()`) : `season`, `zone`, `published_at`, `fixtures` (dates de la ligue), `official` (FFB, CEB,
-UMB), `clubs`, `players`, `changes`, `entrants`. Un nouveau champ de l'outil s'ajoute à cette fonction pour être montré.
+UMB), `clubs`, `players`, `entrants`. Un nouveau champ de l'outil s'ajoute à cette fonction pour être montré.
 
-L'aperçu montre une saison et des joueurs inventés (`playground/apercu.php`).
+L'aperçu montre deux saisons et des joueurs inventés (`playground/apercu.php`).
 
 ## La vue Snooker
 

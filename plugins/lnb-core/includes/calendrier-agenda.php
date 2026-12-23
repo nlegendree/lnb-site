@@ -54,8 +54,8 @@ function lnb_core_agenda( string $cle ): ?array {
  */
 function lnb_core_agenda_texte( string $cle, string $nom, array $dates ): string {
 	$texte  = static fn( string $t ): string => str_replace( array( '\\', ';', ',', "\n" ), array( '\\\\', '\\;', '\\,', '\\n' ), $t );
-	$recu   = get_option( 'lnb_calendrier' );
-	$tampon = gmdate( 'Ymd\THis\Z', is_array( $recu ) ? (int) ( $recu['heure'] ?? 0 ) : (int) strtotime( 'today UTC' ) );
+	$recu   = lnb_core_saisons()[ lnb_core_saison() ];
+	$tampon = gmdate( 'Ymd\THis\Z', $recu ? $recu : (int) strtotime( 'today UTC' ) );
 	$lignes = array( 'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ligue de Normandie de Billard//FR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' . $texte( $nom ), 'REFRESH-INTERVAL;VALUE=DURATION:PT12H', 'X-PUBLISHED-TTL:PT12H' );
 	usort( $dates, static fn( array $a, array $b ): int => array( $a['start'], $a['adresse'] ) <=> array( $b['start'], $b['adresse'] ) );
 	$club = str_starts_with( $cle, 'club-' );

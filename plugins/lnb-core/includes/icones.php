@@ -15,15 +15,18 @@ defined( 'ABSPATH' ) || exit;
  */
 function lnb_core_icone( string $nom, int $taille = 20 ): string {
 	$traits = array(
-		'calendrier'  => 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+		'agenda'      => 'M8 2v3M16 2v3M3 9h18M21 11.5V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.3M16 18h6M19 15v6',
+		'calendrier'  => 'M8 2v3M16 2v3M3 9h18M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01',
 		'chevron'     => 'm9 6 6 6-6 6',
 		'bas'         => 'm6 9 6 6 6-6',
 		'document'    => 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
 		'dossier'     => 'M3 6h6l2 2h10v11H3z',
 		'enveloppe'   => 'M4 6h16v12H4zM4 7l8 6 8-6',
-		'filtre'      => 'M4 7h16M7 12h10M10 17h4',
+		'filtre'      => 'M10 5H3M12 19H3M14 3v4M16 17v4M21 12h-9M21 19h-5M21 5h-7M8 10v4M8 12H3',
 		'fleche'      => 'M5 12h14m0 0-6-6m6 6-6 6',
+		'gauche'      => 'm15 18-6-6 6-6',
 		'lieu'        => 'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+		'saison'      => 'M4 9a8.5 8.5 0 1 1-.5 5M3 4v5h5',
 		'loupe'       => 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4',
 		'modifier'    => 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
 		'retour'      => 'M19 12H5m0 0 6-6m-6 6 6 6',

@@ -22,29 +22,76 @@ function lnb_core_calendrier_cle(): string {
 }
 
 /**
- * Le calendrier de la saison : reçu de l'outil, sinon lu à son adresse, sinon un exemple dans l'aperçu ; vide sans rien.
+ * Saisons que le site peut montrer, la plus récente d'abord. Chaque saison publiée est gardée quand la suivante arrive.
  *
+ * @return array<string, int> Saison (« 2026-2027 ») => heure du dernier envoi.
+ */
+function lnb_core_saisons(): array {
+	static $saisons = null;
+	if ( null === $saisons ) {
+		$saisons = array_map( 'intval', (array) get_option( 'lnb_calendriers', array() ) );
+		if ( ! $saisons ) {
+			$lu      = lnb_core_calendrier_lu();
+			$saisons = array_fill_keys( $lu ? array( $lu['season'] ) : array_keys( lnb_core_calendriers_exemple() ), 0 );
+		}
+		krsort( $saisons );
+	}
+	return $saisons;
+}
+
+/**
+ * Saison affichée : celle de l'adresse (« ?saison=2025-2026 »), sinon la plus récente.
+ */
+function lnb_core_saison(): string {
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- simple lecture de l'adresse demandée, comparée aux saisons connues.
+	$demande = isset( $_GET['saison'] ) && is_string( $_GET['saison'] ) ? $_GET['saison'] : '';
+	return isset( lnb_core_saisons()[ $demande ] ) ? $demande : (string) array_key_first( lnb_core_saisons() );
+}
+
+/**
+ * Le calendrier d'une saison : reçu de l'outil, sinon lu à son adresse, sinon un exemple dans l'aperçu ; vide sans rien.
+ *
+ * @param string $saison Saison, ou rien pour celle qui est affichée.
  * @return array<string, mixed>
  */
-function lnb_core_calendrier(): array {
-	static $calendrier = null;
-	if ( null !== $calendrier ) {
-		return $calendrier;
+function lnb_core_calendrier( string $saison = '' ): array {
+	static $calendriers = array();
+	$saison = '' === $saison ? lnb_core_saison() : $saison;
+	if ( ! isset( lnb_core_saisons()[ $saison ] ) ) {
+		return array();
 	}
-	$recu       = get_option( 'lnb_calendrier' );
-	$calendrier = is_array( $recu ) && ! empty( $recu['donnees'] ) ? $recu['donnees'] : lnb_core_calendrier_lu();
-	if ( ! $calendrier && lnb_core_exemples() ) {
+	if ( ! isset( $calendriers[ $saison ] ) ) {
+		$recu = get_option( 'lnb_calendrier_' . $saison );
+		if ( ! is_array( $recu ) ) {
+			$recu = lnb_core_calendrier_lu();
+		}
+		$calendriers[ $saison ] = $recu ? $recu : lnb_core_calendriers_exemple()[ $saison ] ?? array();
+	}
+	return $calendriers[ $saison ];
+}
+
+/**
+ * Saisons inventées de l'aperçu (playground/apercu.php) ; aucune sur le vrai site.
+ *
+ * @return array<string, array<string, mixed>> Saison => données.
+ */
+function lnb_core_calendriers_exemple(): array {
+	static $exemples = null;
+	if ( null === $exemples ) {
+		$exemples = array();
 		/**
-		 * Calendrier inventé de l'aperçu (playground/apercu.php).
+		 * Calendriers inventés de l'aperçu.
 		 *
-		 * @param array<string, mixed> $exemple Données, au format de l'outil.
+		 * @param array<int, array<string, mixed>> $exemples Données de chaque saison, au format de l'outil.
 		 */
-		$calendrier = lnb_core_calendrier_nettoyer( apply_filters( 'lnb_core_calendrier_exemple', array() ) ) ?? array();
-		if ( $calendrier ) {
-			$calendrier['exemple'] = true;
+		foreach ( lnb_core_exemples() ? apply_filters( 'lnb_core_calendriers_exemple', array() ) : array() as $brut ) {
+			$propre = lnb_core_calendrier_nettoyer( $brut );
+			if ( $propre ) {
+				$exemples[ $propre['season'] ] = array( 'exemple' => true ) + $propre;
+			}
 		}
 	}
-	return $calendrier;
+	return $exemples;
 }
 
 /**
@@ -98,7 +145,7 @@ function lnb_core_calendrier_nettoyer( $brut ): ?array {
 
 	$propre = $champs( $brut, array( 'season', 'zone', 'published_at' ) );
 	$bruts  = array();
-	foreach ( array( 'fixtures', 'official', 'clubs', 'players', 'changes' ) as $cle ) {
+	foreach ( array( 'fixtures', 'official', 'clubs', 'players' ) as $cle ) {
 		$bruts[ $cle ] = $liste( $brut[ $cle ] ?? array() );
 		if ( array_filter( $bruts[ $cle ], static fn( $l ): bool => ! is_array( $l ) ) ) {
 			return null;
@@ -137,19 +184,12 @@ function lnb_core_calendrier_nettoyer( $brut ): ?array {
 			'official' => $rangs( $l['official'] ?? array(), count( $bruts['official'] ) ),
 		);
 	}
-	foreach ( $bruts['changes'] as $l ) {
-		$propre['changes'][] = $champs( $l, array( 'title', 'was', 'now', 'place', 'on' ) ) + array(
-			'fixtures' => $rangs( $l['fixtures'] ?? array(), $dates ),
-			'clubs'    => array_map( 'sanitize_title', array_map( $texte, $liste( $l['clubs'] ?? array() ) ) ),
-		);
-	}
 	foreach ( is_array( $brut['entrants'] ?? null ) ? $brut['entrants'] : array() as $competition => $engages ) {
 		$propre['entrants'][ $texte( $competition ) ] = $rangs( $engages, $joueurs );
 	}
 	return $propre + array(
 		'clubs'    => array(),
 		'players'  => array(),
-		'changes'  => array(),
 		'entrants' => array(),
 	);
 }
@@ -194,7 +234,7 @@ function lnb_core_calendrier_signe( WP_REST_Request $demande ) {
 }
 
 /**
- * Garde le calendrier reçu, s'il est complet et plus récent que le précédent.
+ * Garde le calendrier reçu, s'il est complet et plus récent que le précédent de la même saison. Les autres saisons restent.
  *
  * @param WP_REST_Request $demande Envoi.
  * @return WP_REST_Response|WP_Error
@@ -205,16 +245,15 @@ function lnb_core_calendrier_recevoir( WP_REST_Request $demande ) {
 		return new WP_Error( 'lnb_incomplet', __( 'Le calendrier reçu est incomplet. Le précédent reste en ligne.', 'lnb-core' ), array( 'status' => 422 ) );
 	}
 	$heure  = (int) $demande->get_header( 'x_lnb_heure' );
-	$ancien = get_option( 'lnb_calendrier' );
-	if ( is_array( $ancien ) && $heure < (int) ( $ancien['heure'] ?? 0 ) ) {
+	$saison = $donnees['season'];
+	$recus  = (array) get_option( 'lnb_calendriers', array() );
+	if ( $heure < (int) ( $recus[ $saison ] ?? 0 ) ) {
 		return new WP_Error( 'lnb_ancien', __( 'Un calendrier plus récent est déjà en ligne.', 'lnb-core' ), array( 'status' => 409 ) );
 	}
-	$recu = array(
-		'heure'   => $heure,
-		'donnees' => $donnees,
-	);
-	update_option( 'lnb_calendrier', $recu, false );
-	if ( get_option( 'lnb_calendrier' ) !== $recu ) {
+	update_option( 'lnb_calendrier_' . $saison, $donnees, false );
+	$recus[ $saison ] = $heure;
+	update_option( 'lnb_calendriers', $recus, false );
+	if ( get_option( 'lnb_calendrier_' . $saison ) !== $donnees ) {
 		return new WP_Error( 'lnb_ecriture', __( 'Le site n’a pas pu garder le calendrier. Le précédent reste en ligne.', 'lnb-core' ), array( 'status' => 500 ) );
 	}
 	lnb_core_noter_lecture( 'calendrier' );

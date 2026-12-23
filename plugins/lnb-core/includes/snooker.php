@@ -185,9 +185,10 @@ function lnb_core_snooker_prochains(): array {
 /**
  * Choix « Carambole / Snooker », en haut de la page : deux liens, sans JavaScript.
  *
- * @param bool $snooker Vue affichée.
+ * @param bool   $snooker Vue affichée.
+ * @param string $apres   Sur la même ligne, à droite (balisage échappé).
  */
-function lnb_core_choix_billard( bool $snooker ): string {
+function lnb_core_choix_billard( bool $snooker, string $apres = '' ): string {
 	$vues = array(
 		array( (string) get_permalink( 23 ), __( 'Carambole', 'lnb-core' ), ! $snooker ),
 		array( lnb_core_adresse_calendrier( 'snooker' ), __( 'Snooker', 'lnb-core' ), $snooker ),
@@ -196,7 +197,7 @@ function lnb_core_choix_billard( bool $snooker ): string {
 	foreach ( $vues as [ $url, $libelle, $actif ] ) {
 		$html .= '<a href="' . esc_url( $url ) . '"' . ( $actif ? ' aria-current="page"' : '' ) . '>' . esc_html( $libelle ) . '</a>';
 	}
-	return '<div class="lnb-choix-bande"><nav aria-label="' . esc_attr__( 'Type de billard', 'lnb-core' ) . '"><div class="lnb-choix">' . $html . '</div></nav></div>';
+	return '<div class="lnb-choix-bande"><nav aria-label="' . esc_attr__( 'Type de billard', 'lnb-core' ) . '"><div class="lnb-choix">' . $html . '</div></nav>' . $apres . '</div>';
 }
 
 /**

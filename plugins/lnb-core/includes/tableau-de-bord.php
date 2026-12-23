@@ -90,10 +90,10 @@ function lnb_core_etat_sources(): array {
 				. ( $heure < time() - DAY_IN_SECONDS ? ' ' . __( 'La source ne répond plus, prévenez l’administrateur du site.', 'lnb-core' ) : '' );
 		}
 	}
-	$recu = get_option( 'lnb_calendrier' );
-	if ( is_array( $recu ) && ! empty( $recu['heure'] ) ) {
+	$recu = max( array( 0, ...array_values( (array) get_option( 'lnb_calendriers', array() ) ) ) );
+	if ( $recu ) {
 		/* translators: %s: durée, comme « 20 minutes ». */
-		$etats['calendrier'] = sprintf( __( 'Reçu il y a %s.', 'lnb-core' ), human_time_diff( (int) $recu['heure'] ) );
+		$etats['calendrier'] = sprintf( __( 'Reçu il y a %s.', 'lnb-core' ), human_time_diff( $recu ) );
 	}
 	/* translators: %s: « Lu il y a 20 minutes. » */
 	$etats['calendrier'] .= ' ' . sprintf( __( 'Snooker : %s', 'lnb-core' ), lcfirst( $etats['snooker'] ) );

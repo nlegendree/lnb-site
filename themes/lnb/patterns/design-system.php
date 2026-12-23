@@ -120,7 +120,28 @@ echo lnb_section(
 if ( function_exists( 'lnb_core_choix_multiple' ) ) {
 	echo lnb_section(
 		lnb_titre( __( 'Calendrier : onglets', 'lnb' ) ),
-		'<!-- wp:html -->' . lnb_core_calendrier_onglets( 'saison', false ) . '<!-- /wp:html -->'
+		'<!-- wp:html -->' . lnb_core_calendrier_onglets( 'saison' ) . '<!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : s’abonner', 'lnb' ) ),
+		'<!-- wp:html --><div class="lnb-choix-bande">' . lnb_core_calendrier_abonnement( 'saison', array() ) . '</div><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Quelques choix côte à côte', 'lnb' ) ),
+		'<!-- wp:html --><form>' . lnb_core_segments(
+			'exemple-format',
+			__( 'Individuel ou par équipes', 'lnb' ),
+			array(
+				''  => __( 'Tout', 'lnb' ),
+				'i' => __( 'Individuel', 'lnb' ),
+				'e' => __( 'Par équipes', 'lnb' ),
+			),
+			''
+		) . '</form><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : un mois par page', 'lnb' ) ),
+		'<!-- wp:html -->' . lnb_core_calendrier_pages( array( '2026-10', '2026-11', '2026-12', '2027-01' ), '2026-11', 106, array(), __( 'Mois, exemple', 'lnb' ) ) . '<!-- /wp:html -->'
 	);
 	echo lnb_section(
 		lnb_titre( __( 'Liste à cocher', 'lnb' ) ),
@@ -140,7 +161,7 @@ if ( function_exists( 'lnb_core_choix_multiple' ) ) {
 	);
 	echo lnb_section(
 		lnb_titre( __( 'Calendrier : prochaine date', 'lnb' ) ),
-		'<!-- wp:html --><section class="lnb-prochaine"><a href="#prochaine"><span class="lnb-prochaine-jour">' . esc_html__( 'Sam. 9 janvier', 'lnb' ) . '</span><span><strong>' . esc_html__( 'Libre R2, Tour 2', 'lnb' ) . '</strong><span>' . esc_html__( 'Ville du club, 2 poules de 4', 'lnb' ) . '</span></span></a></section><!-- /wp:html -->'
+		'<!-- wp:html --><section class="lnb-prochaine"><h2>' . esc_html__( 'Prochaine date de NOM Prénom', 'lnb' ) . '</h2><p class="lnb-prochaine-jour">' . esc_html__( 'Sam. 9 janv.', 'lnb' ) . '</p><div><a href="#prochaine">' . esc_html__( 'Libre R2, Tour 2', 'lnb' ) . '</a><span>' . esc_html__( 'à Ville du club, 2 poules de 4', 'lnb' ) . '</span></div></section><!-- /wp:html -->'
 	);
 }
 echo lnb_section(

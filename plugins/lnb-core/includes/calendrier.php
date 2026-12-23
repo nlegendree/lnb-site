@@ -15,23 +15,25 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Adresse de la page Calendrier, d'une de ses vues ou d'un agenda : /calendrier/, /calendrier/joueur/dupont-jean/,
  * /calendrier/club/rouen/, /calendrier/date/libre-r1-tour-2/, /calendrier/agenda/saison.ics. Vide si la page n'est pas
- * publiée.
+ * publiée. Une saison passée suit d'une page à l'autre (« ?saison=2025-2026 »).
  *
  * @param string $vue « joueur », « club », « date », « snooker », « agenda », ou rien.
  * @param string $cle Joueur, club, date ou agenda, ou rien.
+ * @param string $saison Saison, ou rien pour celle qui est affichée.
  */
-function lnb_core_adresse_calendrier( string $vue = '', string $cle = '' ): string {
+function lnb_core_adresse_calendrier( string $vue = '', string $cle = '', string $saison = '' ): string {
 	if ( 'publish' !== get_post_status( 23 ) ) {
 		return '';
 	}
-	$page = (string) get_permalink( 23 );
-	if ( '' === $vue ) {
-		return $page;
-	}
+	$page       = (string) get_permalink( 23 );
+	$saison     = '' === $saison ? lnb_core_saison() : $saison;
+	$parametres = 'snooker' === $vue || array_key_first( lnb_core_saisons() ) === $saison ? array() : array( 'saison' => $saison );
 	if ( str_contains( $page, '?' ) ) {
-		return add_query_arg( array_filter( array( 'lnb_vue' => $vue, 'lnb_cle' => $cle ) ), $page );
+		$parametres += array_filter( array( 'lnb_vue' => $vue, 'lnb_cle' => $cle ) );
+	} elseif ( '' !== $vue ) {
+		$page = trailingslashit( $page ) . $vue . '/' . ( '' === $cle ? '' : $cle . ( 'agenda' === $vue ? '.ics' : '/' ) );
 	}
-	return trailingslashit( $page ) . $vue . '/' . ( '' === $cle ? '' : $cle . ( 'agenda' === $vue ? '.ics' : '/' ) );
+	return $parametres ? add_query_arg( $parametres, $page ) : $page;
 }
 
 /**
@@ -428,12 +430,11 @@ function lnb_core_mois_court( int $jour ): string {
 }
 
 /**
- * Ligne d'un tour : toute la ligne mène à sa fiche dans le calendrier, ou à une adresse à elle (« url »).
+ * Contenu d'une ligne : mode de jeu, catégorie, phase, comité, club recevant, poules. Ce qui est inconnu n'est pas écrit.
  *
- * @param array<string, mixed> $tour      Tour.
- * @param bool                 $avec_jour Avec le jour à gauche (fiche d'un club) plutôt que sous une barre de jour.
+ * @param array<string, mixed> $tour Tour.
  */
-function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
+function lnb_core_corps_tour( array $tour ): string {
 	$equipe    = 'E' === ( $tour['kind'] ?? '' );
 	$categorie = $equipe ? trim( __( 'Équipes', 'lnb-core' ) . ' ' . ( $tour['category'] ?? '' ) ) : ( $tour['category'] ?? '' );
 	$phase     = $tour['phase'] ?? '';
@@ -441,26 +442,37 @@ function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
 		$phase = $tour['title'] ?? '';
 	}
 	$organisation = $tour['organisation'] ?? '';
-	$jour         = '';
-	if ( $avec_jour ) {
-		$d    = (int) strtotime( $tour['start'] . ' 12:00 UTC' );
-		$jour = sprintf( '<time class="lnb-tour-jour" datetime="%1$s">%2$s <strong>%3$s</strong> %4$s</time>', esc_attr( $tour['start'] ), esc_html( array( 'dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.' )[ (int) gmdate( 'w', $d ) ] ), esc_html( gmdate( 'j', $d ) ), esc_html( lnb_core_mois_court( $d ) ) );
-	}
-	$corps = $jour . sprintf(
-		'<span class="lnb-tour-corps"><span class="lnb-mode lnb-mode-%1$s">%2$s</span><span class="lnb-tour-nom">%3$s%4$s</span>%5$s<span class="lnb-tour-lieu"><strong>%6$s</strong><span>%7$s</span></span></span>',
+	return sprintf(
+		'<span class="lnb-tour-corps"><span class="lnb-mode lnb-mode-%1$s">%2$s</span><span class="lnb-tour-nom">%3$s%4$s</span>%5$s<span class="lnb-tour-lieu"><strong>%6$s</strong><span>%7$s</span></span>%8$s</span>',
 		esc_attr( sanitize_title( $tour['mode'] ?? '' ) ),
 		esc_html( $tour['mode'] ?? '' ),
 		'<span class="lnb-tour-categorie">' . esc_html( $categorie ) . '</span>',
 		'<span class="lnb-tour-phase">' . esc_html( $phase ) . '</span>',
 		'' === $organisation ? '' : '<span class="lnb-tour-comite">' . esc_html( $organisation ) . '</span>',
 		esc_html( $tour['host'] ?? '' ),
-		esc_html( (string) ( $tour['poules'] ?? '' ) )
+		esc_html( (string) ( $tour['poules'] ?? '' ) ),
+		$tour['end'] < wp_date( 'Y-m-d' ) ? '<span class="lnb-tour-passe">' . esc_html__( 'Passé', 'lnb-core' ) . '</span>' : ''
 	);
+}
+
+/**
+ * Ligne d'un tour : toute la ligne mène à sa fiche dans le calendrier, ou à une adresse à elle (« url »).
+ *
+ * @param array<string, mixed> $tour      Tour.
+ * @param bool                 $avec_jour Avec le jour à gauche (fiche d'un club) plutôt que sous une barre de jour.
+ */
+function lnb_core_ligne_tour( array $tour, bool $avec_jour = false ): string {
+	$jour = '';
+	if ( $avec_jour ) {
+		$d    = (int) strtotime( $tour['start'] . ' 12:00 UTC' );
+		$jour = sprintf( '<time class="lnb-tour-jour" datetime="%1$s">%2$s <strong>%3$s</strong> %4$s</time>', esc_attr( $tour['start'] ), esc_html( array( 'dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.' )[ (int) gmdate( 'w', $d ) ] ), esc_html( gmdate( 'j', $d ) ), esc_html( lnb_core_mois_court( $d ) ) );
+	}
+	$corps = $jour . lnb_core_corps_tour( $tour );
 	$url   = $tour['url'] ?? '';
 	if ( '' !== $url ) {
 		return '<li><a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'sortie', 22 ) . '</a></li>';
 	}
-	$url   = isset( $tour['adresse'] ) ? lnb_core_adresse_calendrier( 'date', $tour['adresse'] ) : '';
+	$url = isset( $tour['adresse'] ) ? lnb_core_adresse_calendrier( 'date', $tour['adresse'] ) : '';
 	return '<li>' . ( $url ? '<a class="lnb-tour" href="' . esc_url( $url ) . '">' . $corps . lnb_core_icone( 'chevron', 22 ) . '</a>' : '<span class="lnb-tour">' . $corps . '</span>' ) . '</li>';
 }
 
@@ -480,8 +492,9 @@ function lnb_core_recherche_nom( string $quoi, string $valeur, string $bouton = 
 		$caches .= '<input type="hidden" name="' . esc_attr( (string) $nom ) . '" value="' . esc_attr( (string) $v ) . '">';
 	}
 	$libelle = 'club' === $quoi ? __( 'Nom du club', 'lnb-core' ) : __( 'Nom du joueur', 'lnb-core' );
-	return '<form class="lnb-recherche-nom" action="' . esc_url( $adresse ) . '" data-lnb-joueurs="' . esc_url( rest_url( 'lnb/v1/calendrier/' . $quoi . 's' ) ) . '">' . $caches
-		. '<div class="lnb-joueur"><label for="lnb-' . $quoi . '">' . esc_html( $libelle ) . '</label><input type="text" id="lnb-' . $quoi . '" name="nom" value="' . esc_attr( $valeur ) . '" autocomplete="off" required placeholder="' . esc_attr( 'club' === $quoi ? __( 'Rechercher un club', 'lnb-core' ) : __( 'Rechercher un joueur', 'lnb-core' ) ) . '">'
+	$aide    = 'club' === $quoi ? __( 'Votre club', 'lnb-core' ) : __( 'Votre nom', 'lnb-core' );
+	return '<form class="lnb-recherche-nom" action="' . esc_url( $adresse ) . '" data-lnb-joueurs="' . esc_url( add_query_arg( 'saison', lnb_core_saison(), rest_url( 'lnb/v1/calendrier/' . $quoi . 's' ) ) ) . '">' . $caches
+		. '<div class="lnb-joueur"><label for="lnb-' . $quoi . '"' . ( '' === $bouton ? ' class="screen-reader-text"' : '' ) . '>' . esc_html( $libelle ) . '</label><input type="text" id="lnb-' . $quoi . '" name="nom" value="' . esc_attr( $valeur ) . '" autocomplete="off" required placeholder="' . esc_attr( $aide ) . '">'
 		. ( '' === $bouton
 			? '<button type="submit"><span class="screen-reader-text">' . esc_html__( 'Voir les dates', 'lnb-core' ) . '</span>' . lnb_core_icone( 'loupe', 22 ) . '</button></div>'
 			: lnb_core_icone( 'loupe', 22 ) . '</div><button type="submit" class="wp-element-button">' . esc_html( $bouton ) . '</button>' ) . '</form>';

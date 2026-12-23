@@ -84,10 +84,10 @@ function lnb_apercu_images( string $fichier ): void {
  * Calendrier inventé de l'aperçu, autour d'aujourd'hui : clubs de la ligue, mais dates, tours et joueurs imaginés. Même
  * format que les données envoyées par l'outil de la commission.
  *
+ * @param int $an Année où la saison commence.
  * @return array<string, mixed>
  */
-function lnb_apercu_calendrier(): array {
-	$an      = (int) wp_date( 'Y' ) - ( (int) wp_date( 'n' ) < 8 ? 1 : 0 );
+function lnb_apercu_calendrier( int $an ): array {
 	$clubs   = array();
 	$comites = array(
 		'Seine-Maritime'       => array( 'Dieppe', 'Le Havre', 'Rouen', 'Sotteville' ),
@@ -226,9 +226,6 @@ function lnb_apercu_calendrier(): array {
 			'mode'  => $mode,
 		);
 	}
-	// Un tour déplacé cette semaine : le premier à venir.
-	$avenir = array_keys( array_filter( $dates, static fn( array $d ): bool => $d['start'] > wp_date( 'Y-m-d' ) ) );
-	$bouge  = $dates[ $avenir[0] ?? 0 ];
 	return array(
 		'season'       => $an . '-' . ( $an + 1 ),
 		'zone'         => 'Zone Nord-Ouest',
@@ -238,17 +235,12 @@ function lnb_apercu_calendrier(): array {
 		'clubs'        => $clubs,
 		'players'      => $joueurs,
 		'entrants'     => $engages,
-		'changes'      => array(
-			array(
-				'title'    => $bouge['mode'] . ' ' . $bouge['title'],
-				'was'      => 'une semaine plus tôt',
-				'now'      => lnb_core_jour( $bouge['start'], $bouge['end'] ),
-				'place'    => $bouge['host'],
-				'on'       => wp_date( 'c', time() - DAY_IN_SECONDS ),
-				'fixtures' => array( $avenir[0] ?? 0 ),
-				'clubs'    => array( 'club-' . sanitize_title( $bouge['host'] ) ),
-			),
-		),
 	);
 }
-add_filter( 'lnb_core_calendrier_exemple', 'lnb_apercu_calendrier' );
+add_filter(
+	'lnb_core_calendriers_exemple',
+	static function (): array {
+		$an = (int) wp_date( 'Y' ) - ( (int) wp_date( 'n' ) < 8 ? 1 : 0 );
+		return array( lnb_apercu_calendrier( $an ), lnb_apercu_calendrier( $an - 1 ) );
+	}
+);

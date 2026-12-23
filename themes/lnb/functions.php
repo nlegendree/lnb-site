@@ -50,6 +50,7 @@ function lnb_modules_utiles( $html ) {
 		'lnb-panneau'         => 'feuille',
 		'data-lnb-joueurs'    => 'joueurs',
 		'data-lnb-cases'      => 'cases',
+		'data-lnb-menu'       => 'cases',
 		'lnb-documents-corps' => 'documents',
 		'wp-block-navigation__responsive-container-close' => 'menu',
 	);
