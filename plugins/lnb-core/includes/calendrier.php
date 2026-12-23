@@ -146,6 +146,8 @@ function lnb_core_tour( array $rangs ): array {
 			/* translators: %d: nombre d'équipes. */
 			: ( $f['team_count'] ? sprintf( _n( '%d équipe', '%d équipes', $f['team_count'], 'lnb-core' ), $f['team_count'] ) : '' ),
 		'selon'        => ! $f['open'],
+		// Un calendrier reçu avant les annulations n'a pas ce champ.
+		'annule'       => ! array_filter( $rangs, static fn( int $r ): bool => empty( $dates[ $r ]['cancelled'] ) ),
 		'adresse'      => count( $rangs ) > 1 ? $index['tours'][ $rangs[0] ] : $index['lignes'][ $rangs[0] ],
 	);
 }
@@ -261,7 +263,7 @@ function lnb_core_club_calendrier( string $ville ): ?array {
 }
 
 /**
- * Prochaines dates, dans l'ordre, chacune avec le nom de ses poules (« 2 poules : A et B »).
+ * Prochaines dates, sans les tours annulés, dans l'ordre, chacune avec le nom de ses poules (« 2 poules : A et B »).
  *
  * @param int    $nombre Nombre de lignes.
  * @param string $mode   Mode de jeu (« Libre »), ou tous.
@@ -272,7 +274,7 @@ function lnb_core_prochaines_dates( int $nombre, string $mode = '', string $club
 	$aujourdhui = wp_date( 'Y-m-d' );
 	$lignes     = array_filter(
 		lnb_core_lignes_calendrier(),
-		static fn( array $l ): bool => $l['end'] >= $aujourdhui
+		static fn( array $l ): bool => $l['end'] >= $aujourdhui && ! $l['annule']
 			&& ( '' === $mode || sanitize_title( $mode ) === sanitize_title( $l['mode'] ) )
 			&& ( '' === $club || $club === $l['host'] )
 	);
@@ -451,7 +453,9 @@ function lnb_core_corps_tour( array $tour ): string {
 		'' === $organisation ? '' : '<span class="lnb-tour-comite">' . esc_html( $organisation ) . '</span>',
 		esc_html( $tour['host'] ?? '' ),
 		esc_html( (string) ( $tour['poules'] ?? '' ) ),
-		$tour['end'] < wp_date( 'Y-m-d' ) ? '<span class="lnb-tour-passe">' . esc_html__( 'Passé', 'lnb-core' ) . '</span>' : ''
+		empty( $tour['annule'] )
+			? ( $tour['end'] < wp_date( 'Y-m-d' ) ? '<span class="lnb-tour-passe">' . esc_html__( 'Passé', 'lnb-core' ) . '</span>' : '' )
+			: '<span class="lnb-tour-passe lnb-tour-annule">' . esc_html__( 'Annulé', 'lnb-core' ) . '</span>'
 	);
 }
 

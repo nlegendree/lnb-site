@@ -26,6 +26,9 @@ L'envoi porte l'heure (`X-LNB-Heure`, en secondes Unix) et une signature (`X-LNB
 retour à la ligne et du contenu). Sont refusés : une autre clé (403), un envoi de plus de cinq minutes (403), des données
 incomplètes (422), un calendrier plus ancien que celui en ligne (409). Sans clé, le site ne reçoit rien (503).
 
+**Un tour annulé** (`cancelled`) garde son nom, l'adresse de sa fiche et sa place dans les agendas : il est marqué « Annulé », et ne
+compte plus dans les prochaines dates.
+
 **Avant le premier envoi**, le site peut lire chaque heure le `calendar.json` d'une page publique de l'outil, si son adresse
 est réglée dans « Infos de la ligue ». Dès qu'un calendrier a été reçu, cette adresse ne sert plus.
 
