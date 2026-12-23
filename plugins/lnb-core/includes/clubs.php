@@ -58,6 +58,7 @@ function lnb_core_enregistrer_clubs(): void {
 				'singular_name' => __( 'Club', 'lnb-core' ),
 				'add_new_item'  => __( 'Ajouter un club', 'lnb-core' ),
 				'edit_item'     => __( 'Modifier le club', 'lnb-core' ),
+				'view_item'     => __( 'Voir le club', 'lnb-core' ),
 				'all_items'     => __( 'Tous les clubs', 'lnb-core' ),
 				'search_items'  => __( 'Chercher un club', 'lnb-core' ),
 				'not_found'     => __( 'Aucun club', 'lnb-core' ),
@@ -129,12 +130,19 @@ function lnb_core_club( int $id ): array {
 }
 
 /**
- * Formulaire de la fiche, sous le texte de présentation.
+ * Formulaire de la fiche, entre le nom et le texte de présentation.
+ *
+ * @param WP_Post $club Fiche.
  */
-function lnb_core_boite_club(): void {
-	add_meta_box( 'lnb-club', __( 'Le club', 'lnb-core' ), 'lnb_core_formulaire_club', 'lnb_club', 'normal', 'high' );
+function lnb_core_boite_club( WP_Post $club ): void {
+	if ( 'lnb_club' !== $club->post_type ) {
+		return;
+	}
+	echo '<div id="lnb-club" class="postbox"><div class="inside">';
+	lnb_core_formulaire_club( $club );
+	echo '</div></div><h2>' . esc_html__( 'Présentation du club (facultatif)', 'lnb-core' ) . '</h2>';
 }
-add_action( 'add_meta_boxes_lnb_club', 'lnb_core_boite_club' );
+add_action( 'edit_form_after_title', 'lnb_core_boite_club' );
 
 /**
  * Champs du formulaire.
@@ -344,12 +352,7 @@ function lnb_core_bloc_club( array $attributs, string $contenu, WP_Block $bloc )
 		$dates = '<section class="lnb-club-dates"><h2>' . esc_html__( 'Prochaines dates reçues', 'lnb-core' ) . '</h2><ul class="lnb-tours lnb-tours-club">'
 			. implode( '', array_map( static fn( array $t ): string => lnb_core_ligne_tour( $t, true ), $tours ) ) . '</ul><div class="wp-block-buttons lnb-apres">'
 			. lnb_core_bouton(
-				lnb_core_adresse_calendrier(
-					array(
-						'v' => 'club',
-						'h' => $connu['id'],
-					)
-				),
+				lnb_core_adresse_calendrier( 'club', lnb_core_cle_courte( $connu['id'] ) ),
 				__( 'Toutes les dates du club', 'lnb-core' ),
 				false,
 				'calendrier'

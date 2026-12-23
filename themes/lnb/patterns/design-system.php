@@ -78,6 +78,7 @@ echo lnb_section(
 		)
 	)
 );
+echo lnb_section( lnb_titre( __( 'Liens avec une phrase, en deux colonnes', 'lnb' ) ), lnb_pour_debuter() );
 echo lnb_section(
 	lnb_titre( __( 'Membres du comité', 'lnb' ) ),
 	lnb_membres(
@@ -102,7 +103,7 @@ echo lnb_section(
 		)
 	)
 );
-echo lnb_section( lnb_bloc( 'lnb/actualites', array( 'titre' => __( 'Actualités : cadre Facebook et articles', 'lnb' ) ) ) );
+echo lnb_section( lnb_bloc( 'lnb/actualites', array( 'titre' => __( 'Actualités : publications et articles', 'lnb' ) ) ) );
 echo lnb_section(
 	lnb_bloc(
 		'lnb/prochaines-dates',
@@ -113,6 +114,72 @@ echo lnb_section(
 	)
 );
 echo lnb_section(
+	lnb_titre( __( 'Choix entre deux vues', 'lnb' ) ),
+	'<!-- wp:html --><div class="lnb-choix"><a href="#carambole" aria-current="page">' . esc_html__( 'Carambole', 'lnb' ) . '</a><a href="#snooker">' . esc_html__( 'Snooker', 'lnb' ) . '</a></div><!-- /wp:html -->'
+);
+if ( function_exists( 'lnb_core_choix_multiple' ) ) {
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : onglets', 'lnb' ) ),
+		'<!-- wp:html -->' . lnb_core_calendrier_onglets( 'saison' ) . '<!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : s’abonner', 'lnb' ) ),
+		'<!-- wp:html --><div class="lnb-choix-bande">' . lnb_core_calendrier_abonnement( 'saison', array() ) . '</div><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : se déplacer dans la page', 'lnb' ) ),
+		'<!-- wp:html --><div class="wp-block-buttons">' . lnb_core_bouton( '#prochain-week-end', __( 'Prochain week-end', 'lnb' ), true, 'bas' ) . '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . '<span>' . esc_html__( 'Haut de page', 'lnb' ) . '</span></a></div><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Quelques choix côte à côte', 'lnb' ) ),
+		'<!-- wp:html --><form>' . lnb_core_segments(
+			'exemple-format',
+			__( 'Individuel ou par équipes', 'lnb' ),
+			array(
+				''  => __( 'Tout', 'lnb' ),
+				'i' => __( 'Individuel', 'lnb' ),
+				'e' => __( 'Par équipes', 'lnb' ),
+			),
+			''
+		) . '</form><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Liste à cocher', 'lnb' ) ),
+		lnb_texte( __( 'Fermée, elle résume le choix. Rien ne change avant « Afficher ».', 'lnb' ) ),
+		'<!-- wp:html --><form class="lnb-filtres">' . lnb_core_choix_multiple(
+			'exemple',
+			__( 'Mode de jeu', 'lnb' ),
+			__( 'Tous les modes', 'lnb' ),
+			__( 'modes', 'lnb' ),
+			array(
+				'libre'    => 'Libre',
+				'cadre'    => 'Cadre',
+				'3-bandes' => '3 Bandes',
+			),
+			array( 'libre', 'cadre' )
+		) . '</form><!-- /wp:html -->'
+	);
+	echo lnb_section(
+		lnb_titre( __( 'Calendrier : prochaine date', 'lnb' ) ),
+		'<!-- wp:html --><section class="lnb-prochaine"><h2>' . esc_html__( 'Prochaine date de NOM Prénom', 'lnb' ) . '</h2><p class="lnb-prochaine-jour">' . esc_html__( 'Sam. 9 janv.', 'lnb' ) . '</p><div><a href="#prochaine">' . esc_html__( 'Libre R2, Tour 2', 'lnb' ) . '</a><span>' . esc_html__( 'à Ville du club, 2 poules de 4', 'lnb' ) . '</span></div></section><!-- /wp:html -->'
+	);
+}
+echo lnb_section(
 	lnb_titre( __( 'Documents', 'lnb' ) ),
 	lnb_bloc( 'lnb/documents', array( 'exemple' => true ) )
+);
+echo lnb_bande(
+	'photo',
+	lnb_image( lnb_photo( 'eleve-saint-marcel' ), '', 'lnb-bandeau-photo' ),
+	lnb_titre( __( 'Texte sur une photo', 'lnb' ) ),
+	lnb_texte( __( 'Un voile marine garde le texte lisible.', 'lnb' ) )
+);
+echo lnb_section(
+	lnb_titre( __( 'Fenêtre de cookies', 'lnb' ) ),
+	lnb_texte( __( 'Elle s’ouvre à la première visite. Refuser et accepter ont le même poids.', 'lnb' ) ),
+	'<!-- wp:html --><div class="wp-block-button"><a class="lnb-gerer-cookies wp-block-button__link wp-element-button" href="#cookies" role="button">' . esc_html__( 'Ouvrir la fenêtre', 'lnb' ) . '</a></div><ul class="lnb-cookies-etat" hidden></ul><!-- /wp:html -->'
+);
+echo lnb_section(
+	lnb_titre( __( 'Contenu d’un autre site, avant accord', 'lnb' ) ),
+	lnb_service( 'google-plans', 'https://maps.google.com/maps?q=Billard%20Club%20Maromme&output=embed', __( 'Plan : Maromme', 'lnb' ) )
 );

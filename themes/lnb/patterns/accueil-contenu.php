@@ -15,8 +15,8 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- blocs échappés par inc/composition.php.
 ?>
-<!-- wp:group {"templateLock":"contentOnly","tagName":"section","className":"lnb-bandeau lnb-bandeau-accueil","backgroundColor":"bandeau","textColor":"accent-3","layout":{"type":"default"}} -->
-<section class="wp-block-group lnb-bandeau lnb-bandeau-accueil has-accent-3-color has-bandeau-background-color has-text-color has-background"><!-- wp:group {"className":"lnb-colonne","layout":{"type":"default"}} -->
+<!-- wp:group {"templateLock":"contentOnly","tagName":"section","className":"lnb-bandeau lnb-bandeau-accueil lnb-sur-photo","backgroundColor":"bandeau","textColor":"accent-3","layout":{"type":"default"}} -->
+<section class="wp-block-group lnb-bandeau lnb-bandeau-accueil lnb-sur-photo has-accent-3-color has-bandeau-background-color has-text-color has-background"><!-- wp:group {"className":"lnb-colonne","layout":{"type":"default"}} -->
 <div class="wp-block-group lnb-colonne"><!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:heading {"level":1,"className":"lnb-titre-long"} -->
 <h1 class="wp-block-heading lnb-titre-long"><?php esc_html_e( 'Le billard en Normandie', 'lnb' ); ?></h1>
@@ -33,7 +33,7 @@ echo lnb_boutons(
 ?>
 </div>
 <!-- /wp:group -->
-<?php echo lnb_image( 'https://billardnormandie.fr/wp-content/uploads/2019/09/fond_billard.jpg', '', 'lnb-bandeau-photo' ); ?>
+<?php echo lnb_image( lnb_photo( 'joueuse-bernay' ), '', 'lnb-bandeau-photo' ); ?>
 </div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->
@@ -43,7 +43,8 @@ echo lnb_bloc( 'lnb/mes-dates' );
 echo lnb_bloc( 'lnb/prochaines-dates', array( 'titre' => __( 'Prochaines dates', 'lnb' ) ) );
 echo lnb_bloc( 'lnb/documents-saison' );
 echo lnb_bande(
-	'teinte',
+	'photo',
+	lnb_image( lnb_photo( 'eleve-saint-marcel' ), '', 'lnb-bandeau-photo' ),
 	lnb_titre( __( 'Débuter en trois étapes', 'lnb' ) ),
 	lnb_etapes(
 		array(
@@ -54,4 +55,5 @@ echo lnb_bande(
 	),
 	lnb_boutons( array( lnb_url( 'clubs' ) => __( 'Trouver un club', 'lnb' ) ), array( 'lieu' ) )
 );
+echo lnb_bande( 'blanc', lnb_pour_debuter() );
 echo lnb_bande( 'page', lnb_instances() );

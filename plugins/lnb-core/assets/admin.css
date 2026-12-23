@@ -1,0 +1,188 @@
+/* Administration de la ligue : tableau de bord, fiche d'un club, infos de la ligue. */
+
+.lnb-simple #dashboard-widgets .postbox-container {
+	width: 100% !important;
+	max-width: 1080px;
+}
+
+.lnb-simple #dashboard-widgets .postbox-container:not(#postbox-container-1),
+.lnb-simple #lnb_tableau .handle-actions,
+.lnb-simple.index-php #screen-meta-links,
+.lnb-simple.post-type-page :is(.page-title-action, .tablenav, .search-box),
+.lnb-simple.post-type-lnb_club :is(.tablenav, .subsubsub, .check-column, #edit-slug-box, #minor-publishing, #pageparentdiv, #screen-meta-links, .wp-hidden-children, .category-tabs) {
+	display: none;
+}
+
+#lnb_tableau .postbox-header h2 {
+	font-size: 18px;
+}
+
+#lnb_tableau h3 {
+	margin: 28px 0 8px;
+	font-size: 16px;
+	font-weight: 600;
+}
+
+.lnb-voir-site {
+	margin: 4px 0 12px;
+	text-align: right;
+}
+
+/* Actions : de gros boutons. */
+.lnb-tuiles {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 12px;
+}
+
+.lnb-tuile {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-height: 96px;
+	padding: 16px;
+	border: 1.5px solid #0b2350;
+	border-radius: 3px;
+	background: #fff;
+	color: #0b2350;
+	font-size: 14px;
+	text-decoration: none;
+	transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.lnb-tuile strong {
+	font-size: 17px;
+	line-height: 1.3;
+}
+
+.lnb-tuile .dashicons {
+	width: 28px;
+	height: 28px;
+	margin-bottom: 4px;
+	font-size: 28px;
+}
+
+.lnb-tuile:hover {
+	background: #eef3fc;
+	box-shadow: 0 3px 10px rgb(11 35 80 / 18%);
+	color: #0b2350;
+}
+
+.lnb-tuile-forte {
+	background: #0b2350;
+	color: #fff;
+}
+
+.lnb-tuile-forte:is(:hover, :focus) {
+	background: #16387a;
+	color: #fff;
+}
+
+#lnb_tableau :is(.lnb-tuile, .button):focus-visible {
+	outline: 3px solid #0b2350;
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+/* Une ligne par page, avec ses boutons. */
+#lnb-pages {
+	scroll-margin-top: 48px;
+}
+
+.lnb-lignes {
+	margin: 0;
+	border: 1px solid #c9d2df;
+	border-radius: 3px;
+}
+
+.lnb-lignes li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	align-items: center;
+	margin: 0;
+	padding: 10px 14px;
+	font-size: 14px;
+}
+
+.lnb-lignes li + li {
+	border-top: 1px solid #c9d2df;
+}
+
+.lnb-lignes .dashicons {
+	width: 26px;
+	height: 26px;
+	color: #0b2350;
+	font-size: 26px;
+}
+
+.lnb-lignes div {
+	flex: 1 1 260px;
+}
+
+.lnb-lignes :is(strong, div > span) {
+	display: block;
+}
+
+.lnb-lignes strong {
+	color: #0b1a33;
+	font-size: 16px;
+}
+
+.lnb-lignes div > span {
+	color: #3b4659;
+}
+
+.lnb-lignes div > .lnb-etat {
+	font-style: italic;
+}
+
+.lnb-lignes p {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+.lnb-suite {
+	margin: 12px 0 0;
+}
+
+#lnb_tableau .button {
+	min-height: 44px;
+	padding-inline: 16px;
+	border-color: #0b2350;
+	color: #0b2350;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 42px;
+}
+
+#lnb_tableau .button:hover {
+	background: #eef3fc;
+}
+
+#lnb_tableau .button-primary {
+	background: #0b2350;
+	color: #fff;
+}
+
+#lnb_tableau .button-primary:hover {
+	background: #16387a;
+}
+
+/* Fiche d'un club et infos de la ligue : grands champs, une colonne sur téléphone. */
+:is(#lnb-club, .toplevel_page_lnb-infos) .form-table :is(input[type="text"], input[type="email"], input[type="url"], input[type="number"]) {
+	min-height: 44px;
+	font-size: 16px;
+}
+
+#lnb-club .form-table th {
+	width: 240px;
+}
+
+@media (max-width: 782px) {
+	#lnb-club .form-table th {
+		width: auto;
+	}
+}

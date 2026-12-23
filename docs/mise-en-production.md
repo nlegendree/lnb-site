@@ -17,19 +17,24 @@ Rien n'est fait à ce jour : la ligue doit d'abord donner les accès. Ce documen
    WordPress 7.1 et PHP 8.1. Désactiver d'abord les extensions qui ne servent plus.
 4. **Installer** Twenty Twenty-Five, puis les deux ZIP de `tools/paquets.sh` (thème LNB, extension LNB Core), et
    Contact Form 7.
-5. **Mettre en place les pages** : compositions `lnb/...-contenu` dans les pages existantes, pages nouvelles, clubs,
-   formulaire de contact. Le script de reprise reste à écrire ; l'aperçu le fait aujourd'hui dans le blueprint.
+5. **Mettre en place le contenu** : Outils > Mise en place du site (ou `wp lnb reprise --essai`, puis `wp lnb reprise`).
+   L'écran liste d'abord ce qui va changer, puis pose les pages, les articles mis en forme, les 22 clubs, le formulaire
+   et les réglages. Rien n'est supprimé, et « Remettre le site comme avant » annule tout. Essayé le 22 décembre 2026
+   sur une copie du contenu public du site actuel (28 pages, 81 articles), aller et retour. Juste avant, refaire le
+   relevé (`export.mjs`, `to-wxr.mjs`, `reprise.mjs`) : un article modifié depuis le relevé est laissé tel quel.
+   Ensuite, vérifier le destinataire du formulaire (par défaut, l'adresse de l'administrateur du site).
    La liste « objet » du formulaire garde les libellés et les options `default:get first_as_label` de l'aperçu : les liens
    du site choisissent l'objet. Sur la page Snooker, remplacer les deux liens de courrier par
    `/contact/?objet=Snooker#formulaire`.
-6. **Régler** l'adresse du calendrier et de l'espace ligue, puis forcer le passage en `https`.
+6. **Relier le calendrier** : la même clé dans `wp-config.php` (`LNB_CALENDRIER_CLE`) et dans l'outil, puis « Publier »
+   (`docs/calendrier-dans-le-site.md`). Régler l'adresse de l'espace ligue, puis forcer le passage en `https`.
 7. **Relier Facebook et Google Drive** (facultatif, voir plus bas).
 8. **Vérifier** : toutes les adresses de `docs/adresses-des-pages.md`, le formulaire, l'accueil sur téléphone.
 9. **Mettre en ligne**, en gardant l'ancienne version prête à être remise.
 
 ## Facebook et Google Drive
 
-Sans ces réglages, le site marche : le cadre officiel de Facebook montre les publications, après accord, et les dossiers s'ouvrent dans Google Drive.
+Sans ces réglages, le site marche : les actualités sont les articles du site, avec le bouton « Suivre la ligue sur Facebook », et les dossiers s'ouvrent dans Google Drive.
 Avec eux, le site se met à jour seul, une fois par heure, sans rien demander aux internautes. Lecture essayée avec des
 réponses simulées seulement.
 
@@ -51,6 +56,8 @@ réponses simulées seulement.
 
 - **Page Snooker** : ne pas la remplacer. La page actuelle, faite avec Elementor, reste en place et son responsable la
   modifie comme avant. L'aperçu en montre une copie. Garder l'extension Elementor active.
+- **Cookies** : la fenêtre du thème retient l'agenda, les plans et les vidéos jusqu'à l'accord. Vérifier, une fois en ligne,
+  qu'aucune demande ne part vers Google avant ce choix, et ne pas installer une autre extension de cookies.
 - **Documents d'archives** : les 68 fichiers restent dans la médiathèque de WordPress. Ne pas les supprimer.
 - **Articles** : 77 articles sur 81 sont repris (les 4 autres sont vides). Les coordonnées personnelles sont retirées des
   textes, et deux affiches qui en portent ne sont pas affichées (`tools/export/tri.json`). Toutes les autres photos sont

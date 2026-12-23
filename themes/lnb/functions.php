@@ -31,9 +31,11 @@ function lnb_modules(): array {
 		'carrousel'  => array(),
 		'feuille'    => array(),
 		'joueurs'    => array(),
-		'service'    => array(),
+		'cookies'    => array(),
 		'documents'  => array(),
+		'cases'      => array(),
 		'menu'       => array(),
+		'clavier'    => array(),
 	);
 }
 
@@ -48,7 +50,8 @@ function lnb_modules_utiles( $html ) {
 		'data-lnb-liste'      => 'liste',
 		'lnb-panneau'         => 'feuille',
 		'data-lnb-joueurs'    => 'joueurs',
-		'data-lnb-service'    => 'service',
+		'data-lnb-cases'      => 'cases',
+		'data-lnb-menu'       => 'cases',
 		'lnb-documents-corps' => 'documents',
 		'wp-block-navigation__responsive-container-close' => 'menu',
 	);
@@ -60,6 +63,111 @@ function lnb_modules_utiles( $html ) {
 	return $html;
 }
 add_filter( 'render_block', 'lnb_modules_utiles' );
+
+/* Cookies et contenus d'autres sites --------------------------------------------------------------------------- */
+
+/**
+ * Services qui peuvent déposer des cookies, dans l'ordre de la fenêtre : nom, ce que l'accord affiche, et les textes du
+ * cadre tant qu'il n'est pas donné.
+ *
+ * @return array<string, array{nom: string, aide: string, phrase: string, afficher: string, ouvrir: string}>
+ */
+function lnb_services(): array {
+	return array(
+		'google-agenda' => array(
+			'nom'      => __( 'Agenda du snooker', 'lnb' ),
+			'aide'     => __( 'Google Agenda, page Snooker', 'lnb' ),
+			'phrase'   => __( 'Cet agenda vient de Google, qui peut déposer des cookies.', 'lnb' ),
+			'afficher' => __( 'Afficher l’agenda', 'lnb' ),
+			'ouvrir'   => __( 'Ouvrir l’agenda chez Google', 'lnb' ),
+		),
+		'google-plans'  => array(
+			'nom'      => __( 'Plans des clubs', 'lnb' ),
+			'aide'     => __( 'Google Maps, page Snooker', 'lnb' ),
+			'phrase'   => __( 'Ce plan vient de Google, qui peut déposer des cookies.', 'lnb' ),
+			'afficher' => __( 'Afficher le plan', 'lnb' ),
+			'ouvrir'   => __( 'Ouvrir le plan chez Google', 'lnb' ),
+		),
+		'videos'        => array(
+			'nom'      => __( 'Vidéos et autres contenus', 'lnb' ),
+			'aide'     => __( 'YouTube et autres sites, dans les articles', 'lnb' ),
+			'phrase'   => __( 'Ce contenu vient d’un autre site, qui peut déposer des cookies.', 'lnb' ),
+			'afficher' => __( 'Afficher ici', 'lnb' ),
+			'ouvrir'   => __( 'Ouvrir sur l’autre site', 'lnb' ),
+		),
+	);
+}
+
+/**
+ * La fenêtre de cookies est sur toutes les pages : la question se pose à la première visite, et « Gérer les cookies » est
+ * dans le pied de page.
+ */
+function lnb_cookies(): void {
+	wp_enqueue_script_module( 'lnb-cookies' );
+	wp_enqueue_script_module( 'lnb-clavier' );
+}
+add_action( 'wp_enqueue_scripts', 'lnb_cookies' );
+
+/**
+ * Textes et services, lus par le module (assets/js/cookies.js).
+ *
+ * @param array<string, mixed> $donnees Données du module.
+ * @return array<string, mixed>
+ */
+function lnb_donnees_cookies( array $donnees ): array {
+	return array(
+		'services'  => array_map( static fn( array $s ): array => array_intersect_key( $s, array_flip( array( 'nom', 'aide' ) ) ), lnb_services() ),
+		'politique' => lnb_url( 'cookies' ),
+		'textes'    => array(
+			'titre'         => __( 'Cookies : votre choix', 'lnb' ),
+			'texte'         => __( 'L’agenda, les plans et les vidéos viennent d’autres sites, comme Google, qui peuvent déposer des cookies. Sans votre accord, ils ne sont pas chargés.', 'lnb' ),
+			'plus'          => __( 'En savoir plus', 'lnb' ),
+			'refuser'       => __( 'Tout refuser', 'lnb' ),
+			'accepter'      => __( 'Tout accepter', 'lnb' ),
+			'personnaliser' => __( 'Personnaliser', 'lnb' ),
+			'enregistrer'   => __( 'Enregistrer mes choix', 'lnb' ),
+			'accepte'       => __( 'Accepté', 'lnb' ),
+			'refuse'        => __( 'Refusé', 'lnb' ),
+			'attente'       => __( 'Pas encore choisi', 'lnb' ),
+		),
+	) + $donnees;
+}
+add_filter( 'script_module_data_lnb-cookies', 'lnb_donnees_cookies' );
+
+/**
+ * Un cadre d'un autre site, posé dans une page ou un article (bloc YouTube, plan d'Elementor, code collé), attend lui
+ * aussi l'accord : son adresse est retirée avant que la page ne parte.
+ *
+ * @param string $html Contenu.
+ */
+function lnb_proteger_cadres( $html ) {
+	if ( ! is_string( $html ) || is_admin() || is_feed() || ! str_contains( $html, '<iframe' ) ) {
+		return $html;
+	}
+	return (string) preg_replace_callback(
+		'/<iframe\b[^>]*>.*?<\/iframe>/is',
+		static function ( array $cadre ): string {
+			$balise = new WP_HTML_Tag_Processor( $cadre[0] );
+			$balise->next_tag( 'iframe' );
+			$url  = (string) $balise->get_attribute( 'src' );
+			$hote = (string) wp_parse_url( $url, PHP_URL_HOST );
+			if ( '' === $hote || wp_parse_url( home_url(), PHP_URL_HOST ) === $hote ) {
+				return $cadre[0];
+			}
+			$service = match ( true ) {
+				str_starts_with( $hote, 'calendar.google.' ) => 'google-agenda',
+				str_starts_with( $hote, 'maps.google.' ), str_contains( $url, 'google.com/maps' ) => 'google-plans',
+				default => 'videos',
+			};
+			$titre = trim( (string) ( $balise->get_attribute( 'title' ) ?? $balise->get_attribute( 'aria-label' ) ) );
+			return lnb_cadre_service( $service, $url, '' === $titre ? lnb_services()[ $service ]['nom'] : $titre );
+		},
+		$html
+	);
+}
+add_filter( 'the_content', 'lnb_proteger_cadres', 99 );
+// La page Snooker est faite avec Elementor, qui irait chercher ses polices chez Google sans rien demander.
+add_filter( 'elementor/frontend/print_google_fonts', '__return_false' );
 
 /**
  * La même dans l'éditeur, la catégorie des compositions de la ligue et les modules du thème.
@@ -75,12 +183,14 @@ function lnb_installer(): void {
 add_action( 'init', 'lnb_installer' );
 
 /**
- * L'extrait des pages est la ligne affichée sous leur titre.
+ * L'extrait des pages est la ligne affichée sous leur titre. Une page s'ouvre en entier dans l'éditeur, comme sur le
+ * site ; seul son contenu se modifie.
  */
-function lnb_extrait_des_pages(): void {
+function lnb_reglages_des_pages(): void {
 	add_post_type_support( 'page', 'excerpt' );
+	add_post_type_support( 'page', 'editor', array( 'default-mode' => 'template-locked' ) );
 }
-add_action( 'init', 'lnb_extrait_des_pages' );
+add_action( 'init', 'lnb_reglages_des_pages', 20 );
 
 /**
  * Module du formulaire de contact : la liste déroulante du site remplace celle du navigateur.
@@ -133,6 +243,67 @@ function lnb_pages(): array {
 		'cookies'      => array( 90003, '/politique-de-cookies/' ),
 	);
 }
+
+/**
+ * Adresse d'une photo du thème (assets/images/photos, sources dans docs/photos.md).
+ *
+ * @param string $nom Nom du fichier, sans l'extension.
+ */
+function lnb_photo( string $nom ): string {
+	return get_theme_file_uri( "assets/images/photos/$nom.webp" );
+}
+
+/**
+ * Photo en arrière-plan du bandeau d'une page : son image mise en avant si elle est assez grande, sinon celle du thème.
+ *
+ * @param int $id Page.
+ * @return string Balise de l'image, ou rien.
+ */
+function lnb_photo_bandeau( int $id ): string {
+	$image = (int) get_post_thumbnail_id( $id );
+	$large = $image ? wp_get_attachment_image_src( $image, 'full' ) : false;
+	if ( $large && $large[1] >= 1600 ) {
+		return wp_get_attachment_image( $image, '2048x2048', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '100vw' ) );
+	}
+	$photos = array(
+		9     => 'exposition-bernay',
+		11    => 'ceb-visee',
+		13    => 'salle-saint-marcel',
+		23    => 'table-pacy',
+		38    => 'table-bernay',
+		69    => 'ceb-trois-billes',
+		71    => 'medailles-evreux',
+		546   => 'ffb-stage',
+		90004 => 'arbitres-bernay',
+	);
+	return isset( $photos[ $id ] ) ? '<img src="' . esc_url( lnb_photo( $photos[ $id ] ) ) . '" alt="" fetchpriority="high">' : '';
+}
+
+/**
+ * Pose cette photo derrière le bandeau d'une page (celui du thème, ou celui des pages Clubs et Documents).
+ *
+ * @param string $html Rendu du bloc.
+ */
+function lnb_bandeau_sur_photo( $html ) {
+	if ( ! is_string( $html ) || ! ( is_page() || is_home() || is_category() || is_date() || is_singular( array( 'post', 'lnb_club' ) ) ) || is_front_page() || ! str_contains( $html, 'lnb-bandeau' ) || str_contains( $html, 'lnb-sur-photo' ) ) {
+		return $html;
+	}
+	if ( is_single() ) {
+		$photo = '<img src="' . esc_url( lnb_photo( is_singular( 'lnb_club' ) ? 'umb-billes' : 'umb-coup' ) ) . '" alt="" fetchpriority="high">';
+	} else {
+		$photo = lnb_photo_bandeau( is_page() ? (int) get_queried_object_id() : (int) get_option( 'page_for_posts' ) );
+	}
+	return '' === $photo ? $html : (string) preg_replace_callback(
+		'/<section class="([^"]*\blnb-bandeau\b[^"]*)"([^>]*)>/',
+		static fn( array $m ): string => '<section class="' . $m[1] . ' lnb-sur-photo"' . $m[2] . '><figure class="lnb-bandeau-photo">' . $photo . '</figure>',
+		$html,
+		1
+	);
+}
+add_filter( 'render_block_core/group', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/calendrier', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/clubs', 'lnb_bandeau_sur_photo' );
+add_filter( 'render_block_lnb/documents', 'lnb_bandeau_sur_photo' );
 
 /**
  * ID d'une page publiée, ou 0.

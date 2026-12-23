@@ -15,20 +15,29 @@ Text Domain: lnb
 /* Ce que theme.json ne sait pas exprimer. Couleurs, tailles et espacements viennent toujours de ses variables. */
 
 :root {
+	/* Taille du texte courant ; les tailles du calendrier en sont des multiples, comme dans l'outil. */
+	--lnb-texte: 1.0625rem;
 	--lnb-marge: 16px;
 	--lnb-entete: 76px;
 	--lnb-trait-bandeau: rgb(11 35 80 / 0.25);
+	--lnb-jour-passe: #4a5f85;
 	--lnb-courbe: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (min-width: 768px) {
 	:root {
+		--lnb-texte: 1.125rem;
 		--lnb-marge: 64px;
 		--lnb-entete: 92px;
 	}
 
 	body {
-		font-size: 1.125rem;
+		font-size: var(--lnb-texte);
+	}
+
+	/* Les boutons suivent le texte. */
+	main .wp-element-button {
+		font-size: var(--lnb-texte);
 	}
 }
 
@@ -48,6 +57,17 @@ body {
 /* Le thème parent entoure aussi ce qu'on touche du doigt : le contour est gardé pour le clavier. */
 .wp-site-blocks :focus:not(:focus-visible) {
 	outline: 0;
+}
+
+/* Le contour est pour le clavier : il attend la touche Tab (assets/js/clavier.js), aussi dans un champ, où le navigateur
+   le montre même au clic. À la souris, le bord du champ fonce. */
+.lnb-souris :is(:focus, .lnb-segments :focus + span, .is-style-lnb-carte:has(a:focus)) {
+	outline: 0 !important;
+}
+
+.lnb-souris :is(input, textarea, .lnb-liste-champ):focus {
+	border-color: var(--wp--preset--color--accent-1);
+	box-shadow: inset 0 0 0 0.5px var(--wp--preset--color--accent-1);
 }
 
 .lnb-pied a:focus-visible {
@@ -107,6 +127,7 @@ h1.lnb-titre-long {
 }
 
 h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navigation-item__content {
+	word-spacing: 0.06em;
 	font-family: var(--wp--preset--font-family--titres);
 	font-weight: 700;
 	font-stretch: 75%;
@@ -118,6 +139,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	position: sticky;
 	z-index: 20;
 	top: var(--wp-admin--admin-bar--height, 0px);
+	box-shadow: 0 1px 0 var(--lnb-trait-bandeau); /* Une ligne fine, sans changer la hauteur. */
 	view-transition-name: lnb-entete;
 }
 
@@ -255,6 +277,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	box-sizing: border-box;
 	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--lnb-entete));
 	padding: 0 var(--lnb-marge) 16px;
+	border-top: 1px solid var(--lnb-trait-bandeau);
 }
 
 .lnb-menu .is-menu-open :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog) {
@@ -356,7 +379,6 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	visibility: hidden;
 	height: 0;
 }
-
 
 /* En bas du menu ouvert : le bouton « Trouver un club » et l'entrée de l'espace ligue. */
 .lnb-menu .is-menu-open.is-menu-open .lnb-menu-bouton {
@@ -479,14 +501,14 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 		min-height: var(--lnb-entete);
 	}
 
-	/* Barre épaisse sous la rubrique : grise au survol, marine pour la page affichée ; elle glisse d'une page à l'autre. */
+	/* Barre juste sous la rubrique : grise au survol, marine pour la page affichée ; elle glisse d'une page à l'autre. */
 	.lnb-menu .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content::after {
 		content: "";
 		position: absolute;
+		top: calc(50% + 14px);
 		right: 0;
-		bottom: 0;
 		left: 0;
-		height: 4px;
+		height: 3px;
 		background: var(--wp--preset--color--accent-6);
 		transform: scaleX(0);
 		transition: transform 0.3s var(--lnb-courbe);
@@ -502,7 +524,11 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 		view-transition-name: lnb-onglet;
 	}
 
-	.lnb-menu .has-child > .wp-block-navigation__submenu-container {
+	/* Juste sous le libellé, et aligné sur lui, plutôt qu'au bas de l'en-tête. */
+	.lnb-menu .has-child > .wp-block-navigation__submenu-container.wp-block-navigation__submenu-container {
+		top: calc(50% + 20px) !important;
+		right: auto !important;
+		left: -17px !important;
 		min-width: 250px !important;
 		padding: 0;
 		border: 1px solid var(--wp--preset--color--accent-6) !important;
@@ -626,34 +652,155 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	font-size: 1.125rem;
 }
 
-.lnb-bandeau-photo img {
+@media (min-width: 768px) {
+	.lnb-bandeau-accueil .wp-block-buttons {
+		margin-block-start: 28px;
+	}
+}
+
+/* Une photo en arrière-plan : un voile marine garde le texte lisible, plus fort du côté du texte. */
+.lnb-sur-photo {
+	position: relative;
+	z-index: 1; /* Une liste ouverte dans le bandeau passe devant la suite de la page. */
+	background: var(--wp--preset--color--accent-1) !important;
+	color: #fff !important;
+}
+
+.lnb-sur-photo .lnb-bandeau-photo {
+	position: absolute;
+	z-index: -2;
+	inset: 0;
+	margin: 0 !important;
+}
+
+.lnb-sur-photo .lnb-bandeau-photo img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 16 / 10;
+	height: 100%;
 	object-fit: cover;
 }
 
+/* La photo passe devant la colonne, qui ne doit pas pour autant s'écarter de l'en-tête. */
+.lnb-bandeau.lnb-sur-photo > .lnb-colonne {
+	margin-block: 0;
+}
+
+.lnb-sur-photo::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	background: linear-gradient(90deg, rgb(11 35 80 / 0.92), rgb(11 35 80 / 0.8) 50%, rgb(11 35 80 / 0.3));
+}
+
+.lnb-sur-photo :is(.lnb-liste, .lnb-liste-choix) {
+	color: var(--wp--preset--color--contrast);
+}
+
+.lnb-sur-photo .lnb-carrousel__points button::before {
+	border-color: #fff;
+}
+
+.lnb-sur-photo .lnb-carrousel__points button[aria-current="true"]::before {
+	background: #fff;
+}
+
+.lnb-bande-photo.lnb-sur-photo .lnb-bandeau-photo img {
+	object-position: 50% 100%;
+}
+
+:is(.page-id-9, .page-id-38) .lnb-sur-photo .lnb-bandeau-photo img {
+	object-position: 50% 0;
+}
+
+.page-id-90004 .lnb-sur-photo .lnb-bandeau-photo img {
+	object-position: 50% 85%;
+}
+
+.lnb-bande-photo.lnb-sur-photo::before {
+	background: rgb(11 35 80 / 0.62);
+}
+
+.lnb-sur-photo > .lnb-colonne > :is(h2, p),
+.lnb-sur-photo form label,
+.lnb-sur-photo :is(h1, .lnb-chapeau, .wp-block-post-date),
+.lnb-sur-photo > .lnb-colonne > .wp-block-group > p {
+	color: #fff !important;
+}
+
+.lnb-sur-photo :is(.wp-block-button:not(.is-style-outline) .wp-block-button__link) {
+	border-color: #fff;
+	background: #fff;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.lnb-sur-photo form button[type="submit"] {
+	border-color: #fff;
+	background: #fff;
+	color: var(--wp--preset--color--accent-1);
+}
+
+/* La loupe est dans le champ : ni fond ni bord à elle. */
+.lnb-sur-photo :is(.lnb-recherche, .lnb-joueur) button[type="submit"] {
+	border: 0;
+	background: none;
+}
+
+.lnb-sur-photo .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-sur-photo .is-style-outline .wp-block-button__link {
+	border-color: #fff;
+	background: transparent;
+	color: #fff;
+}
+
+.lnb-sur-photo .is-style-outline .wp-block-button__link:hover {
+	background: rgb(255 255 255 / 0.15);
+}
+
+.lnb-sur-photo :focus-visible {
+	outline-color: #fff;
+}
+
+.lnb-bandeau-accueil.lnb-sur-photo > .lnb-colonne {
+	display: grid;
+	align-content: end;
+	min-height: 26rem;
+}
+
 @media (max-width: 767.98px) {
-	.lnb-bandeau-accueil .lnb-bandeau-photo {
-		margin-block-start: 20px;
+	/* Le texte y prend toute la largeur. */
+	.lnb-sur-photo::before {
+		background: rgb(11 35 80 / 0.72);
+	}
+
+	/* Sur téléphone, la photo se voit en haut et le texte se lit dessous. */
+	.lnb-bandeau-accueil.lnb-sur-photo .lnb-bandeau-photo {
+		inset: 0 0 auto;
+		height: 17rem;
+	}
+
+	.lnb-bandeau-accueil.lnb-sur-photo .lnb-bandeau-photo img {
+		object-position: 66% 50%;
+	}
+
+	.lnb-bandeau-accueil.lnb-sur-photo::before {
+		background: linear-gradient(rgb(11 35 80 / 0.05), rgb(11 35 80 / 0.2) 8rem, rgb(11 35 80 / 0.85) 12.5rem, var(--wp--preset--color--accent-1) 17rem);
+	}
+
+	.lnb-bandeau-accueil .wp-block-buttons .wp-block-button__link {
+		padding-inline: 8px;
+		font-size: 1rem;
+		white-space: nowrap;
 	}
 }
 
 @media (min-width: 768px) {
-	.lnb-bandeau-accueil > .lnb-colonne {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 43%);
-		align-items: center;
-		gap: 64px;
-		padding-block: 48px 56px;
-	}
-
-	.lnb-bandeau-accueil > .lnb-colonne:not(:has(.lnb-bandeau-photo)) {
-		grid-template-columns: 1fr;
-	}
-
-	.lnb-bandeau-accueil .wp-block-buttons {
-		margin-block-start: 28px;
+	.lnb-bandeau-accueil.lnb-sur-photo > .lnb-colonne {
+		align-content: center;
+		min-height: 32rem;
 	}
 }
 
@@ -768,12 +915,14 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	}
 
 	/* Deux boutons dans une page : côte à côte, de même taille. */
+	:is(.lnb-bandeau-accueil, .lnb-bande) .wp-block-buttons:has(> :nth-child(2):last-child),
 	.lnb-contenu > :is(.lnb-section, .lnb-groupe) > .wp-block-buttons:has(> :nth-child(2):last-child) {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 10px;
 	}
 
+	:is(.lnb-bandeau-accueil, .lnb-bande) .wp-block-buttons:has(> :nth-child(2):last-child) .wp-block-button__link,
 	.lnb-contenu > :is(.lnb-section, .lnb-groupe) > .wp-block-buttons:has(> :nth-child(2):last-child) .wp-block-button__link {
 		display: flex;
 		align-items: center;
@@ -790,6 +939,10 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 
 .lnb-contenu .lnb-bande > .lnb-colonne {
 	padding: 0;
+}
+
+.lnb-contenu .lnb-bande-photo > .lnb-colonne {
+	padding: 32px 24px;
 }
 
 /* Une ancre s'arrête sous l'en-tête, qui reste à l'écran. */
@@ -950,7 +1103,7 @@ a.lnb-ico::before,
 	border: 1.5px solid var(--wp--preset--color--bord-champ);
 	border-radius: var(--wp--custom--rayon--base);
 	background: var(--wp--preset--color--base);
-	color: inherit;
+	color: var(--wp--preset--color--contrast);
 	font: inherit;
 }
 
@@ -959,7 +1112,7 @@ a.lnb-ico::before,
 	opacity: 1;
 }
 
-.lnb-recherche button {
+:is(.lnb-recherche, .lnb-joueur) button {
 	position: absolute;
 	inset: 0 0 0 auto;
 	display: grid;
@@ -970,6 +1123,11 @@ a.lnb-ico::before,
 	background: none;
 	color: inherit;
 	cursor: pointer;
+}
+
+.lnb-joueur > button {
+	inset: auto 0 0 auto;
+	height: 50px;
 }
 
 .lnb-joueur > .lnb-icone {
@@ -1592,6 +1750,32 @@ a.lnb-ico::before,
 	transform: rotate(45deg);
 }
 
+/* Avec une phrase sous le nom. */
+.is-style-lnb-liens > li > a:has(strong) {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	min-height: 72px;
+	font-weight: 400;
+}
+
+.lnb-duo {
+	display: grid;
+	gap: 40px;
+}
+
+@media (min-width: 900px) {
+	.lnb-duo {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 48px;
+	}
+}
+
+.lnb-duo > .wp-block-group {
+	min-width: 0;
+	margin: 0;
+}
+
 /* Un lien qui sort du site : la même petite flèche partout. */
 .is-style-lnb-liens > li > a.lnb-sortie::after,
 .lnb-sortie:not(.wp-block-button__link)::after,
@@ -1629,38 +1813,43 @@ a.lnb-ico::before,
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	min-height: 50px;
+	min-height: 52px;
 	margin-block: 0 8px !important;
-	padding: 8px 14px;
-	border-radius: var(--wp--custom--rayon--base);
+	padding: 8px 20px;
+	border-radius: var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0 0;
 	background: var(--wp--preset--color--accent-1);
 	color: #fff;
+	font-size: calc(var(--lnb-texte) * 1.3);
+}
+
+.lnb-jour.is-passe {
+	background: var(--lnb-jour-passe);
 }
 
 .lnb-tours {
 	display: grid;
-	gap: 6px;
+	gap: 8px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
 .lnb-tours + .lnb-jour {
-	margin-block-start: 22px !important;
+	margin-block-start: 24px !important;
 }
 
 /* Une ligne sans lien garde la place du chevron. */
 span.lnb-tour {
-	padding-inline-end: 50px;
+	padding-inline-end: 52px;
 }
 
 .lnb-tour {
 	box-sizing: border-box;
 	display: flex;
 	align-items: center;
-	gap: 14px;
+	gap: 16px;
 	min-height: 68px;
-	padding: 12px 14px;
+	padding: 14px 16px;
 	border: 1px solid var(--wp--preset--color--accent-6);
 	border-radius: var(--wp--custom--rayon--base);
 	background: var(--wp--preset--color--base);
@@ -1669,7 +1858,7 @@ span.lnb-tour {
 	transition: background-color var(--wp--custom--duree);
 }
 
-a.lnb-tour:hover {
+:is(a, summary).lnb-tour:hover {
 	background: var(--wp--preset--color--accent-soft);
 }
 
@@ -1688,10 +1877,10 @@ a.lnb-tour:hover {
 .lnb-tour-nom {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 12px;
-	font-size: 1.25rem;
+	gap: 0 10px;
+	font-size: calc(var(--lnb-texte) * 1.15);
 	font-weight: 700;
-	line-height: 1.25;
+	line-height: 1.4;
 }
 
 .lnb-tour-categorie:empty {
@@ -1699,27 +1888,79 @@ a.lnb-tour:hover {
 }
 
 .lnb-tour-categorie:not(:empty) + .lnb-tour-phase:not(:empty) {
-	padding-inline-start: 12px;
-	border-inline-start: 2px solid var(--wp--preset--color--accent-6);
+	padding-inline-start: 10px;
+	border-inline-start: 1px solid var(--wp--preset--color--accent-6);
 }
 
-.lnb-tour-comite {
+.lnb-tour-comite,
+.lnb-tour-passe {
 	color: var(--wp--preset--color--accent-4);
-	font-size: 1rem;
 }
 
 .lnb-tour-lieu {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0 10px;
+	gap: 0 8px;
 }
 
 .lnb-tour-lieu strong {
-	font-weight: 600;
+	font-weight: 700;
 }
 
-.lnb-tour-lieu span {
-	color: var(--wp--preset--color--accent-4);
+/* Page Calendrier, ordinateur : une ligne se déplie sur l'agenda et la fiche. Téléphone : elle mène à la fiche. */
+.lnb-tour-depliable {
+	display: none;
+}
+
+.lnb-tour-depliable > summary {
+	cursor: pointer;
+	list-style: none;
+}
+
+.lnb-tour-depliable > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-tour-depliable > summary > .lnb-icone {
+	transition: rotate 0.2s;
+}
+
+.lnb-tour-depliable[open] > summary {
+	border-radius: var(--wp--custom--rayon--base) var(--wp--custom--rayon--base) 0 0;
+}
+
+.lnb-tour-depliable[open] > summary > .lnb-icone {
+	rotate: 180deg;
+}
+
+.lnb-tour-suite {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 14px 16px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-top: 0;
+	border-radius: 0 0 var(--wp--custom--rayon--base) var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--page);
+}
+
+.lnb-tour-suite p {
+	margin: 0;
+}
+
+.lnb-tour-suite .wp-block-buttons {
+	display: flex;
+	flex: none;
+	gap: 8px;
+}
+
+.lnb-selon {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1.5px dashed var(--wp--preset--color--bord-champ);
+	border-radius: 3px;
+	font-weight: 600;
 }
 
 .lnb-tours-tete {
@@ -1748,34 +1989,36 @@ a.lnb-tour:hover {
 
 /* Sur ordinateur, les colonnes du calendrier. */
 @media (min-width: 1000px) {
-	.lnb-jour {
-		min-height: 52px;
-		padding-inline: 20px;
+	.lnb-jour:has(+ .lnb-tours-tete) {
+		margin-block-end: 0 !important;
 	}
 
 	.lnb-tours-tete,
 	.lnb-tours:not(.lnb-tours-club) .lnb-tour-corps {
 		display: grid;
-		grid-template-columns: 170px 110px minmax(130px, 1fr) minmax(130px, 1fr) minmax(150px, 1.1fr);
-		column-gap: 18px;
+		grid-template-columns: minmax(9rem, 1.1fr) minmax(7rem, 0.9fr) minmax(10rem, 1.6fr) minmax(9rem, 1.6fr) minmax(9rem, 1.6fr);
+		gap: 0 16px;
 		align-items: center;
 	}
 
 	.lnb-tours-tete {
-		padding: 0 63px 8px 21px;
+		padding: 8px 55px 8px 17px;
 		color: var(--wp--preset--color--accent-4);
-		font-size: 1rem;
 		font-weight: 600;
+	}
+
+	.lnb-tour-telephone {
+		display: none;
+	}
+
+	.lnb-tour-depliable {
+		display: block;
 	}
 
 	.lnb-tours:not(.lnb-tours-club) {
 		.lnb-tour {
-			gap: 20px;
-			padding: 8px 20px;
-		}
-
-		span.lnb-tour {
-			padding-inline-end: 62px;
+			min-height: 50px;
+			padding-block: 12px;
 		}
 
 		.lnb-tour-nom,
@@ -1787,8 +2030,7 @@ a.lnb-tour:hover {
 		.lnb-tour-categorie,
 		.lnb-tour-lieu > * {
 			display: block;
-			grid-row: 1 / span 2;
-			color: inherit;
+			grid-row: 1 / span 3;
 		}
 
 		.lnb-mode { grid-column: 1; }
@@ -1797,9 +2039,9 @@ a.lnb-tour:hover {
 
 		.lnb-tour-categorie,
 		.lnb-tour-phase {
-			font-size: 1.25rem;
+			font-size: calc(var(--lnb-texte) * 1.15);
 			font-weight: 700;
-			line-height: 1.25;
+			line-height: 1.4;
 		}
 
 		.lnb-tour-categorie { grid-column: 2; }
@@ -1811,13 +2053,14 @@ a.lnb-tour:hover {
 			border: 0 !important;
 		}
 
-		.lnb-tour-phase:last-child:not(:has(~ *)) {
-			grid-row: 1;
-		}
-
 		.lnb-tour-comite {
 			grid-column: 3;
 			grid-row: 2;
+		}
+
+		.lnb-tour-passe {
+			grid-column: 3;
+			grid-row: 3;
 		}
 	}
 }
@@ -1865,8 +2108,7 @@ a.lnb-tour:hover {
 /* Mode de jeu : un carré de couleur et son nom. */
 .lnb-mode {
 	--mode: var(--wp--custom--mode--hors-ligue);
-	font-size: 1rem;
-	font-weight: 600;
+	font-weight: 700;
 	white-space: nowrap;
 }
 
@@ -2279,8 +2521,125 @@ ul.lnb-dossiers > li + li,
 	}
 }
 
-/* Filtres : une rangée dans le bandeau sur ordinateur ; sur téléphone, un panneau qui monte du bas de l'écran. */
+@keyframes lnb-haut {
+	from { opacity: 0; visibility: hidden; }
+	to { opacity: 1; visibility: visible; }
+}
+
+/* Barre « Filtrer », collée en bas de l'écran tant que la liste s'y trouve. */
+.lnb-barre-filtre {
+	display: flex;
+	gap: 8px;
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	padding: 10px var(--lnb-marge);
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-barre-filtre button {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+}
+
+/* « Haut de page » : à côté de « Filtrer » sur téléphone, seul en bas à droite sur ordinateur. */
+.lnb-haut {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 52px;
+	padding: 10px 16px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+@media (max-width: 767.98px) {
+	/* La flèche suffit ; le libellé reste lu par les lecteurs d'écran. */
+	.lnb-haut {
+		width: 52px;
+		padding: 0;
+	}
+
+	.lnb-haut span {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.lnb-barre-filtre button {
+		flex: 1;
+		width: auto;
+	}
+}
+
+.lnb-haut:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+/* Les boutons « Prochain week-end » et « Haut de page » font défiler, sans sauter. */
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.lnb-calendrier-dates) {
+		scroll-behavior: smooth;
+	}
+}
+
+/* Tête d'un panneau : titre et croix. */
 .lnb-panneau-tete {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding-block: 12px 0;
+}
+
+.lnb-panneau-tete p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: 1.5rem;
+	font-weight: 700;
+	font-stretch: 75%;
+}
+
+.lnb-panneau-tete button {
+	position: relative;
+	width: 46px;
+	height: 46px;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: none;
+	color: var(--wp--preset--color--accent-3);
+}
+
+.lnb-panneau-tete button::before,
+.lnb-panneau-tete button::after {
+	content: "";
+	position: absolute;
+	top: calc(50% - 1px);
+	left: calc(50% - 10px);
+	width: 20px;
+	height: 2px;
+	background: currentColor;
+	transform: rotate(45deg);
+}
+
+.lnb-panneau-tete button::after {
+	transform: rotate(-45deg);
+}
+
+/* Filtres : une rangée dans le bandeau sur ordinateur ; sur téléphone, un panneau qui monte du bas de l'écran. */
+.lnb-filtres .lnb-panneau-tete {
 	display: none;
 }
 
@@ -2305,7 +2664,29 @@ ul.lnb-dossiers > li + li,
 	}
 
 	.lnb-barre-filtre {
+		justify-content: flex-end;
+		padding-inline: 24px;
+		border: 0;
+		background: none;
+		pointer-events: none;
+	}
+
+	.lnb-barre-filtre button {
 		display: none;
+	}
+
+	.lnb-haut {
+		box-shadow: var(--wp--preset--shadow--flottant);
+		pointer-events: auto;
+	}
+
+	/* Inutile tant qu'on est en haut. */
+	@supports (animation-timeline: scroll()) {
+		.lnb-haut {
+			animation: lnb-haut linear both;
+			animation-timeline: scroll(root);
+			animation-range: 300px 500px;
+		}
 	}
 }
 
@@ -2342,7 +2723,7 @@ ul.lnb-dossiers > li + li,
 	}
 
 	/* Une liste ouverte dépasse du panneau plutôt que d'y être coupée. */
-	.lnb-panneau[popover]:has(.lnb-liste-choix:not([hidden])) {
+	.lnb-panneau[popover]:has(.lnb-liste-choix:not([hidden], .lnb-cases *)) {
 		overflow: visible;
 	}
 
@@ -2350,70 +2731,691 @@ ul.lnb-dossiers > li + li,
 		background: rgb(11 26 51 / 0.45);
 	}
 
-	.lnb-panneau-tete {
+	.lnb-filtres .lnb-panneau-tete {
 		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		padding-block: 12px 0;
-	}
-
-	.lnb-panneau-tete p {
-		margin: 0;
-		font-family: var(--wp--preset--font-family--titres);
-		font-size: 1.5rem;
-		font-weight: 700;
-		font-stretch: 75%;
-	}
-
-	.lnb-panneau-tete button {
-		position: relative;
-		width: 46px;
-		height: 46px;
-		border: 1.5px solid var(--wp--preset--color--bord-champ);
-		border-radius: var(--wp--custom--rayon--base);
-		background: none;
-		color: var(--wp--preset--color--accent-3);
-	}
-
-	.lnb-panneau-tete button::before,
-	.lnb-panneau-tete button::after {
-		content: "";
-		position: absolute;
-		top: calc(50% - 1px);
-		left: calc(50% - 10px);
-		width: 20px;
-		height: 2px;
-		background: currentColor;
-		transform: rotate(45deg);
-	}
-
-	.lnb-panneau-tete button::after {
-		transform: rotate(-45deg);
 	}
 
 	.lnb-panneau > button[type="submit"] {
 		margin-top: auto;
 	}
 
-	.lnb-barre-filtre {
-		position: sticky;
-		z-index: 10;
-		bottom: 0;
-		padding: 10px var(--lnb-marge);
-		border-top: 1px solid var(--wp--preset--color--accent-6);
-		background: var(--wp--preset--color--base);
-	}
-
-	.lnb-barre-filtre button {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 10px;
-		width: 100%;
-	}
-
 	html:has(.lnb-panneau:popover-open) {
 		overflow: hidden;
+	}
+}
+
+/* Page Calendrier ------------------------------------------------------------------------------------------------- */
+
+.lnb-bandeau .lnb-chapeau {
+	max-width: none;
+}
+
+.wp-block-lnb-calendrier .lnb-chapeau {
+	color: var(--wp--preset--color--contrast);
+	font-size: var(--lnb-texte);
+}
+
+/* Carambole ou snooker, et l'abonnement au bout de la ligne. */
+.lnb-choix-bande {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	margin-block-start: 24px;
+}
+
+/* Sous la photo : les onglets et les filtres, tout de suite. */
+.lnb-calendrier-outils {
+	display: grid;
+	gap: 20px;
+}
+
+.lnb-calendrier-dates > .lnb-colonne:has(> .lnb-calendrier-outils) {
+	padding-block-start: 16px;
+}
+
+/* Onglets : des liens, celui de la page est souligné. */
+.lnb-onglets nav {
+	display: flex;
+	gap: 20px;
+	overflow-x: auto;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+	scrollbar-width: none;
+}
+
+.lnb-onglets a {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	min-height: 52px;
+	padding-block-start: 4px;
+	border-bottom: 4px solid transparent;
+	color: var(--wp--preset--color--accent-3);
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: calc(var(--lnb-texte) * 1.15);
+	font-weight: 700;
+	font-stretch: 75%;
+	text-decoration: none;
+	text-transform: uppercase;
+	white-space: nowrap;
+	word-spacing: 0.06em;
+}
+
+.lnb-onglets a:hover {
+	border-color: var(--lnb-trait-bandeau);
+}
+
+.lnb-onglets a[aria-current] {
+	border-color: var(--wp--preset--color--accent-1);
+}
+
+/* Sur la photo du bandeau, le choix retenu est blanc, les autres laissent voir la photo. */
+.lnb-sur-photo .lnb-chapeau {
+	color: #fff;
+}
+
+.lnb-sur-photo .lnb-choix {
+	border-color: #fff;
+	background: rgb(11 35 80 / 0.6);
+}
+
+.lnb-sur-photo .lnb-choix a {
+	color: #fff;
+}
+
+.lnb-sur-photo .lnb-choix a:hover {
+	background: rgb(255 255 255 / 0.15);
+}
+
+.lnb-sur-photo .lnb-choix a[aria-current] {
+	background: #fff;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.lnb-sur-photo .lnb-abonner > summary {
+	border-color: #fff;
+}
+
+/* « S'abonner à l'agenda » : un bouton, ses choix dessous. */
+.lnb-abonner {
+	position: relative;
+	flex: none;
+}
+
+.lnb-abonner > summary {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 52px;
+	padding: 10px 18px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+	font-size: var(--lnb-texte);
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+
+.lnb-abonner > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-abonner > summary:hover,
+.lnb-abonner[open] > summary {
+	background: var(--wp--preset--color--accent-hover);
+}
+
+.lnb-abonner > ul {
+	position: absolute;
+	z-index: 20;
+	inset: calc(100% + 6px) 0 auto auto;
+	box-sizing: border-box;
+	width: min(24rem, calc(100vw - 32px));
+	margin: 0;
+	padding: 6px;
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	box-shadow: var(--wp--preset--shadow--flottant);
+	list-style: none;
+}
+
+.lnb-abonner a {
+	display: grid;
+	align-content: center;
+	min-height: 56px;
+	padding: 8px 12px;
+	border-radius: 3px;
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+.lnb-abonner a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-abonner li span {
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* Recherche d'un nom. */
+.lnb-recherche-nom {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.lnb-mes-dates .lnb-recherche-nom {
+	width: 100%;
+}
+
+.lnb-calendrier-outils .lnb-joueur {
+	width: 100%;
+	max-width: 34rem;
+}
+
+.lnb-calendrier-outils .lnb-joueur :is(input, button) {
+	height: 52px;
+}
+
+.lnb-calendrier-dates .lnb-colonne > * + * {
+	margin-block-start: 24px !important;
+}
+
+.lnb-calendrier-dates .lnb-colonne > .lnb-mois {
+	margin-block-start: 32px !important;
+}
+
+.lnb-mois > h2 {
+	margin-block: 0 16px;
+}
+
+.lnb-calendrier-message {
+	max-width: 62ch;
+	padding-block: 24px;
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* « Saison 2026-2027  311 dates ». */
+.lnb-saison-titre {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.lnb-saison-titre h2,
+.lnb-prochaine h2 {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+	font-size: calc(var(--lnb-texte) * 1.6);
+	font-style: normal;
+	font-weight: 700;
+	font-stretch: 75%;
+	letter-spacing: 0;
+	line-height: 1.4;
+	text-transform: none;
+}
+
+.lnb-saison-titre span {
+	margin-inline-start: 8px;
+	color: var(--wp--preset--color--accent-4);
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: var(--lnb-texte);
+	font-weight: 400;
+	word-spacing: 0;
+}
+
+/* Les autres saisons. */
+.lnb-pagination.lnb-saisons {
+	gap: 6px;
+}
+
+.lnb-pagination.lnb-saisons > * {
+	gap: 8px;
+	min-width: 48px !important;
+	min-height: 48px !important;
+	padding-inline: 12px !important;
+}
+
+.lnb-pagination.lnb-saisons a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-pagination.lnb-saisons {
+	justify-content: space-between;
+	padding-block-start: 24px;
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-saison-fleche {
+	margin-inline-start: auto;
+}
+
+/* Prochaine date d'un joueur ou d'un club. */
+.lnb-prochaine {
+	display: grid;
+	gap: 4px 28px;
+	padding: 24px;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-prochaine h2 {
+	grid-column: 1 / -1;
+	color: var(--wp--preset--color--accent-4);
+	font-size: var(--lnb-texte);
+}
+
+.lnb-prochaine-jour {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--titres);
+	font-size: var(--wp--preset--font-size--xxx-large);
+	font-style: italic;
+	font-weight: 800;
+	font-stretch: 68%;
+	line-height: 1;
+	text-transform: uppercase;
+	word-spacing: 0.06em;
+}
+
+.lnb-prochaine > div > a:not(.wp-element-button) {
+	display: block;
+	color: inherit;
+	font-size: calc(var(--lnb-texte) * 1.2);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.lnb-prochaine > div > a:not(.wp-element-button):hover {
+	text-decoration: underline;
+}
+
+.lnb-prochaine > div > span {
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-prochaine .wp-block-button {
+	margin-block-start: 10px;
+}
+
+.lnb-fiche-date .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+/* Liste à cocher : le champ des listes du site, avec des cases. */
+.lnb-cases {
+	position: relative;
+}
+
+.lnb-cases > summary {
+	display: block;
+	overflow: hidden;
+	line-height: 29px;
+	list-style: none;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.lnb-cases > summary::-webkit-details-marker {
+	display: none;
+}
+
+.lnb-cases-tous {
+	margin-block-end: 4px;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+/* Quelques choix côte à côte : des boutons radio. */
+.lnb-segments {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 1.5px solid var(--wp--preset--color--bord-champ);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-segments label {
+	position: relative;
+	display: grid;
+	cursor: pointer;
+}
+
+/* Un trait entre deux choix qui ne sont pas retenus. */
+.lnb-segments label + label:not(:has(:checked), :has(:checked) + *) {
+	box-shadow: -1px 0 0 var(--wp--preset--color--bord-champ);
+}
+
+.lnb-segments input {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+
+.lnb-segments span {
+	display: grid;
+	place-items: center;
+	min-height: 38px; /* 52 px avec les marges et le bord. */
+	padding: 6px 16px;
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.lnb-segments label:hover span {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-segments :checked + span,
+.lnb-segments label:hover :checked + span {
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+:is(.lnb-choix a:first-child, .lnb-segments label:first-of-type span) {
+	border-radius: 2.5px 0 0 2.5px;
+}
+
+:is(.lnb-choix a:last-child, .lnb-segments label:last-of-type span) {
+	border-radius: 0 2.5px 2.5px 0;
+}
+
+.lnb-segments :focus-visible + span {
+	position: relative;
+	z-index: 1;
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+.lnb-champ-saison > label {
+	font-size: var(--lnb-texte);
+}
+
+.lnb-champ-libelle {
+	display: block;
+	margin-block-end: 6px;
+	font-weight: 600;
+}
+
+.lnb-cases label {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 46px;
+	padding: 6px 12px;
+	cursor: pointer;
+}
+
+.lnb-cases label[hidden] {
+	display: none;
+}
+
+.lnb-cases label:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-cases input {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	accent-color: var(--wp--preset--color--accent-1);
+}
+
+/* Une date : où, comment, avec qui. */
+.lnb-bandeau .lnb-retour + .lnb-mode {
+	display: block;
+	margin-block-end: 8px;
+}
+
+.lnb-fiche-infos {
+	display: grid;
+	gap: 0 32px;
+	margin: 0;
+}
+
+.lnb-fiche-infos > div {
+	padding-block: 14px;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-fiche-infos dt {
+	color: var(--wp--preset--color--accent-4);
+	font-size: calc(var(--lnb-texte) * 0.95);
+	font-weight: 600;
+}
+
+.lnb-fiche-infos dd {
+	margin: 0;
+	font-weight: 600;
+}
+
+.lnb-fiche-infos dd span {
+	display: block;
+	color: var(--wp--preset--color--accent-4);
+	font-weight: 400;
+}
+
+.lnb-fiche-date .lnb-colonne > * + * {
+	margin-block-start: 24px !important;
+}
+
+.lnb-fiche-noms h2 {
+	margin-block: 0 10px;
+	color: var(--wp--preset--color--contrast);
+	font-family: var(--wp--preset--font-family--texte);
+	font-size: calc(var(--lnb-texte) * 1.3);
+	font-style: normal;
+	font-weight: 600;
+	font-stretch: 100%;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.lnb-fiche-noms > p {
+	max-width: 62ch;
+	margin: -4px 0 12px;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-fiche-noms > div {
+	display: grid;
+	gap: 8px;
+	align-items: start;
+}
+
+.lnb-fiche-noms ul {
+	margin: 0;
+	padding: 6px 18px;
+	border: 1.5px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	list-style: none;
+}
+
+.lnb-fiche-noms li + li {
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-fiche-noms li:not(:has(a)),
+.lnb-fiche-noms a {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	padding-block: 11px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.lnb-fiche-noms a:hover strong {
+	text-decoration: underline;
+}
+
+.lnb-fiche-noms strong {
+	font-weight: 600;
+}
+
+.lnb-fiche-noms span {
+	color: var(--wp--preset--color--accent-4);
+	text-align: end;
+}
+
+@media (min-width: 768px) {
+	.lnb-onglets nav {
+		gap: 28px;
+	}
+
+	.lnb-prochaine {
+		grid-template-columns: auto 1fr auto;
+		align-items: end;
+	}
+
+	.lnb-recherche-nom {
+		flex-direction: row;
+		align-items: flex-end;
+	}
+
+	.lnb-calendrier-outils .lnb-filtres.lnb-panneau {
+		flex-wrap: wrap;
+		margin: 0;
+		padding: 0;
+		border: 0;
+	}
+
+	.lnb-calendrier-outils .lnb-champ {
+		flex: 1 1 8rem;
+		max-width: 10rem;
+	}
+
+	.lnb-calendrier-outils .lnb-champ:has([data-lnb-cases="niveau"]) {
+		flex-basis: 9.5rem;
+		max-width: 12.5rem;
+	}
+
+	.lnb-calendrier-outils .lnb-filtres > button {
+		min-height: 52px;
+	}
+
+	.lnb-fiche-infos {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.lnb-fiche-noms > div {
+		grid-template-columns: 1fr 1fr;
+	}
+}
+
+@media (max-width: 767.98px) {
+	.lnb-fiche-date .wp-block-button {
+		flex: 1 1 auto;
+	}
+
+	.lnb-fiche-date .wp-block-button__link {
+		width: 100%;
+		padding-inline: 8px !important;
+		white-space: nowrap;
+	}
+
+	.lnb-fiche-date .wp-block-button__link .lnb-icone {
+		display: none;
+	}
+
+	/* La place manque : « S'abonner » suffit, à côté de « Carambole » et « Snooker ». */
+	.lnb-ordinateur-texte {
+		display: none;
+	}
+
+	.lnb-choix-bande .lnb-choix a {
+		padding-inline: 12px;
+	}
+
+	.lnb-abonner > summary {
+		min-height: 46px;
+		padding-inline: 12px;
+	}
+
+	.lnb-segments {
+		display: grid;
+		grid-template-columns: auto auto auto;
+	}
+
+	.lnb-segments span {
+		padding-inline: 8px;
+	}
+
+	/* Dans le panneau, les cases s'ouvrent sur place. */
+	.lnb-panneau .lnb-cases .lnb-liste-choix {
+		position: static;
+		margin-block-start: 6px;
+		box-shadow: none;
+	}
+}
+
+/* Choix entre deux vues : des liens côte à côte, celle affichée est pleine. */
+.lnb-choix {
+	box-sizing: border-box;
+	display: inline-flex;
+	min-height: 52px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+}
+
+/* Un seul bord, celui du groupe : rien ne se raccorde entre les choix. */
+.lnb-choix a {
+	display: grid;
+	place-items: center;
+	padding: 6px 20px;
+	color: var(--wp--preset--color--accent-3);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lnb-choix a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-choix a[aria-current] {
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+@media (max-width: 767.98px) {
+	.lnb-choix {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: 46px;
+	}
+}
+
+/* Tournois de snooker : pas de mode de jeu, et des noms de compétition plus longs. */
+.lnb-snooker .lnb-mode {
+	display: none !important;
+}
+
+@media (min-width: 1000px) {
+	.lnb-snooker .lnb-tours-tete,
+	.lnb-snooker .lnb-tours:not(.lnb-tours-club) .lnb-tour-corps {
+		grid-template-columns: minmax(280px, 1.4fr) minmax(130px, 1fr) minmax(200px, 1fr) 70px;
+	}
+
+	.lnb-snooker .lnb-tours:not(.lnb-tours-club) {
+		.lnb-tour-categorie { grid-column: 1; }
+		.lnb-tour-phase { grid-column: 2; }
+		.lnb-tour-lieu > strong { grid-column: 3; }
+		.lnb-tour-lieu > span { grid-column: 4; }
 	}
 }
 
@@ -2602,41 +3604,183 @@ ul.lnb-dossiers > li + li,
 	background: #fff;
 }
 
-/* Actualités : le cadre Facebook à côté des articles ; au-dessus sur téléphone. */
-.lnb-fil {
+/* Bloc YouTube : le cadre d'accord, puis la vidéo, sans la hauteur réservée par WordPress. */
+.wp-block-embed__wrapper:has(.lnb-service)::before {
+	content: none !important;
+}
+
+.wp-block-embed__wrapper .lnb-service iframe {
+	position: static !important;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+}
+
+/* Fenêtre de cookies, en bas de l'écran (assets/js/cookies.js) : refuser et accepter ont le même poids. */
+.lnb-cookies {
+	position: fixed;
+	z-index: 30;
+	inset: auto 0 0;
+	box-sizing: border-box;
 	display: grid;
-	gap: 24px;
+	gap: 16px;
+	max-height: 100dvh;
+	padding: 20px var(--lnb-marge) max(20px, env(safe-area-inset-bottom));
+	overflow-y: auto;
+	border-top: 3px solid var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--base);
+	box-shadow: 0 -8px 32px rgb(11 26 51 / 0.18);
+	animation: lnb-cookies 0.3s var(--lnb-courbe);
 }
 
-.lnb-fil > * {
-	min-width: 0;
+.lnb-cookies [hidden],
+.lnb-cookies[hidden] {
+	display: none;
 }
 
-.lnb-service-facebook .lnb-publication-facebook {
-	width: 40px;
-	height: 40px;
+.lnb-cookies h2 {
+	margin: 0 0 6px;
+	font-size: 1.5rem;
 }
 
-.lnb-service-facebook iframe {
-	max-width: 100%;
-	margin-inline: auto;
+.lnb-cookies p {
+	max-width: 46rem;
+	margin: 0;
 }
 
-@media (min-width: 900px) {
-	.lnb-fil {
-		grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+.lnb-cookies p a {
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.lnb-cookies-actions {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 10px;
+}
+
+.lnb-cookies-actions .wp-block-button__link {
+	width: 100%;
+	min-height: 52px;
+	padding-inline: 12px;
+}
+
+.lnb-cookies-actions .is-style-outline {
+	grid-column: 1 / -1;
+}
+
+.lnb-cookies-reglages,
+.lnb-cookies-etat {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lnb-cookies-reglages li {
+	border-top: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-cookies-reglages label {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-height: 64px;
+	padding-block: 6px;
+	cursor: pointer;
+}
+
+.lnb-cookies-reglages label span span {
+	display: block;
+	color: var(--wp--preset--color--accent-4);
+}
+
+/* Interrupteur : une vraie case à cocher, dessinée. */
+.lnb-cookies-reglages input {
+	position: relative;
+	flex: none;
+	width: 52px;
+	height: 30px;
+	margin: 0;
+	border: 2px solid var(--wp--preset--color--bord-champ);
+	border-radius: 15px;
+	background: var(--wp--preset--color--base);
+	appearance: none;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.lnb-cookies-reglages input::before {
+	content: "";
+	position: absolute;
+	top: 4px;
+	left: 4px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--wp--preset--color--bord-champ);
+	transition: translate 0.15s;
+}
+
+.lnb-cookies-reglages input:checked {
+	border-color: var(--wp--preset--color--accent-1);
+	background: var(--wp--preset--color--accent-1);
+}
+
+.lnb-cookies-reglages input:checked::before {
+	background: #fff;
+	translate: 22px 0;
+}
+
+.lnb-cookies-etat {
+	margin-bottom: 24px;
+}
+
+.lnb-cookies-etat li {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 20px;
+	max-width: 34rem;
+	padding-block: 12px;
+	border-bottom: 1px solid var(--wp--preset--color--accent-6);
+}
+
+@media (min-width: 1000px) {
+	.lnb-cookies {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 16px 48px;
+		padding-block: 24px;
 	}
 
-	.lnb-fil .lnb-carrousel {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.lnb-cookies-reglages {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 0 32px;
 	}
 
-	.lnb-service-facebook[data-lnb-src] {
-		align-content: start;
+	.lnb-cookies-actions {
+		display: flex;
 	}
 
-	.lnb-service-facebook .lnb-service-cadre {
-		min-height: 420px;
+	.lnb-cookies-actions .is-style-outline {
+		order: -1;
+	}
+
+	.lnb-cookies-actions .wp-block-button__link {
+		padding-inline: 22px;
+	}
+}
+
+@keyframes lnb-cookies {
+	from { translate: 0 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lnb-cookies {
+		animation: none;
 	}
 }
 

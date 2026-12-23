@@ -116,7 +116,7 @@
 			"progress": {
 				"caption": "Adresse du calendrier et de l'espace ligue (démonstration)"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => 'https://www.facebook.com/normandiebillard/', 'adresse_calendrier' => 'https://lnb-calendar-demo.onrender.com/', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
+			"code": "<?php require '/wordpress/wp-load.php'; update_option( 'lnb_infos', array( 'email' => '', 'facebook' => 'https://www.facebook.com/normandiebillard/', 'adresse_calendrier' => '', 'adresse_commission' => 'https://lnb-calendar-demo.onrender.com/commission/' ) );"
 		},
 		{
 			"step": "importWxr",
@@ -136,7 +136,7 @@
 			"progress": {
 				"caption": "Formulaire de contact"
 			},
-			"code": "<?php require '/wordpress/wp-load.php'; $id = wp_insert_post( array( 'import_id' => 90010, 'post_type' => 'wpcf7_contact_form', 'post_status' => 'publish', 'post_title' => 'Contact' ) ); $p = WPCF7_ContactForm::get_template()->get_properties(); $p['form'] = '<label> Nom <span aria-hidden=\"true\">*</span>\n    [text* nom autocomplete:name] </label>\n\n<label> E-mail <span aria-hidden=\"true\">*</span>\n    [email* email autocomplete:email] </label>\n\n<label> Objet <span aria-hidden=\"true\">*</span>\n    [select* objet default:get first_as_label \"Choisir un objet\" \"Compétition\" \"Stage\" \"Formation\" \"Snooker\" \"Club\" \"Vie de la ligue\" \"Données personnelles\" \"Site internet\" \"Autre\"] </label>\n\n<label> Message <span aria-hidden=\"true\">*</span>\n    [textarea* message] </label>\n\n<p>* obligatoire</p>\n\n[submit \"Envoyer\"]'; $p['mail']['subject'] = '[_site_title] : [objet]'; $p['mail']['body'] = \"De : [nom] <[email]>\\nObjet : [objet]\\n\\n[message]\"; $p['mail']['additional_headers'] = 'Reply-To: [email]'; $p['mail_2']['active'] = false; $f = wpcf7_contact_form( $id ); $f->set_properties( $p ); $f->save();"
+			"code": "<?php require '/wordpress/wp-load.php'; lnb_core_reprise_formulaire( 90010 );"
 		},
 		{
 			"step": "mkdir",
@@ -206,6 +206,13 @@
 				"caption": "Mise en place du contenu des pages"
 			},
 			"code": "<?php require '/wordpress/wp-load.php'; kses_remove_filters(); $registre = WP_Block_Patterns_Registry::get_instance(); foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'numberposts' => -1 ) ) as $page ) { if ( ! preg_match( '/^<!-- wp:pattern \\{\"slug\":\"(lnb\\/[^\"]+)\"\\} \\/-->$/', trim( $page->post_content ), $m ) ) { continue; } $p = $registre->get_registered( $m[1] ); if ( $p ) { wp_update_post( wp_slash( array( 'ID' => $page->ID, 'post_content' => $p['content'] ) ) ); } }"
+		},
+		{
+			"step": "runPHP",
+			"progress": {
+				"caption": "Compte de test, sans les droits d'administrateur"
+			},
+			"code": "<?php require '/wordpress/wp-load.php'; if ( ! username_exists( 'redaction' ) ) { wp_insert_user( array( 'user_login' => 'redaction', 'user_pass' => 'redaction', 'user_email' => 'redaction@example.invalid', 'display_name' => 'Rédaction (test)', 'role' => 'editor' ) ); }"
 		}
 	]
 }

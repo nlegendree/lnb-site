@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Fait pointer playground/blueprint.json (et les liens d'aperçu du README) vers une branche du dépôt, puis en tire
- * playground/apercu-visiteur.json : le même site, sans connexion, tel qu'un internaute le verra (lien à partager).
+ * playground/apercu-visiteur.json : le même site, sans connexion, tel qu'un internaute le verra (lien à partager),
+ * et playground/apercu-redaction.json : l'administration simplifiée, avec un compte de test.
  *
  * Le blueprint charge le thème, l'extension et le contenu depuis GitHub : chaque branche doit référencer sa propre
  * branche pour que son aperçu montre son propre code. À relancer après toute modification du blueprint.
@@ -60,19 +61,34 @@ await ecrire('apercu-visiteur.json', {
 	],
 });
 
+await ecrire('apercu-redaction.json', {
+	...blueprint,
+	meta: {
+		...blueprint.meta,
+		title: `${blueprint.meta.title} (rédaction)`,
+		description: `${blueprint.meta.description} Administration simplifiée. Généré par tools/playground/set-branch.mjs, ne pas modifier à la main.`,
+	},
+	landingPage: '/wp-admin/',
+	login: false,
+	steps: [...blueprint.steps, { step: 'login', username: 'redaction', password: 'redaction' }],
+});
+
 const lien = (fichier, options = '') => `https://playground.wordpress.net/?blueprint-url=${BRUT}${branche}/playground/${fichier}${options}`;
 const webmestre = lien('blueprint.json');
 // mode=seamless : le site seul, sans l'interface de Playground ; storage=temp : rien n'est sauvegardé.
 const visiteur = lien('apercu-visiteur.json', '&mode=seamless&storage=temp');
+const redaction = lien('apercu-redaction.json');
 const readme = join(RACINE, 'README.md');
 const texte = await readFile(readme, 'utf8');
 await writeFile(
 	readme,
 	texte
 		.replace(/(<!-- apercu-visiteur -->\n).*?(<!-- \/apercu-visiteur -->)/s, `$1${visiteur}\n$2`)
+		.replace(/(<!-- apercu-redaction -->\n).*?(<!-- \/apercu-redaction -->)/s, `$1${redaction}\n$2`)
 		.replace(/(<!-- apercu -->\n).*?(<!-- \/apercu -->)/s, `$1${webmestre}\n$2`)
 );
 
 console.log(`${changements} références mises à jour vers la branche « ${branche} ».`);
 console.log(visiteur);
+console.log(redaction);
 console.log(webmestre);

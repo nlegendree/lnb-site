@@ -23,7 +23,11 @@ define( 'LNB_CORE_URL', plugin_dir_url( __FILE__ ) );
 require_once LNB_CORE_DIR . 'includes/infos.php';
 require_once LNB_CORE_DIR . 'includes/icones.php';
 require_once LNB_CORE_DIR . 'includes/clubs.php';
+require_once LNB_CORE_DIR . 'includes/calendrier-donnees.php';
 require_once LNB_CORE_DIR . 'includes/calendrier.php';
+require_once LNB_CORE_DIR . 'includes/calendrier-agenda.php';
+require_once LNB_CORE_DIR . 'includes/calendrier-page.php';
+require_once LNB_CORE_DIR . 'includes/snooker.php';
 require_once LNB_CORE_DIR . 'includes/documents.php';
 require_once LNB_CORE_DIR . 'includes/facebook.php';
 require_once LNB_CORE_DIR . 'includes/actualites.php';
@@ -31,6 +35,9 @@ require_once LNB_CORE_DIR . 'includes/blocs.php';
 require_once LNB_CORE_DIR . 'includes/redirections.php';
 require_once LNB_CORE_DIR . 'includes/connexion.php';
 require_once LNB_CORE_DIR . 'includes/espace.php';
+require_once LNB_CORE_DIR . 'includes/simplification.php';
+require_once LNB_CORE_DIR . 'includes/tableau-de-bord.php';
+require_once LNB_CORE_DIR . 'includes/reprise.php';
 
 /**
  * En français, le premier jour du mois s'écrit « 1er » : « 1er février 2023 ».
@@ -53,11 +60,12 @@ function lnb_core_activer(): void {
 register_activation_hook( __FILE__, 'lnb_core_activer' );
 
 /**
- * À la désactivation, les lectures du Drive et de Facebook s'arrêtent.
+ * À la désactivation, les lectures du Drive, de Facebook et de CueScore s'arrêtent.
  */
 function lnb_core_desactiver(): void {
 	wp_unschedule_hook( 'lnb_core_drive' );
 	wp_unschedule_hook( 'lnb_core_facebook' );
+	wp_unschedule_hook( 'lnb_core_snooker' );
 	flush_rewrite_rules();
 }
 register_deactivation_hook( __FILE__, 'lnb_core_desactiver' );

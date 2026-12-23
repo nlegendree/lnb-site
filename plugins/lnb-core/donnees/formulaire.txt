@@ -1,0 +1,15 @@
+<label> Nom <span aria-hidden="true">*</span>
+    [text* nom autocomplete:name] </label>
+
+<label> E-mail <span aria-hidden="true">*</span>
+    [email* email autocomplete:email] </label>
+
+<label> Objet <span aria-hidden="true">*</span>
+    [select* objet default:get first_as_label "Choisir un objet" "Compétition" "Stage" "Formation" "Snooker" "Club" "Vie de la ligue" "Données personnelles" "Site internet" "Autre"] </label>
+
+<label> Message <span aria-hidden="true">*</span>
+    [textarea* message] </label>
+
+<p>* obligatoire</p>
+
+[submit "Envoyer"]

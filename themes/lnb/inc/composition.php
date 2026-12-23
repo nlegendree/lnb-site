@@ -44,12 +44,13 @@ function lnb_liste( array $lignes ): string {
 /**
  * Liste de liens : une ligne par lien, cliquable en entier.
  *
- * @param array<string, string> $liens Adresse => libellé.
+ * @param array<string, string|string[]> $liens Adresse => libellé, ou libellé et phrase.
  */
 function lnb_liens( array $liens ): string {
 	$html = '';
 	foreach ( $liens as $url => $libelle ) {
-		$html .= "<!-- wp:list-item -->\n<li><a href=\"" . esc_url( $url ) . '">' . esc_html( $libelle ) . "</a></li>\n<!-- /wp:list-item -->\n";
+		$texte = is_array( $libelle ) ? '<strong>' . esc_html( $libelle[0] ) . '</strong> ' . esc_html( $libelle[1] ) : esc_html( $libelle );
+		$html .= "<!-- wp:list-item -->\n<li><a href=\"" . esc_url( $url ) . '">' . $texte . "</a></li>\n<!-- /wp:list-item -->\n";
 	}
 	return "<!-- wp:list {\"className\":\"is-style-lnb-liens\"} -->\n<ul class=\"wp-block-list is-style-lnb-liens\">" . trim( $html ) . "</ul>\n<!-- /wp:list -->\n";
 }
@@ -89,12 +90,15 @@ function lnb_bouton_info( string $cle, string $libelle ): string {
 }
 
 /**
- * Section d'une page : ses textes se modifient, sa structure reste en place.
+ * Section d'une page : ses textes se modifient, sa structure reste en place. Une section de cartes du comité laisse
+ * ajouter ou retirer des cartes : le verrou « contenu seulement » l'empêcherait.
  *
  * @param string ...$blocs Blocs de la section.
  */
 function lnb_section( string ...$blocs ): string {
-	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"lnb-section\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group lnb-section\">" . trim( implode( '', $blocs ) ) . "</section>\n<!-- /wp:group -->\n";
+	$contenu = implode( '', $blocs );
+	$verrou  = str_contains( $contenu, '"className":"lnb-membres"' ) ? 'all' : 'contentOnly';
+	return "<!-- wp:group {\"templateLock\":\"$verrou\",\"tagName\":\"section\",\"className\":\"lnb-section\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group lnb-section\">" . trim( $contenu ) . "</section>\n<!-- /wp:group -->\n";
 }
 
 /**
@@ -120,13 +124,50 @@ function lnb_a_confirmer( string $quoi ): string {
 /**
  * Bande de l'accueil : fond sur toute la largeur, contenu dans la colonne. Ses textes se modifient.
  *
- * @param string $fond     « page », « blanc » ou « teinte ».
+ * @param string $fond     « page », « blanc », « teinte » ou « photo » (le premier bloc est alors l'image, classe
+ *                         lnb-bandeau-photo).
  * @param string ...$blocs Blocs.
  */
 function lnb_bande( string $fond, string ...$blocs ): string {
-	$classe = 'lnb-bande lnb-bande-' . $fond;
+	$classe = 'lnb-bande lnb-bande-' . $fond . ( 'photo' === $fond ? ' lnb-sur-photo' : '' );
 	return "<!-- wp:group {\"templateLock\":\"contentOnly\",\"tagName\":\"section\",\"className\":\"$classe\",\"layout\":{\"type\":\"default\"}} -->\n<section class=\"wp-block-group $classe\"><!-- wp:group {\"className\":\"lnb-colonne\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-colonne\">"
 		. trim( implode( '', $blocs ) ) . "</div>\n<!-- /wp:group --></section>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * Deux blocs de liens côte à côte sur ordinateur, l'un sous l'autre sur téléphone.
+ *
+ * @param array<string, array<string, string|string[]>> $listes Titre => liens, comme pour lnb_liens().
+ */
+function lnb_duo( array $listes ): string {
+	$html = '';
+	foreach ( $listes as $titre => $liens ) {
+		$html .= "<!-- wp:group {\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group\">" . lnb_titre( $titre ) . lnb_liens( $liens ) . "</div>\n<!-- /wp:group -->\n";
+	}
+	return "<!-- wp:group {\"className\":\"lnb-duo\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-duo\">" . trim( $html ) . "</div>\n<!-- /wp:group -->\n";
+}
+
+/**
+ * « Quel billard aimez-vous ? » et « Jeunes, femmes, handibillard ». Chaque discipline mène aux clubs où l'on y joue. Les
+ * portails « femmes » et « handibillard » sont ceux du menu de la fédération.
+ */
+function lnb_pour_debuter(): string {
+	$clubs = static fn( string $discipline ): string => add_query_arg( 'discipline', $discipline, lnb_url( 'clubs' ) );
+	return lnb_duo(
+		array(
+			__( 'Quel billard aimez-vous ?', 'lnb' )        => array(
+				$clubs( 'carambole' ) => array( __( 'Carambole', 'lnb' ), __( 'Trois billes, sans poche : la vôtre doit toucher les deux autres.', 'lnb' ) ),
+				$clubs( 'snooker' )   => array( __( 'Snooker', 'lnb' ), __( 'Une grande table : empocher une rouge, puis une couleur.', 'lnb' ) ),
+				$clubs( 'blackball' ) => array( __( 'Blackball', 'lnb' ), __( 'Empocher ses sept billes, rouges ou jaunes, puis la noire.', 'lnb' ) ),
+				$clubs( 'americain' ) => array( __( 'Américain', 'lnb' ), __( 'Des billes numérotées, à empocher selon le jeu choisi.', 'lnb' ) ),
+			),
+			__( 'Jeunes, femmes, handibillard', 'lnb' ) => array(
+				'https://www.ffbillard.com/pages/billard-scolaire-19.html' => array( __( 'Jeunes', 'lnb' ), __( 'Découvrir le billard avec son école.', 'lnb' ) ),
+				'https://sites.google.com/view/portail-billard-feminin/accueil' => array( __( 'Femmes', 'lnb' ), __( 'Le portail du billard féminin.', 'lnb' ) ),
+				'https://sites.google.com/view/handi-billard/accueil' => array( __( 'Handibillard', 'lnb' ), __( 'Le billard se joue aussi en fauteuil.', 'lnb' ) ),
+			),
+		)
+	);
 }
 
 /**
@@ -151,7 +192,7 @@ function lnb_membres( array $membres ): string {
 	foreach ( $membres as $membre ) {
 		$aussi = $membre[2] ?? '';
 		$photo = $membre[3] ?? '';
-		$html .= "<!-- wp:group {\"className\":\"lnb-membre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membre\">"
+		$html .= "<!-- wp:group {\"metadata\":{\"name\":\"Personne\"},\"templateLock\":\"contentOnly\",\"className\":\"lnb-membre\",\"layout\":{\"type\":\"default\"}} -->\n<div class=\"wp-block-group lnb-membre\">"
 			. ( '' === $photo ? '' : lnb_image( 'https://billardnormandie.fr/wp-content/uploads/' . $photo, '', 'lnb-membre-photo' ) )
 			. lnb_titre( $membre[0], 3 )
 			. "<!-- wp:paragraph {\"className\":\"lnb-membre-nom\"} -->\n<p class=\"lnb-membre-nom\">" . esc_html( $membre[1] ) . "</p>\n<!-- /wp:paragraph -->\n"
@@ -202,26 +243,34 @@ function lnb_instances(): string {
 }
 
 /**
- * Contenu d'un autre site (agenda Google) : rien n'est demandé à ce site avant l'accord de l'internaute
- * (assets/js/service.js). Le lien reste toujours là, et suffit sans JavaScript.
+ * Contenu d'un autre site, affiché seulement après accord (assets/js/cookies.js) ; à côté, un lien pour l'ouvrir chez lui.
  *
- * @param string $service Nom court du service, gardé avec le choix.
+ * @param string $service Clé de lnb_services().
  * @param string $url     Adresse du contenu.
  * @param string $titre   Titre du cadre, pour les lecteurs d'écran.
- * @param string $phrase  Ce que l'accord change.
- * @param string $afficher Libellé du bouton d'accord.
- * @param string $ouvrir  Libellé du lien.
  */
-function lnb_service( string $service, string $url, string $titre, string $phrase, string $afficher, string $ouvrir ): string {
-	return "<!-- wp:html -->\n" . sprintf(
-		'<div class="lnb-service" data-lnb-service="%1$s" data-lnb-src="%2$s" data-lnb-titre="%3$s"><div class="lnb-service-cadre" hidden><p>%4$s</p><button type="button" class="wp-element-button">%5$s</button></div><div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button lnb-ico lnb-ico-calendrier" href="%2$s">%6$s</a></div></div>',
+function lnb_service( string $service, string $url, string $titre ): string {
+	return "<!-- wp:html -->\n" . lnb_cadre_service( $service, $url, $titre ) . "\n<!-- /wp:html -->\n";
+}
+
+/**
+ * Le même, sans bloc autour.
+ *
+ * @param string $service Clé de lnb_services().
+ * @param string $url     Adresse du contenu.
+ * @param string $titre   Titre du cadre.
+ */
+function lnb_cadre_service( string $service, string $url, string $titre ): string {
+	$textes = lnb_services()[ $service ];
+	return sprintf(
+		'<div class="lnb-service" data-lnb-service="%1$s" data-lnb-src="%2$s" data-lnb-titre="%3$s"><div class="lnb-service-cadre" hidden><p>%4$s</p><button type="button" class="wp-element-button">%5$s</button></div><p class="lnb-lien-fort"><a href="%2$s">%6$s</a></p></div>',
 		esc_attr( $service ),
 		esc_url( $url ),
 		esc_attr( $titre ),
-		esc_html( $phrase ),
-		esc_html( $afficher ),
-		esc_html( $ouvrir )
-	) . "\n<!-- /wp:html -->\n";
+		esc_html( $textes['phrase'] ),
+		esc_html( $textes['afficher'] ),
+		esc_html( $textes['ouvrir'] )
+	);
 }
 
 /**

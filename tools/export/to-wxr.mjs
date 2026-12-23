@@ -30,7 +30,7 @@ const HOTES = /^https?:\/\/(?:www\.)?billardnormandie\.fr/i;
 const PAGES = {
 	7: { composition: 'accueil-contenu', titre: 'Accueil' },
 	23: { composition: 'calendrier-contenu', titre: 'Calendrier', extrait: 'Toutes les dates de la saison.' },
-	52: { copie: 'snooker.html', titre: 'Snooker', extrait: 'La page du snooker en Normandie, tenue par son responsable.' },
+	52: { copie: 'snooker.html', titre: 'Le snooker en Normandie', extrait: '' },
 	2298: { composition: 'classements-snooker', titre: 'Classements snooker', extrait: 'Les classements de la ligue et de la fédération, sur CueScore.' },
 	13: { composition: 'clubs-page', titre: 'Clubs', extrait: '22 clubs dans cinq départements.' },
 	546: { composition: 'formation-contenu', titre: 'Formation', extrait: 'Apprendre, progresser, encadrer ou arbitrer.' },

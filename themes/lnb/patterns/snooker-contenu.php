@@ -31,10 +31,7 @@ echo lnb_section(
 	lnb_service(
 		'google-agenda',
 		$lnb_agenda,
-		__( 'Agenda du snooker', 'lnb' ),
-		__( 'Cet agenda vient de Google, qui peut déposer des cookies. Il s’affiche si vous êtes d’accord.', 'lnb' ),
-		__( 'Afficher l’agenda ici', 'lnb' ),
-		__( 'Ouvrir l’agenda', 'lnb' )
+		__( 'Agenda du snooker', 'lnb' )
 	)
 );
 echo lnb_section(

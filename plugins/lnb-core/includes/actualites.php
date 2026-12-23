@@ -2,8 +2,8 @@
 /**
  * Actualités : les publications Facebook et les articles du site, mélangés, du plus récent au plus ancien.
  *
- * Une publication mène à Facebook, un article à sa page. Sans jeton Facebook, le site ne peut pas
- * lire les publications : le cadre officiel de Facebook les montre à côté des articles, après accord de l'internaute.
+ * Une publication mène à Facebook, un article à sa page. Sans jeton Facebook, le site ne peut pas lire les publications :
+ * il montre ses articles et le bouton « Suivre la ligue sur Facebook » ; l'aperçu y ajoute des publications d'exemple.
  *
  * @package LNB_Core
  */
@@ -97,8 +97,7 @@ function lnb_core_bloc_actualites( array $attributs ): string {
 		)
 		: lnb_core_actualites();
 	$page   = $toutes ? max( 1, (int) get_query_var( 'paged' ) ) : 1;
-	$cadre  = $attributs['exemple'] || lnb_core_facebook_regle() || $page > 1 ? '' : lnb_core_facebook_cadre();
-	$nombre = $toutes ? (int) get_option( 'posts_per_page' ) : max( 1, (int) $attributs['nombre'] - ( '' === $cadre ? 0 : 1 ) );
+	$nombre = $toutes ? (int) get_option( 'posts_per_page' ) : max( 1, (int) $attributs['nombre'] );
 	$vues   = array_slice( $liste, ( $page - 1 ) * $nombre, $nombre );
 	$cartes = implode( '', array_map( 'lnb_core_carte_actualite', $vues ) );
 
@@ -116,7 +115,7 @@ function lnb_core_bloc_actualites( array $attributs ): string {
 		(string) $attributs['titre'],
 		$suivre,
 		( $exemple ? lnb_core_mention_exemple() : '' )
-			. ( '' === $cadre ? $articles : '<div class="lnb-fil">' . $cadre . '<div>' . $articles . '</div></div>' )
+			. $articles
 			. ( '' === $lien ? '' : '<div class="wp-block-buttons lnb-apres">' . lnb_core_bouton( $lien, __( 'Toutes les actualités', 'lnb-core' ), '' !== $cartes ) . '</div>' )
 	);
 }
