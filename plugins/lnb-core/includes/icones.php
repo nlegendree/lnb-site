@@ -19,6 +19,7 @@ function lnb_core_icone( string $nom, int $taille = 20 ): string {
 		'calendrier'  => 'M8 2v3M16 2v3M3 9h18M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01',
 		'chevron'     => 'm9 6 6 6-6 6',
 		'bas'         => 'm6 9 6 6 6-6',
+		'haut'        => 'M12 19V5m0 0-6 6m6-6 6 6',
 		'document'    => 'M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5',
 		'dossier'     => 'M3 6h6l2 2h10v11H3z',
 		'enveloppe'   => 'M4 6h16v12H4zM4 7l8 6 8-6',

@@ -388,14 +388,16 @@ function lnb_core_bloc_calendrier(): string {
 		$corps = lnb_core_noms_proposes( $vue );
 	} else {
 		$montrees = lnb_core_calendrier_filtrer( $lignes, $choisis );
+		$dates    = $montrees ? lnb_core_calendrier_mois( $montrees ) : lnb_core_calendrier_vide( $actifs, $vue, $affiche );
 		$corps    = ( $affiche ? lnb_core_calendrier_prochaine( $lignes, $vue, $affiche ) : '' )
-			. lnb_core_saison_titre( count( $montrees ) )
-			. ( $montrees ? lnb_core_calendrier_mois( $montrees ) : lnb_core_calendrier_vide( $actifs, $vue, $affiche ) );
+			. lnb_core_saison_titre( count( $montrees ), str_contains( $dates, 'id="prochain-week-end"' ) )
+			. $dates;
 	}
 	return '<div class="wp-block-lnb-calendrier">'
 		. lnb_core_calendrier_bandeau( '', $titre, $ligne, lnb_core_choix_billard( false, lnb_core_calendrier_abonnement( $vue, $affiche ) ) . '<div class="lnb-calendrier-outils">' . $outils . '</div>' )
 		. lnb_core_bande( 'lnb-calendrier-dates', 'page', '', '', ( empty( $calendrier['exemple'] ) ? '' : lnb_core_mention_exemple() ) . $corps . lnb_core_saisons_voisines() )
-		. ( '' === $filtres ? '' : '<div class="lnb-barre-filtre"><button type="button" class="wp-element-button" popovertarget="lnb-filtres" aria-haspopup="dialog">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . ( $actifs ? ' (' . $actifs . ')' : '' ) . '</button></div>' )
+		. ( '' === $filtres ? '' : '<div class="lnb-barre-filtre"><button type="button" class="wp-element-button" popovertarget="lnb-filtres" aria-haspopup="dialog">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . ( $actifs ? ' (' . $actifs . ')' : '' ) . '</button>'
+			. '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . esc_html__( 'Haut de page', 'lnb-core' ) . '</a></div>' )
 		. '</div>';
 }
 
@@ -620,14 +622,16 @@ function lnb_core_lieu( array $tour ): string {
 /**
  * « Saison 2026-2027  311 dates », et le retour quand c'est une autre saison.
  *
- * @param int $nombre Dates montrées.
+ * @param int  $nombre Dates montrées.
+ * @param bool $suite  Il reste des dates à venir : bouton « Prochain week-end ».
  */
-function lnb_core_saison_titre( int $nombre ): string {
+function lnb_core_saison_titre( int $nombre, bool $suite = false ): string {
 	$cours = (string) array_key_first( lnb_core_saisons() );
 	return '<div class="lnb-saison-titre"><h2>' . esc_html__( 'Saison', 'lnb-core' ) . ' ' . esc_html( lnb_core_saison() )
 		/* translators: %d: nombre de dates. */
 		. ( $nombre ? ' <span>' . esc_html( sprintf( _n( '%d date', '%d dates', $nombre, 'lnb-core' ), $nombre ) ) . '</span>' : '' ) . '</h2>'
-		. ( lnb_core_saison() === $cours ? '' : lnb_core_bouton( lnb_core_adresse_vue( $cours ), __( 'Revenir à la saison en cours', 'lnb-core' ), false, 'saison' ) ) . '</div>';
+		. ( lnb_core_saison() === $cours ? '' : lnb_core_bouton( lnb_core_adresse_vue( $cours ), __( 'Revenir à la saison en cours', 'lnb-core' ), false, 'saison' ) )
+		. ( $suite ? lnb_core_bouton( '#prochain-week-end', __( 'Prochain week-end', 'lnb-core' ), true, 'bas' ) : '' ) . '</div>';
 }
 
 /**
@@ -682,19 +686,38 @@ function lnb_core_calendrier_mois( array $lignes ): string {
 		}
 	}
 	ksort( $mois );
-	$html = '';
+	$cible = lnb_core_prochain_week_end( $mois );
+	$html  = '';
 	foreach ( $mois as $cle => $jours ) {
 		ksort( $jours );
 		$html .= '<section class="lnb-mois"><h2>' . esc_html( lnb_core_mois_long( $cle ) ) . '</h2>';
 		foreach ( $jours as $jour => $tours ) {
 			$passe = ! array_filter( $tours, static fn( array $t ): bool => $t['end'] >= wp_date( 'Y-m-d' ) );
-			$html .= '<h3 class="lnb-jour' . ( $passe ? ' is-passe' : '' ) . '">' . esc_html( lnb_core_jour( substr( $jour, 0, 10 ), substr( $jour, 11 ) ) ) . '</h3>'
+			$html .= '<h3' . ( $jour === $cible ? ' id="prochain-week-end"' : '' ) . ' class="lnb-jour' . ( $passe ? ' is-passe' : '' ) . '">' . esc_html( lnb_core_jour( substr( $jour, 0, 10 ), substr( $jour, 11 ) ) ) . '</h3>'
 				. '<div class="lnb-tours-tete" aria-hidden="true"><span>' . implode( '</span><span>', array_map( 'esc_html', array( __( 'Mode de jeu', 'lnb-core' ), __( 'Catégorie', 'lnb-core' ), __( 'Phase', 'lnb-core' ), __( 'Club recevant', 'lnb-core' ), __( 'Poules', 'lnb-core' ) ) ) ) . '</span></div>'
 				. '<ul class="lnb-tours">' . implode( '', array_map( 'lnb_core_ligne_depliable', $tours ) ) . '</ul>';
 		}
 		$html .= '</section>';
 	}
 	return $html;
+}
+
+/**
+ * Jour où mène « Prochain week-end » : le premier samedi ou dimanche qui a des dates, aujourd'hui compris ; à défaut, le
+ * premier jour à venir. Vide si la saison est finie.
+ *
+ * @param array<string, array<string, mixed>> $mois Mois => jours (« début|fin »).
+ */
+function lnb_core_prochain_week_end( array $mois ): string {
+	$aujourdhui = wp_date( 'Y-m-d' );
+	$jours      = array_filter( array_merge( ...array_map( 'array_keys', array_values( $mois ) ) ), static fn( string $jour ): bool => substr( $jour, 0, 10 ) >= $aujourdhui );
+	sort( $jours );
+	foreach ( $jours as $jour ) {
+		if ( substr( $jour, 0, 10 ) === substr( $jour, 11 ) && (int) gmdate( 'N', (int) strtotime( substr( $jour, 0, 10 ) . ' 12:00 UTC' ) ) >= 6 ) {
+			return $jour;
+		}
+	}
+	return $jours[0] ?? '';
 }
 
 /**

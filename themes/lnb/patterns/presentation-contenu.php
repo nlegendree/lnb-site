@@ -38,7 +38,7 @@ echo lnb_section(
 );
 echo lnb_bande(
 	'photo',
-	lnb_image( lnb_photo( 'umb-salle' ), '', 'lnb-bandeau-photo' ),
+	lnb_image( lnb_photo( 'stage-cany' ), '', 'lnb-bandeau-photo' ),
 	lnb_titre( __( 'Ses engagements', 'lnb' ) ),
 	lnb_texte( __( 'La ligue s’interdit toute discrimination. Elle veille au respect de ce principe par ses membres, et au respect de la charte de déontologie du sport établie par le Comité National Olympique et Sportif Français.', 'lnb' ) ),
 	lnb_boutons(

@@ -59,6 +59,12 @@ body {
 	outline: 0;
 }
 
+/* Après un clic, le navigateur montre le contour dès qu'on appuie sur une touche, même Maj : on attend une vraie touche
+   (assets/js/clavier.js). Un champ où l'on écrit garde le sien. */
+.lnb-souris :is(:focus-visible:not(input, textarea), .lnb-segments :focus-visible + span, .is-style-lnb-carte:has(a:focus-visible)) {
+	outline: 0 !important;
+}
+
 .lnb-pied a:focus-visible {
 	outline-color: #fff;
 }
@@ -266,6 +272,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	box-sizing: border-box;
 	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--lnb-entete));
 	padding: 0 var(--lnb-marge) 16px;
+	border-top: 1px solid var(--lnb-trait-bandeau);
 }
 
 .lnb-menu .is-menu-open :is(.wp-block-navigation__responsive-close, .wp-block-navigation__responsive-dialog) {
@@ -681,7 +688,7 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	background: linear-gradient(90deg, rgb(11 35 80 / 0.92), rgb(11 35 80 / 0.8) 50%, rgb(11 35 80 / 0.3));
 }
 
-.lnb-sur-photo .lnb-liste {
+.lnb-sur-photo :is(.lnb-liste, .lnb-liste-choix) {
 	color: var(--wp--preset--color--contrast);
 }
 
@@ -726,6 +733,12 @@ h3, h4, .lnb-etroit, .lnb-marque .wp-block-site-title, .lnb-menu .wp-block-navig
 	border-color: #fff;
 	background: #fff;
 	color: var(--wp--preset--color--accent-1);
+}
+
+/* La loupe est dans le champ : ni fond ni bord à elle. */
+.lnb-sur-photo :is(.lnb-recherche, .lnb-joueur) button[type="submit"] {
+	border: 0;
+	background: none;
 }
 
 .lnb-sur-photo .wp-block-button:not(.is-style-outline) .wp-block-button__link:hover {
@@ -1085,7 +1098,7 @@ a.lnb-ico::before,
 	border: 1.5px solid var(--wp--preset--color--bord-champ);
 	border-radius: var(--wp--custom--rayon--base);
 	background: var(--wp--preset--color--base);
-	color: inherit;
+	color: var(--wp--preset--color--contrast);
 	font: inherit;
 }
 
@@ -2503,8 +2516,15 @@ ul.lnb-dossiers > li + li,
 	}
 }
 
+@keyframes lnb-haut {
+	from { opacity: 0; visibility: hidden; }
+	to { opacity: 1; visibility: visible; }
+}
+
 /* Barre « Filtrer », collée en bas de l'écran tant que la liste s'y trouve. */
 .lnb-barre-filtre {
+	display: flex;
+	gap: 8px;
 	position: sticky;
 	z-index: 10;
 	bottom: 0;
@@ -2519,6 +2539,35 @@ ul.lnb-dossiers > li + li,
 	justify-content: center;
 	gap: 10px;
 	width: 100%;
+}
+
+/* « Haut de page » : à côté de « Filtrer » sur téléphone, seul en bas à droite sur ordinateur. */
+.lnb-haut {
+	box-sizing: border-box;
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 52px;
+	padding: 10px 16px;
+	border: 1.5px solid var(--wp--preset--color--accent-1);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--accent-1);
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lnb-haut:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+/* Les boutons « Prochain week-end » et « Haut de page » font défiler, sans sauter. */
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.lnb-calendrier-dates) {
+		scroll-behavior: smooth;
+	}
 }
 
 /* Tête d'un panneau : titre et croix. */
@@ -2589,7 +2638,29 @@ ul.lnb-dossiers > li + li,
 	}
 
 	.lnb-barre-filtre {
+		justify-content: flex-end;
+		padding-inline: 24px;
+		border: 0;
+		background: none;
+		pointer-events: none;
+	}
+
+	.lnb-barre-filtre button {
 		display: none;
+	}
+
+	.lnb-haut {
+		box-shadow: var(--wp--preset--shadow--flottant);
+		pointer-events: auto;
+	}
+
+	/* Inutile tant qu'on est en haut. */
+	@supports (animation-timeline: scroll()) {
+		.lnb-haut {
+			animation: lnb-haut linear both;
+			animation-timeline: scroll(root);
+			animation-range: 300px 500px;
+		}
 	}
 }
 
@@ -2706,6 +2777,71 @@ ul.lnb-dossiers > li + li,
 
 .lnb-onglets a[aria-current] {
 	border-color: var(--wp--preset--color--accent-1);
+}
+
+/* Sur la photo du bandeau, le choix retenu est blanc, les autres laissent voir la photo. */
+.lnb-sur-photo :is(.lnb-onglets a, .lnb-champ-libelle, .lnb-chapeau) {
+	color: #fff;
+}
+
+.lnb-sur-photo .lnb-onglets nav,
+.lnb-sur-photo .lnb-filtres {
+	border-color: rgb(255 255 255 / 0.4);
+}
+
+.lnb-sur-photo .lnb-onglets a[aria-current] {
+	border-color: #fff;
+}
+
+.lnb-sur-photo .lnb-choix a {
+	border-color: #fff;
+	background: rgb(11 35 80 / 0.6);
+	color: #fff;
+}
+
+.lnb-sur-photo .lnb-choix a:hover {
+	background: rgb(255 255 255 / 0.15);
+}
+
+.lnb-sur-photo .lnb-choix a[aria-current] {
+	background: #fff;
+	color: var(--wp--preset--color--accent-1);
+}
+
+.lnb-sur-photo .lnb-abonner > summary {
+	border-color: #fff;
+}
+
+@media (min-width: 768px) {
+	.lnb-sur-photo .lnb-segments :checked + span,
+	.lnb-sur-photo .lnb-segments label:hover :checked + span {
+		border-color: #fff;
+	}
+}
+
+.lnb-sur-photo .lnb-cases {
+	color: var(--wp--preset--color--contrast);
+}
+
+.lnb-sur-photo .lnb-cases .lnb-liste-choix label {
+	color: inherit !important;
+}
+
+@media (max-width: 767.98px) {
+	/* Le panneau des filtres est blanc, même ouvert depuis un bandeau en photo. */
+	.lnb-sur-photo .lnb-panneau :is(label, .lnb-champ-libelle) {
+		color: var(--wp--preset--color--contrast) !important;
+	}
+
+	.lnb-sur-photo form.lnb-panneau > button[type="submit"] {
+		border-color: var(--wp--preset--color--accent-1);
+		background: var(--wp--preset--color--accent-1);
+		color: #fff;
+	}
+
+	.lnb-sur-photo .lnb-panneau :focus-visible {
+		outline-color: var(--wp--preset--color--focus);
+	}
 }
 
 /* « S'abonner à l'agenda » : un bouton, ses choix dessous. */
