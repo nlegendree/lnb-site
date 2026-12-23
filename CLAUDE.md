@@ -112,6 +112,10 @@ Le travail suit la méthode du site du BCS (dépôt `bcs-site`, à lire seulemen
 - WordPress Playground, à partir de `playground/blueprint.json`, qui doit toujours fonctionner sur la branche de travail.
 - Sur une nouvelle branche ou après une modification du blueprint : `node tools/playground/set-branch.mjs`. Ce script
   écrit `playground/apercu-visiteur.json`, `playground/apercu-redaction.json` et les liens du README : ne pas les modifier à la main.
+- Les liens à partager (visiteur, rédaction) n'ont que `playground/instantane.zip` à charger : le site tout installé, code
+  compris. Après toute modification du thème, de l'extension ou de `playground/`, le refaire avant l'envoi avec
+  `node tools/playground/instantane.mjs`, sinon ces liens montrent l'ancien site (`set-branch.mjs` le signale). Le changement
+  de branche seul ne le demande pas.
 - Vérifier avant chaque envoi avec `node tools/playground/local.mjs`, à 1 440 px et 390 px.
 - Les images du contenu restent à leur adresse d'origine sur billardnormandie.fr (seules les photos des bandeaux sont dans le
   thème) ; `playground/apercu.php` ne sert qu'à l'aperçu.

@@ -56,9 +56,9 @@ const rapide = [
 		code: [
 			"<?php $source = '/wordpress/wp-content/lnb-instantane';",
 			"copy( $source . '/base.sqlite', include '/wordpress/wp-content/database/db-path.php' );",
-			"require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version;",
+			"require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version; $origine = file_get_contents( $source . '/origine.txt' );",
 			// L'instantané a été fabriqué à une autre adresse.
-			"$wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( post_content, %s, %s )', $wpdb->posts, file_get_contents( $source . '/origine.txt' ), home_url() ) );",
+			"$wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( REPLACE( post_content, %s, %s ), %s, %s )', $wpdb->posts, $origine, home_url(), substr( $origine, 7 ), preg_replace( '#^https?://#', '', home_url() ) ) );",
 			// WordPress a pu être mis à jour depuis.
 			"if ( (int) get_option( 'db_version' ) !== (int) $wp_db_version ) { require_once ABSPATH . 'wp-admin/includes/upgrade.php'; wp_upgrade(); }",
 			'lnb_apercu_stages();',

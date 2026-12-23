@@ -5,7 +5,7 @@ extension (**LNB Core**), à installer sur le site actuel. Travail en cours, rie
 
 ## Voir l'aperçu
 
-Les liens s'ouvrent dans le navigateur, sans rien installer, en une trentaine de secondes. Rien de ce qu'on y fait n'est
+Les liens s'ouvrent dans le navigateur, sans rien installer, en une quinzaine de secondes (une trentaine pour le webmestre). Rien de ce qu'on y fait n'est
 enregistré.
 
 **Pour la ligue** : le site comme un internaute le verra. C'est le lien à partager.
@@ -55,6 +55,7 @@ Travailler en local (Node 22 ou plus) :
 
 ```
 node tools/playground/local.mjs          # le site sur http://localhost:9400, avec les fichiers du dossier
+node tools/playground/instantane.mjs     # refait le site tout prêt des liens à partager, avant chaque envoi
 node tools/playground/set-branch.mjs     # sur une nouvelle branche : fait pointer l'aperçu sur elle
 tools/paquets.sh                         # les deux ZIP à téléverser dans WordPress
 ```

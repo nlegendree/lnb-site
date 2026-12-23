@@ -34,7 +34,7 @@
 			"progress": {
 				"caption": "Ouverture du site"
 			},
-			"code": "<?php $source = '/wordpress/wp-content/lnb-instantane'; copy( $source . '/base.sqlite', include '/wordpress/wp-content/database/db-path.php' ); require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version; $wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( post_content, %s, %s )', $wpdb->posts, file_get_contents( $source . '/origine.txt' ), home_url() ) ); if ( (int) get_option( 'db_version' ) !== (int) $wp_db_version ) { require_once ABSPATH . 'wp-admin/includes/upgrade.php'; wp_upgrade(); } lnb_apercu_stages();"
+			"code": "<?php $source = '/wordpress/wp-content/lnb-instantane'; copy( $source . '/base.sqlite', include '/wordpress/wp-content/database/db-path.php' ); require '/wordpress/wp-load.php'; global $wpdb, $wp_db_version; $origine = file_get_contents( $source . '/origine.txt' ); $wpdb->query( $wpdb->prepare( 'UPDATE %i SET post_content = REPLACE( REPLACE( post_content, %s, %s ), %s, %s )', $wpdb->posts, $origine, home_url(), substr( $origine, 7 ), preg_replace( '#^https?://#', '', home_url() ) ) ); if ( (int) get_option( 'db_version' ) !== (int) $wp_db_version ) { require_once ABSPATH . 'wp-admin/includes/upgrade.php'; wp_upgrade(); } lnb_apercu_stages();"
 		},
 		{
 			"step": "login",
