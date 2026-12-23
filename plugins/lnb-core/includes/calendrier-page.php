@@ -192,7 +192,7 @@ function lnb_core_calendrier_titre(): array {
 		// L'heure est celle qu'écrit l'outil, déjà à l'heure de la ligue.
 		$moment = (int) strtotime( $publie->format( 'Y-m-d H:i' ) . ' UTC' );
 		/* translators: 1: jour, 2: heure. */
-		$ligne .= ' ' . sprintf( __( 'Mis à jour le %1$s à %2$s.', 'lnb-core' ), wp_date( 'l j F Y', $moment, $utc ), wp_date( 'G \\h i', $moment, $utc ) );
+		$ligne = sprintf( __( 'Mis à jour le %1$s à %2$s.', 'lnb-core' ), wp_date( 'l j F Y', $moment, $utc ), wp_date( 'G \\h i', $moment, $utc ) );
 	}
 	return array( __( 'Calendrier carambole', 'lnb-core' ), $ligne );
 }
@@ -394,10 +394,10 @@ function lnb_core_bloc_calendrier(): string {
 			. $dates;
 	}
 	return '<div class="wp-block-lnb-calendrier">'
-		. lnb_core_calendrier_bandeau( '', $titre, $ligne, lnb_core_choix_billard( false, lnb_core_calendrier_abonnement( $vue, $affiche ) ) . '<div class="lnb-calendrier-outils">' . $outils . '</div>' )
-		. lnb_core_bande( 'lnb-calendrier-dates', 'page', '', '', ( empty( $calendrier['exemple'] ) ? '' : lnb_core_mention_exemple() ) . $corps . lnb_core_saisons_voisines() )
+		. lnb_core_calendrier_bandeau( '', $titre, $ligne, lnb_core_choix_billard( false, lnb_core_calendrier_abonnement( $vue, $affiche ) ) )
+		. lnb_core_bande( 'lnb-calendrier-dates', 'page', '', '', '<div class="lnb-calendrier-outils">' . $outils . '</div>' . ( empty( $calendrier['exemple'] ) ? '' : lnb_core_mention_exemple() ) . $corps . lnb_core_saisons_voisines() )
 		. ( '' === $filtres ? '' : '<div class="lnb-barre-filtre"><button type="button" class="wp-element-button" popovertarget="lnb-filtres" aria-haspopup="dialog">' . lnb_core_icone( 'filtre' ) . esc_html__( 'Filtrer', 'lnb-core' ) . ( $actifs ? ' (' . $actifs . ')' : '' ) . '</button>'
-			. '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . esc_html__( 'Haut de page', 'lnb-core' ) . '</a></div>' )
+			. '<a class="lnb-haut" href="#top">' . lnb_core_icone( 'haut' ) . '<span>' . esc_html__( 'Haut de page', 'lnb-core' ) . '</span></a></div>' )
 		. '</div>';
 }
 

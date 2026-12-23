@@ -1,15 +1,15 @@
 /**
- * Contour du clavier : caché après un clic, il revient à la première vraie touche.
+ * Contour du clavier : il n'apparaît qu'avec la touche Tab, et disparaît au premier clic.
  *
- * Le navigateur montre le contour dès qu'on appuie sur une touche, même Maj ou Ctrl. La classe lnb-souris le retient (voir
- * style.css). Sans JavaScript, le contour du navigateur reste.
+ * Le navigateur le montre aussi au clic dans un champ, ou dès qu'on appuie sur une touche après un clic, même Maj. La classe
+ * lnb-souris le retient (voir style.css). Sans JavaScript, le contour du navigateur reste.
  */
 const page = document.documentElement;
-const muettes = [ 'Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock', 'Fn', 'NumLock' ];
 
+page.classList.add( 'lnb-souris' );
 window.addEventListener( 'pointerdown', () => page.classList.add( 'lnb-souris' ), true );
 window.addEventListener( 'keydown', ( e ) => {
-	if ( ! muettes.includes( e.key ) && ! e.ctrlKey && ! e.metaKey && ! e.altKey ) {
+	if ( 'Tab' === e.key && ! e.ctrlKey && ! e.metaKey && ! e.altKey ) {
 		page.classList.remove( 'lnb-souris' );
 	}
 }, true );
