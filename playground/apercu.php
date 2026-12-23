@@ -122,22 +122,21 @@ function lnb_apercu_stages(): void {
 	$samedi  = static fn( int $semaines, int $jours = 0 ): string => ( new DateTimeImmutable( 'next saturday', wp_timezone() ) )->modify( "+$semaines weeks +$jours days" )->format( 'Y-m-d' );
 	$noms    = array( 'Noé Masse', 'Louise Bricole', 'Jeanne Quille', 'Paul Finesse', 'Rose Tapis', 'Hugo Cadre', 'Inès Bande', 'Léon Craie', 'Zoé Mouche' );
 	$stages  = array(
-		array( 'Stage 3 bandes', 4, 1, 10, 6, array( $camille ), 'Joueurs classés', 'Samedi : les départs et les points naturels. Dimanche : le jeu de défense, puis des parties commentées.' ),
-		array( 'Stage libre et cadre', 7, 0, 6, 8, array( $camille, $sacha ), 'Tous niveaux', 'Le rappel, le coulé, puis la série le long de la bande.' ),
-		array( 'Découverte du carambole', 10, 0, 12, 0, array( $sacha ), 'Débutants et jeunes', 'Tenir sa queue, viser, toucher les deux billes. Le matériel est prêté.' ),
+		array( 'Stage 3 bandes', 4, 1, 10, 6, array( $camille ), 'Joueurs classés' ),
+		array( 'Stage libre et cadre', 7, 0, 6, 8, array( $camille, $sacha ), 'Tous niveaux' ),
+		array( 'Découverte du carambole', 10, 0, 12, 0, array( $sacha ), 'Débutants et jeunes' ),
 	);
-	foreach ( $stages as $rang => [ $nom, $semaines, $duree, $places, $inscrits, $formateurs, $public, $texte ] ) {
+	foreach ( $stages as $rang => [ $nom, $semaines, $duree, $places, $inscrits, $formateurs, $public ] ) {
 		$id = $creer(
 			'lnb_stage',
 			$nom,
 			array(
 				'lnb_debut'      => $samedi( $semaines ),
 				'lnb_fin'        => $duree ? $samedi( $semaines, $duree ) : '',
-				'lnb_horaires'   => 'de 9 h 30 à 17 h',
+				'lnb_horaires'   => 'de 9h30 à 17h',
 				'lnb_club'       => (string) ( $clubs[ $rang ] ?? '' ),
 				'lnb_places'     => (string) $places,
 				'lnb_public'     => $public,
-				'lnb_texte'      => $texte,
 				'lnb_formateurs' => $formateurs,
 				'lnb_etat'       => 'ouvert',
 			)

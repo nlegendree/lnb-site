@@ -3438,6 +3438,211 @@ ul.lnb-dossiers > li + li,
 	color: var(--wp--preset--color--accent-4);
 }
 
+/* Annuler : les deux réponses côte à côte. */
+.lnb-annulation {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* Aperçu : passer d'une présentation des stages à l'autre. */
+.lnb-presentations {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0 20px;
+	margin-block-end: 16px;
+}
+
+.lnb-presentations a {
+	padding-block: 9px;
+}
+
+.lnb-presentations [aria-current] {
+	color: inherit;
+	font-weight: 700;
+	text-decoration-thickness: 3px;
+}
+
+/* Les stages en tableau. */
+.lnb-stages-tableau {
+	width: 100%;
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-collapse: collapse;
+	background: var(--wp--preset--color--base);
+}
+
+.lnb-stages-tableau tr {
+	position: relative;
+	transition: background-color var(--wp--custom--duree);
+}
+
+.lnb-stages-tableau tbody tr:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-stages-tableau tbody tr {
+	border-block-start: 1px solid var(--wp--preset--color--accent-6);
+}
+
+.lnb-stages-tableau :is(th, td) {
+	text-align: start;
+}
+
+.lnb-stages-tableau tbody th {
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+}
+
+.lnb-stages-tableau a {
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+}
+
+/* La ligne entière est cliquable. */
+.lnb-stages-tableau a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.lnb-stages-tableau .lnb-places {
+	display: inline-block;
+	white-space: nowrap;
+}
+
+/* Les stages en calendrier : un mois par colonne. */
+.lnb-stages-calendrier {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: 24px;
+}
+
+.lnb-stages-mois {
+	border: 1px solid var(--wp--preset--color--accent-6);
+	border-radius: var(--wp--custom--rayon--base);
+	background: var(--wp--preset--color--base);
+	overflow: hidden;
+}
+
+.lnb-stages-mois h3 {
+	margin: 0;
+	padding: 10px 16px;
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+}
+
+.lnb-stages-mois table {
+	width: calc(100% - 16px);
+	margin: 8px;
+	border-collapse: collapse;
+	table-layout: fixed;
+	text-align: center;
+}
+
+.lnb-stages-mois th {
+	padding: 6px 0;
+	color: var(--wp--preset--color--accent-4);
+	font-weight: 600;
+}
+
+.lnb-stages-mois td {
+	height: 46px;
+	padding: 1px 0;
+	color: var(--wp--preset--color--accent-4);
+}
+
+.lnb-stages-mois td a {
+	display: grid;
+	place-items: center;
+	height: 44px;
+	background: var(--wp--preset--color--accent-1);
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+}
+
+.lnb-stages-mois ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lnb-stages-mois li a {
+	display: grid;
+	justify-items: start;
+	gap: 2px;
+	padding: 14px 16px 16px;
+	border-block-start: 1px solid var(--wp--preset--color--accent-6);
+	color: var(--wp--preset--color--contrast);
+	text-decoration: none;
+	transition: background-color var(--wp--custom--duree);
+}
+
+.lnb-stages-mois li a:hover {
+	background: var(--wp--preset--color--accent-soft);
+}
+
+.lnb-stages-mois li strong {
+	font-size: 1.25rem;
+	line-height: 1.25;
+}
+
+.lnb-stages-mois .lnb-places {
+	margin-block-start: 8px;
+}
+
+.wp-block-lnb-stages > :is(.lnb-tours, .lnb-stages-tableau) + * {
+	margin-block-start: 24px;
+}
+
+@media (max-width: 767.98px) {
+	.lnb-stages-tableau thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+
+	.lnb-stages-tableau,
+	.lnb-stages-tableau tbody {
+		display: block;
+	}
+
+	.lnb-stages-tableau tbody tr {
+		display: grid;
+		padding: 14px 16px;
+	}
+
+	.lnb-stages-tableau tbody tr:first-child {
+		border-block-start: 0;
+	}
+
+	.lnb-stages-tableau td:empty {
+		display: none;
+	}
+
+	.lnb-stages-tableau .lnb-stages-date {
+		color: var(--wp--preset--color--accent-3);
+		font-weight: 600;
+	}
+
+	.lnb-stages-tableau .lnb-places {
+		margin-block-start: 8px;
+	}
+}
+
+@media (min-width: 768px) {
+	.lnb-stages-tableau :is(th, td) {
+		padding: 14px 16px;
+	}
+
+	.lnb-stages-tableau thead th {
+		background: var(--wp--preset--color--accent-1);
+		color: #fff;
+		font-weight: 700;
+	}
+}
+
 @media (max-width: 767.98px) {
 	/* Les places passent sous le nom du stage. */
 	.lnb-stage-ligne {

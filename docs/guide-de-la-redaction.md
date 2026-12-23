@@ -22,7 +22,7 @@ dans l'ordre d'arrivée. Quand il est complet, les suivants vont sur la liste d'
 | Pour… | Faire |
 | --- | --- |
 | **Voir les inscrits** | Tableau de bord, « Les prochains stages », bouton « Inscrits ». |
-| **Annuler l'inscription de quelqu'un** | Dans cette liste, « Retirer ». La première personne en attente prend la place et reçoit un mail. |
+| **Annuler l'inscription de quelqu'un** | Rien à faire en général : chacun annule par le lien reçu dans son mail. Sinon, dans cette liste, « Retirer ». Dans les deux cas, la première personne en attente prend la place et reçoit un mail. |
 | **Inscrire quelqu'un qui a téléphoné** | En bas de la même page. L'e-mail est facultatif. |
 | **Écrire à tous** | Bouton « Écrire à tous » : les adresses sont en copie cachée. |
 | **Changer le nombre de places** | « Modifier le stage ». Une place de plus va à la première personne en attente. |
@@ -34,8 +34,8 @@ dans l'ordre d'arrivée. Quand il est complet, les suivants vont sur la liste d'
 Le site montre le nom et le club, jamais l'e-mail. Une personne peut demander que son nom soit masqué : bouton « Masquer le
 nom ». Les noms disparaissent du site à la fin du stage, et les inscriptions s'effacent toutes seules trois mois après.
 
-L'adresse où écrire pour annuler se règle dans « Infos de la ligue », ligne « E-mail des stages ». Elle reçoit aussi un mail
-à chaque inscription.
+L'adresse donnée à ceux qui n'ont plus leur mail se règle dans « Infos de la ligue », ligne « E-mail des stages ». Elle reçoit aussi un mail
+à chaque inscription et à chaque annulation.
 
 ## Les pages, une par une
 

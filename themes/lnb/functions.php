@@ -427,7 +427,7 @@ unset( $lnb_bloc );
 
 /**
  * Ligne sous le titre : l'extrait de la page, seulement s'il est écrit ; pour un club, sa ville et son département ; pour un
- * stage, sa date.
+ * stage, sa date puis son club.
  *
  * @param array    $args Arguments de la liaison.
  * @param WP_Block $bloc Bloc lié.
@@ -443,7 +443,7 @@ function lnb_chapeau( array $args, WP_Block $bloc ): ?string {
 	}
 	if ( 'lnb_stage' === get_post_type( $id ) && function_exists( 'lnb_core_stage' ) ) {
 		$stage = lnb_core_stage( $id );
-		return esc_html( ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ) );
+		return implode( '<br>', array_map( 'esc_html', array_filter( array( ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ), $stage['lieu'] ) ) ) );
 	}
 	$page = get_post( $id );
 	return $page && '' !== $page->post_excerpt ? esc_html( $page->post_excerpt ) : '';

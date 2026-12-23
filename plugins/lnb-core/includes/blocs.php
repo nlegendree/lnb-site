@@ -83,7 +83,7 @@ function lnb_core_blocs(): array {
 		),
 		'lnb/stage'            => array(
 			'title'           => __( 'Page d’un stage', 'lnb-core' ),
-			'description'     => __( 'Places, programme, formateurs, inscription et inscrits du stage affiché.', 'lnb-core' ),
+			'description'     => __( 'Places, formateurs, inscription et inscrits du stage affiché.', 'lnb-core' ),
 			'icon'            => 'welcome-learn-more',
 			'attributes'      => array(),
 			'uses_context'    => array( 'postId', 'postType' ),

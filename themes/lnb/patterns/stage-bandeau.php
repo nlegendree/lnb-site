@@ -3,7 +3,7 @@
  * Title: Stage : bandeau
  * Slug: lnb/stage-bandeau
  * Categories: lnb
- * Description: Retour aux stages, nom et date du stage. Zone fixe.
+ * Description: Retour aux stages, nom, date et club du stage. Zone fixe.
  * Inserter: no
  *
  * @package LNB
@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:buttons -->
 <!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
 <!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"lnb/chapeau"}}},"className":"lnb-chapeau"} -->
-<p class="lnb-chapeau"><?php esc_html_e( 'Date du stage', 'lnb' ); ?></p>
+<p class="lnb-chapeau"><?php esc_html_e( 'Date et club du stage', 'lnb' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

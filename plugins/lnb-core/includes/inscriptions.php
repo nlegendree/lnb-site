@@ -172,19 +172,54 @@ function lnb_core_email_stages(): string {
 }
 
 /**
- * Phrase « Pour annuler », en texte simple ou avec un lien.
+ * À qui écrire au sujet d'un stage, en texte simple ou avec un lien : « écrivez à … ».
  *
  * @param bool $lien Avec un lien.
  */
-function lnb_core_phrase_annuler( bool $lien ): string {
+function lnb_core_ecrire_aux_stages( bool $lien ): string {
 	$email = lnb_core_email_stages();
 	if ( '' !== $email ) {
 		/* translators: %s: adresse e-mail. */
-		return sprintf( __( 'Pour annuler, écrivez à %s.', 'lnb-core' ), $lien ? '<a href="' . esc_url( 'mailto:' . antispambot( $email ) ) . '">' . antispambot( $email ) . '</a>' : $email );
+		return sprintf( __( 'écrivez à %s', 'lnb-core' ), $lien ? '<a href="' . esc_url( 'mailto:' . antispambot( $email ) ) . '">' . antispambot( $email ) . '</a>' : $email );
 	}
 	$url = function_exists( 'lnb_url_contact' ) ? lnb_url_contact( 'Stage' ) : home_url( '/contact/' );
 	/* translators: %s: adresse ou lien de la page Contact. */
-	return sprintf( __( 'Pour annuler, écrivez à la ligue : %s', 'lnb-core' ), $lien ? '<a href="' . esc_url( $url ) . '">' . esc_html__( 'page Contact', 'lnb-core' ) . '</a>.' : $url );
+	return sprintf( __( 'écrivez à la ligue : %s', 'lnb-core' ), $lien ? '<a href="' . esc_url( $url ) . '">' . esc_html__( 'page Contact', 'lnb-core' ) . '</a>' : $url );
+}
+
+/**
+ * Phrase « Pour annuler » du site : le lien du mail, et une adresse pour qui ne l'a pas.
+ *
+ * @param bool $mail La personne a reçu, ou va recevoir, un mail.
+ */
+function lnb_core_phrase_annuler( bool $mail = true ): string {
+	/* translators: %s: « écrivez à … ». */
+	return sprintf( $mail ? __( 'Pour annuler, ouvrez le lien reçu par mail. Si vous ne l’avez plus, %s.', 'lnb-core' ) : __( 'Pour annuler, %s.', 'lnb-core' ), lnb_core_ecrire_aux_stages( true ) );
+}
+
+/**
+ * Signature du lien d'annulation. Il n'est donné que dans le mail : elle diffère de celle de la page de confirmation.
+ *
+ * @param int $id Inscription.
+ */
+function lnb_core_code_annulation( int $id ): string {
+	return wp_hash( 'lnb_annuler|' . $id );
+}
+
+/**
+ * Lien personnel « Annuler mon inscription ».
+ *
+ * @param int    $id  Inscription.
+ * @param string $url Page du stage.
+ */
+function lnb_core_lien_annulation( int $id, string $url ): string {
+	return add_query_arg(
+		array(
+			'annuler' => $id,
+			'code'    => lnb_core_code_annulation( $id ),
+		),
+		$url
+	) . '#inscription';
 }
 
 /**
@@ -200,7 +235,9 @@ function lnb_core_ecrire_inscrit( array $inscrit, array $stage, string $sujet, s
 	if ( '' !== $inscrit['email'] ) {
 		$lignes  = array_filter( array( $stage['titre'], ucfirst( lnb_core_jours_stage( $stage['debut'], $stage['fin'] ) ), $stage['horaires'], $stage['lieu'], $stage['url'] ) );
 		/* translators: %s: prénom et nom. */
-		$message = sprintf( __( 'Bonjour %s,', 'lnb-core' ), $inscrit['nom'] ) . "\n\n" . $phrase . "\n\n" . implode( "\n", $lignes ) . "\n\n" . lnb_core_phrase_annuler( false ) . "\n\n" . html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) . "\n";
+		$message = sprintf( __( 'Bonjour %s,', 'lnb-core' ), $inscrit['nom'] ) . "\n\n" . $phrase . "\n\n" . implode( "\n", $lignes ) . "\n\n" . __( 'Pour annuler votre inscription, ouvrez ce lien :', 'lnb-core' ) . "\n" . lnb_core_lien_annulation( $inscrit['id'], $stage['url'] ) . "\n\n"
+			/* translators: %s: « écrivez à … ». */
+			. sprintf( __( 'Pour toute question, %s', 'lnb-core' ), lnb_core_ecrire_aux_stages( false ) ) . "\n\n" . html_entity_decode( get_bloginfo( 'name' ), ENT_QUOTES, 'UTF-8' ) . "\n";
 		$email   = lnb_core_email_stages();
 		$envoye  = wp_mail( $inscrit['email'], $sujet, $message, '' === $email ? array() : array( 'Reply-To: ' . $email ) );
 	}
@@ -212,18 +249,18 @@ function lnb_core_ecrire_inscrit( array $inscrit, array $stage, string $sujet, s
  *
  * @param array<string, mixed> $inscrit Inscription.
  * @param array<string, mixed> $stage   Stage.
- * @param bool                 $place   A une place, ou attend.
+ * @param string               $sujet   Sujet.
+ * @param string               $phrase  Ce qui s'est passé.
  */
-function lnb_core_prevenir_responsable( array $inscrit, array $stage, bool $place ): void {
+function lnb_core_prevenir_responsable( array $inscrit, array $stage, string $sujet, string $phrase ): void {
 	$email = lnb_core_info( 'email_stages' );
 	if ( '' === $email ) {
 		return;
 	}
 	wp_mail(
 		$email,
-		/* translators: %s: nom du stage. */
-		sprintf( __( 'Nouvelle inscription : %s', 'lnb-core' ), $stage['titre'] ),
-		implode( ', ', array_filter( array( $inscrit['nom'], $inscrit['club'] ) ) ) . "\n" . ( $place ? __( 'A une place.', 'lnb-core' ) : __( 'Sur la liste d’attente.', 'lnb-core' ) ) . "\n\n" . __( 'Tous les inscrits :', 'lnb-core' ) . "\n" . lnb_core_adresse_inscrits( $stage['id'] ) . "\n"
+		$sujet,
+		implode( ', ', array_filter( array( $inscrit['nom'], $inscrit['club'] ) ) ) . "\n" . $phrase . "\n\n" . __( 'Tous les inscrits :', 'lnb-core' ) . "\n" . lnb_core_adresse_inscrits( $stage['id'] ) . "\n"
 	);
 }
 
@@ -356,7 +393,8 @@ function lnb_core_recevoir_inscription(): void {
 				sprintf( $place ? __( 'Inscription : %s', 'lnb-core' ) : __( 'Liste d’attente : %s', 'lnb-core' ), $stage['titre'] ),
 				$place ? __( 'Votre inscription est enregistrée, vous avez une place.', 'lnb-core' ) : __( 'Le stage est complet : vous êtes sur la liste d’attente. Si une place se libère, un mail vous le dira.', 'lnb-core' )
 			);
-			lnb_core_prevenir_responsable( $inscrit, $stage, $place );
+			/* translators: %s: nom du stage. */
+			lnb_core_prevenir_responsable( $inscrit, $stage, sprintf( __( 'Nouvelle inscription : %s', 'lnb-core' ), $stage['titre'] ), $place ? __( 'A une place.', 'lnb-core' ) : __( 'Sur la liste d’attente.', 'lnb-core' ) );
 		}
 	}
 	wp_safe_redirect(
@@ -372,6 +410,67 @@ function lnb_core_recevoir_inscription(): void {
 	exit;
 }
 add_action( 'template_redirect', 'lnb_core_recevoir_inscription' );
+
+/**
+ * Inscription visée par le lien d'annulation de la page demandée ; 0 sans lien, ou si sa signature est fausse.
+ */
+function lnb_core_annulation_demandee(): int {
+	// phpcs:disable WordPress.Security.NonceVerification.Recommended -- lien signé, propre à une inscription.
+	$id   = isset( $_GET['annuler'] ) ? absint( $_GET['annuler'] ) : 0;
+	$code = isset( $_GET['code'] ) && is_string( $_GET['code'] ) ? sanitize_text_field( wp_unslash( $_GET['code'] ) ) : '';
+	// phpcs:enable
+	return $id && hash_equals( lnb_core_code_annulation( $id ), $code ) ? $id : 0;
+}
+
+/**
+ * Annule une inscription, une fois l'annulation confirmée sur la page. Ouvrir le lien ne suffit pas : des messageries
+ * ouvrent d'avance les liens des mails.
+ */
+function lnb_core_recevoir_annulation(): void {
+	if ( ! is_singular( 'lnb_stage' ) || ! isset( $_POST['lnb_annulation'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing -- le lien signé fait office de contrôle.
+		return;
+	}
+	$stage = lnb_core_stage( get_queried_object_id() );
+	$id    = lnb_core_annulation_demandee();
+	$rang  = $id ? lnb_core_rang( $stage['id'], $id ) : 0;
+	if ( ! $rang || $stage['debut'] <= lnb_core_aujourdhui() ) {
+		return;
+	}
+	$inscrit = lnb_core_inscrits( $stage['id'] )[ $rang - 1 ];
+	wp_delete_post( $id, true );
+	lnb_core_suivre_stage( $stage['id'] );
+	/* translators: %s: nom du stage. */
+	lnb_core_prevenir_responsable( $inscrit, $stage, sprintf( __( 'Annulation : %s', 'lnb-core' ), $stage['titre'] ), $rang <= $stage['places'] && $stage['attente'] ? __( 'Inscription annulée. La première personne en attente a pris la place.', 'lnb-core' ) : __( 'Inscription annulée.', 'lnb-core' ) );
+	wp_safe_redirect( lnb_core_lien_annulation( $id, $stage['url'] ), 303 );
+	exit;
+}
+add_action( 'template_redirect', 'lnb_core_recevoir_annulation' );
+
+/**
+ * Section ouverte par le lien d'annulation : la question, puis la réponse. Rien sans ce lien.
+ *
+ * @param array<string, mixed> $stage Stage.
+ */
+function lnb_core_section_annulation( array $stage ): string {
+	$id = lnb_core_annulation_demandee();
+	if ( ! $id ) {
+		return '';
+	}
+	$rang = lnb_core_rang( $stage['id'], $id );
+	if ( ! $rang ) {
+		return '<section id="inscription"><h2>' . esc_html__( 'Inscription annulée', 'lnb-core' ) . '</h2><p class="lnb-message lnb-message-bien" role="status">' . esc_html__( 'C’est fait : vous n’êtes plus sur la liste de ce stage.', 'lnb-core' ) . '</p></section>';
+	}
+	$titre = '<section id="inscription"><h2>' . esc_html__( 'Annuler mon inscription', 'lnb-core' ) . '</h2>';
+	if ( $stage['debut'] <= lnb_core_aujourdhui() ) {
+		/* translators: %s: « écrivez à … ». */
+		return $titre . '<p>' . sprintf( __( 'Le stage a commencé : on ne peut plus annuler en ligne. Pour prévenir, %s.', 'lnb-core' ), lnb_core_ecrire_aux_stages( true ) ) . '</p></section>';
+	}
+	/* translators: %s: prénom et nom. */
+	return $titre . '<p><strong>' . esc_html( sprintf( __( 'Annuler l’inscription de %s ?', 'lnb-core' ), get_post_field( 'post_title', $id, 'raw' ) ) ) . '</strong> '
+		. esc_html( $rang <= $stage['places'] ? __( 'La place sera libérée.', 'lnb-core' ) : __( 'Vous quitterez la liste d’attente.', 'lnb-core' ) ) . '</p>'
+		. '<form class="lnb-annulation" method="post" action="' . esc_url( lnb_core_lien_annulation( $id, $stage['url'] ) ) . '"><button type="submit" class="wp-element-button" name="lnb_annulation" value="1">' . esc_html__( 'Oui, annuler', 'lnb-core' ) . '</button>'
+		. lnb_core_bouton( $stage['url'], __( 'Non, garder', 'lnb-core' ), false ) . '</form></section>';
+}
 
 /**
  * Réponse à la personne qui vient de s'inscrire, ou rien.
@@ -392,20 +491,25 @@ function lnb_core_reponse_inscription( array $stage ): string {
 		? __( 'Vous avez une place.', 'lnb-core' )
 		/* translators: %d: rang. */
 		: sprintf( __( 'Le stage est complet : vous êtes numéro %d sur la liste d’attente. Si une place se libère, la ligue vous prévient.', 'lnb-core' ), $rang - $stage['places'] );
-	if ( '1' === get_post_meta( $id, 'lnb_mail', true ) ) {
+	$mail = '1' === get_post_meta( $id, 'lnb_mail', true );
+	if ( $mail ) {
 		$phrase .= ' ' . __( 'Un mail vient de vous être envoyé.', 'lnb-core' );
 	}
 	/* translators: %s: prénom et nom. */
-	return '<div class="lnb-message lnb-message-' . ( $place ? 'bien' : 'attente' ) . '" role="status"><p><strong>' . esc_html( sprintf( __( 'C’est noté, %s.', 'lnb-core' ), get_post_field( 'post_title', $id, 'raw' ) ) ) . '</strong> ' . esc_html( $phrase ) . '</p><p>' . lnb_core_phrase_annuler( true ) . '</p></div>'
+	return '<div class="lnb-message lnb-message-' . ( $place ? 'bien' : 'attente' ) . '" role="status"><p><strong>' . esc_html( sprintf( __( 'C’est noté, %s.', 'lnb-core' ), get_post_field( 'post_title', $id, 'raw' ) ) ) . '</strong> ' . esc_html( $phrase ) . '</p><p>' . lnb_core_phrase_annuler( $mail ) . '</p></div>'
 		. '<div class="wp-block-buttons">' . lnb_core_bouton( $stage['url'] . '#inscription', __( 'Inscrire une autre personne', 'lnb-core' ), false ) . '</div>';
 }
 
 /**
- * Section « S'inscrire » de la page d'un stage : la réponse, ou le formulaire. Fermé : rien.
+ * Section « S'inscrire » de la page d'un stage : l'annulation demandée, la réponse, ou le formulaire. Fermé : rien.
  *
  * @param array<string, mixed> $stage Stage.
  */
 function lnb_core_section_inscription( array $stage ): string {
+	$annulation = lnb_core_section_annulation( $stage );
+	if ( '' !== $annulation ) {
+		return $annulation;
+	}
 	$erreurs = lnb_core_erreurs_inscription();
 	$ouvert  = lnb_core_stage_ouvert( $stage );
 	$titre   = $stage['restantes'] ? __( 'S’inscrire', 'lnb-core' ) : __( 'S’inscrire sur la liste d’attente', 'lnb-core' );
@@ -438,7 +542,7 @@ function lnb_core_section_inscription( array $stage ): string {
 		. esc_html( sprintf( __( 'L’e-mail reste privé. Tout est effacé %d mois après le stage. Pour un mineur, un parent fait l’inscription.', 'lnb-core' ), (int) round( LNB_CORE_INSCRIPTIONS_JOURS / 30 ) ) )
 		. ' <a href="' . esc_url( $donnees . '#donnees' ) . '">' . esc_html__( 'Vos données', 'lnb-core' ) . '</a></p>'
 		. '<button type="submit" class="wp-element-button" name="lnb_inscription" value="1">' . esc_html( $stage['restantes'] ? __( 'Envoyer l’inscription', 'lnb-core' ) : __( 'Rejoindre la liste d’attente', 'lnb-core' ) ) . '</button></form>'
-		. '<p class="lnb-annuler">' . lnb_core_phrase_annuler( true ) . '</p></section>';
+		. '<p class="lnb-annuler">' . lnb_core_phrase_annuler() . '</p></section>';
 }
 
 /**
